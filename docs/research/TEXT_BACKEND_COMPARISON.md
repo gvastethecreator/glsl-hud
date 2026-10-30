@@ -2,7 +2,7 @@
 
 ## Decision summary
 
-No single text technology satisfies the complete product requirement. Three HUD uses one canonical text/layout contract with separate analytic, SDF, and bitmap encoders.
+No single text technology satisfies the complete product requirement. HUD uses one canonical text/layout contract with separate analytic, SDF, and bitmap encoders.
 
 | Dimension            | Windfoil analytic                                      | SDF/MSDF adapter                                                  | Bitmap/pixel                                     |
 | -------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- | ------------------------------------------------ |

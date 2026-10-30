@@ -1,8 +1,8 @@
-# Product Specification — Three HUD v0.1
+# Product Specification — HUD v0.1
 
 ## Product statement
 
-Three HUD is a retained-mode library for building game HUDs and compact interfaces entirely inside a Three.js canvas. It gives vanilla Three.js applications a logical screen-coordinate system, independent HUD layers, scalable and pixel-perfect typography, layout primitives, pointer interaction, themes, and common game widgets without recreating the browser DOM/CSS model.
+HUD is a retained-mode library for building game HUDs and compact interfaces entirely inside a Three.js canvas. It gives vanilla Three.js applications a logical screen-coordinate system, independent HUD layers, scalable and pixel-perfect typography, layout primitives, pointer interaction, themes, and common game widgets without recreating the browser DOM/CSS model.
 
 ## Problem
 

@@ -1,4 +1,4 @@
-# Resumen ejecutivo — Three HUD
+# Resumen ejecutivo — HUD
 
 ## Qué construimos
 

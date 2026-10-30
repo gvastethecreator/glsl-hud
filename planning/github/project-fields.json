@@ -1,6 +1,6 @@
 {
   "schemaVersion": "three-hud/github-project/v0",
-  "title": "Three HUD",
+  "title": "HUD",
   "views": [
     {
       "name": "Execution",

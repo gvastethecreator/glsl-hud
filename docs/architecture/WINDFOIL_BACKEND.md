@@ -2,7 +2,7 @@
 
 ## Status
 
-**Proposed and gate-controlled.** It is not the mandatory foundation of Three HUD.
+**Proposed and gate-controlled.** It is not the mandatory foundation of HUD.
 
 The M0 program must record one verdict:
 
@@ -22,11 +22,11 @@ Windfoil fills quadratic-Bézier contours by computing winding and analytic anti
 - a fragment shader that gathers relevant band curves and computes coverage;
 - premultiplied-alpha blending.
 
-The upstream demo currently separates font parsing, band construction, layout, GPU plumbing, and WGSL. Its reference layout is single-line LTR with kerning and no shaping; Three HUD must not inherit that limitation as a public widget contract.
+The upstream demo currently separates font parsing, band construction, layout, GPU plumbing, and WGSL. Its reference layout is single-line LTR with kerning and no shaping; HUD must not inherit that limitation as a public widget contract.
 
 ## Clean integration boundary
 
-Three HUD separates:
+HUD separates:
 
 ```text
 windfoil/
@@ -76,7 +76,7 @@ Rules:
 
 ## Canonical layout integration
 
-Three HUD's common text system produces `GlyphRun`. The backend receives glyph IDs and positioned instances; it does not perform widget line wrapping or alignment.
+HUD's common text system produces `GlyphRun`. The backend receives glyph IDs and positioned instances; it does not perform widget line wrapping or alignment.
 
 Per-instance data is expected to contain:
 

@@ -2,7 +2,7 @@
 
 ## 1. Architectural objective
 
-Three HUD must feel like a small game-HUD toolkit, not a browser embedded in Three.js. Its architecture therefore separates:
+HUD must feel like a small game-HUD toolkit, not a browser embedded in Three.js. Its architecture therefore separates:
 
 - **authored semantics** — nodes, layout, text, widgets, themes, interaction;
 - **canonical render intent** — draw commands, glyph runs, clips, batches;
@@ -18,7 +18,7 @@ flowchart TB
     Host[Host application]
     Renderer[Three.js renderer]
     Game[Game scene + camera]
-    HUD[Three HUD]
+    HUD[HUD]
     Canvas[One canvas]
 
     Host --> Renderer

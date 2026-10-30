@@ -4,7 +4,7 @@
 
 ## Working identity
 
-- **Project:** Three HUD
+- **Project:** HUD
 - **Package name:** `@gvaste/hud`
 - **Product kind:** retained-mode, canvas-native HUD/UI library for Three.js
 - **Primary integration:** vanilla TypeScript/JavaScript

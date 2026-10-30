@@ -152,7 +152,7 @@ const rows = scenarios
   .join("\n");
 fs.writeFileSync(
   path.join(outDir, "reports", "visual-report.html"),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>Three HUD visual matrix</title></head><body><h1>Visual scenario matrix</h1><p>Three.js ${three}. Thresholds: VISUAL_THRESHOLDS.md. Experimental webgpu-windfoil is report-only.</p><table border="1"><thead><tr><th>id</th><th>profile</th><th>renderer</th><th>backend</th><th>three</th><th>browser</th><th>dpr</th><th>font</th><th>gate</th></tr></thead><tbody>${rows}</tbody></table></body></html>\n`,
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>HUD visual matrix</title></head><body><h1>Visual scenario matrix</h1><p>Three.js ${three}. Thresholds: VISUAL_THRESHOLDS.md. Experimental webgpu-windfoil is report-only.</p><table border="1"><thead><tr><th>id</th><th>profile</th><th>renderer</th><th>backend</th><th>three</th><th>browser</th><th>dpr</th><th>font</th><th>gate</th></tr></thead><tbody>${rows}</tbody></table></body></html>\n`,
 );
 console.log(
   JSON.stringify({

@@ -35,7 +35,7 @@ fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, "metrics.json"), `${JSON.stringify(report, null, 2)}\n`);
 fs.writeFileSync(
   path.join(dir, "visual-report.html"),
-  `<!doctype html><meta charset="utf-8"><title>Three HUD primitive regression</title><pre>${JSON.stringify(report, null, 2)}</pre>\n`,
+  `<!doctype html><meta charset="utf-8"><title>HUD primitive regression</title><pre>${JSON.stringify(report, null, 2)}</pre>\n`,
 );
 console.log(
   JSON.stringify({

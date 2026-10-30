@@ -1,6 +1,6 @@
 # Security Policy
 
-Three HUD is a client-side rendering library. Report supply-chain faults, unsafe font or URL loads, unbounded GPU allocation, prototype pollution, worker leaks, and private data in diagnostics.
+HUD is a client-side rendering library. Report supply-chain faults, unsafe font or URL loads, unbounded GPU allocation, prototype pollution, worker leaks, and private data in diagnostics.
 
 ## Supported versions
 

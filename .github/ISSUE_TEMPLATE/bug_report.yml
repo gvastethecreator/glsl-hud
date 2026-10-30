@@ -1,5 +1,5 @@
 name: Bug report
-description: Report behavior that contradicts a documented or verified Three HUD contract.
+description: Report behavior that contradicts a documented or verified HUD contract.
 title: "[BUG] "
 labels: ["bug", "status:needs-triage"]
 body:
@@ -10,7 +10,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Three HUD version or commit
+      label: HUD version or commit
       placeholder: 0.1.0 / commit SHA
     validations:
       required: true

@@ -2,7 +2,7 @@
 
 ## Coordinate spaces
 
-Three HUD names every coordinate space:
+HUD names every coordinate space:
 
 1. **Client space** — browser `clientX/clientY`.
 2. **Canvas CSS space** — coordinates inside the canvas element in CSS pixels.

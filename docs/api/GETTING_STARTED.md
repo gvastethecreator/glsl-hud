@@ -6,7 +6,7 @@ Install the package with Three.js 0.185 as a peer:
 pnpm add @gvaste/hud three@0.185.1
 ```
 
-The host owns the renderer, the canvas layout, and the animation loop. Three HUD draws an overlay after the game scene. The imports below are public package exports.
+The host owns the renderer, the canvas layout, and the animation loop. HUD draws an overlay after the game scene. The imports below are public package exports.
 
 ```ts
 import * as THREE from "three";

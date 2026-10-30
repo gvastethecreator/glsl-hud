@@ -1,4 +1,4 @@
-# Agent Guide — Three HUD
+# Agent Guide — HUD
 
 This repository is a specification-first, vanilla Three.js HUD library workspace. The public package must remain framework-neutral, canvas-native, explicit about GPU/resource ownership, and usable without React, HTML-rendered controls, or a package-owned frame loop.
 

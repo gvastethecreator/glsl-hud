@@ -2,7 +2,7 @@
 
 ## Executive finding
 
-Windfoil is valuable as an analytic-coverage text technique, but the reference repository is not a drop-in Three.js text component. Three HUD therefore treats it as an isolated, evidence-gated backend rather than as the architecture of the library.
+Windfoil is valuable as an analytic-coverage text technique, but the reference repository is not a drop-in Three.js text component. HUD therefore treats it as an isolated, evidence-gated backend rather than as the architecture of the library.
 
 ## What the reference implementation provides
 

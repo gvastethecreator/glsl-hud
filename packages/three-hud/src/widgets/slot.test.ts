@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  MONOCHROME_INVERT_THEME,
-  MONOCHROME_THEME,
-  themeColor,
-} from "../theme/theme.js";
+import { MONOCHROME_INVERT_THEME, MONOCHROME_THEME, themeColor } from "../theme/theme.js";
 import { Slot } from "./Slot.js";
 
 describe("slot", () => {

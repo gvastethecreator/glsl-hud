@@ -19,7 +19,9 @@ for (const symbol of ["HUD", "LinearBar", "createHudOverlayAdapter", "probeRende
 if (!gettingStarted.includes("hud.dispose()")) throw new Error("getting-started missing dispose");
 if (!gettingStarted.includes("@gvaste/three-hud"))
   throw new Error("getting-started missing public import");
-if (!pkg.exports?.["."] || !pkg.exports?.["./text/windfoil"])
+if (!gettingStarted.includes("@gvaste/three-hud/three"))
+  throw new Error("getting-started missing the Three.js adapter subpath");
+if (!pkg.exports?.["."] || !pkg.exports?.["./three"] || !pkg.exports?.["./text/windfoil"])
   throw new Error("packed export map missing getting-started imports");
 const widgets = fs.readFileSync("docs/api/WIDGETS.md", "utf8");
 for (const widget of [
@@ -37,7 +39,10 @@ for (const widget of [
 }
 if (!fs.existsSync("apps/playground/src/labs/capability.ts"))
   throw new Error("missing playground capability lab");
-if (!source.includes("PIXEL_THEME"))
-  throw new Error("playground missing PIXEL_THEME showcase path");
+if (!source.includes("MONOCHROME_THEME"))
+  throw new Error("playground missing the MONOCHROME_THEME starter skin");
+const showcase = fs.readFileSync(path.resolve("apps/playground/src/showcase.ts"), "utf8");
+if (!showcase.includes("createSciFiTheme") || !showcase.includes("@gvaste/three-hud/three"))
+  throw new Error("playground showcase missing the sci-fi theme or the Three adapter subpath");
 if (!source.includes("setFontId")) throw new Error("playground missing setFontId backend switch");
 console.log("examples:verify passed");

@@ -18,7 +18,6 @@ import {
   animateValue,
   bindInteraction,
   connectHudPointerEvents,
-  createHudOverlayAdapter,
   createSciFiTheme,
   enter,
   exit,
@@ -27,6 +26,7 @@ import {
   type HudIconName,
   type OverlayRendererLike,
 } from "@gvaste/three-hud";
+import { createHudOverlayAdapter } from "@gvaste/three-hud/three";
 import * as THREE from "three";
 
 // ---------------------------------------------------------------- setup

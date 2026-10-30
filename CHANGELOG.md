@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Breaking: `createHudOverlayAdapter` and `HudResourcePool` moved to `@gvaste/three-hud/three`. The main entry no longer imports Three.js, and `three` is an optional peer. A boundary check keeps it that way.
 - Package scope is now `@gvaste/three-hud` (was the `@scope` placeholder). Not published.
 - Animation: `hud.animator` (tweens, springs, tickers) stepped by `hud.update(delta)`; `enter`/`exit` transitions, `animateValue`, `animateBar`, `bindInteraction`. See [MOTION_AND_THEME.md](docs/api/MOTION_AND_THEME.md).
 - Effects: `Glow` and `Scanlines` primitives on the WebGL overlay.

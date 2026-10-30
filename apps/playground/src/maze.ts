@@ -77,7 +77,11 @@ export function isWallCell(grid: MazeGrid, x: number, z: number): boolean {
   return grid.walls[z * grid.width + x] === true;
 }
 
-export function openNeighbors(grid: MazeGrid, x: number, z: number): Array<{ x: number; z: number }> {
+export function openNeighbors(
+  grid: MazeGrid,
+  x: number,
+  z: number,
+): Array<{ x: number; z: number }> {
   const cells: Array<{ x: number; z: number }> = [];
   const dirs = [
     { x: 0, z: -1 },
@@ -220,7 +224,11 @@ function addUniqueEdge(
   positions.push(ax, ay, az, bx, by, bz);
 }
 
-function cellBounds(grid: MazeGrid, x: number, z: number): {
+function cellBounds(
+  grid: MazeGrid,
+  x: number,
+  z: number,
+): {
   x0: number;
   x1: number;
   z0: number;
@@ -244,14 +252,23 @@ function makeLineMesh(positions: number[], material: THREE.LineBasicMaterial): T
   return mesh;
 }
 
-function wireBox(sx: number, sy: number, sz: number, material: THREE.LineBasicMaterial): THREE.LineSegments {
+function wireBox(
+  sx: number,
+  sy: number,
+  sz: number,
+  material: THREE.LineBasicMaterial,
+): THREE.LineSegments {
   const box = new THREE.BoxGeometry(sx, sy, sz);
   const geometry = new THREE.EdgesGeometry(box);
   box.dispose();
   return new THREE.LineSegments(geometry, material);
 }
 
-function makePickup(kind: string, ink: THREE.LineBasicMaterial, shade: THREE.LineBasicMaterial): THREE.Object3D {
+function makePickup(
+  kind: string,
+  ink: THREE.LineBasicMaterial,
+  shade: THREE.LineBasicMaterial,
+): THREE.Object3D {
   const group = new THREE.Group();
   if (kind === "orb") {
     group.add(wireBox(0.22, 0.22, 0.22, ink));

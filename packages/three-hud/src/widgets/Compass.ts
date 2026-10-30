@@ -155,8 +155,7 @@ export class Compass extends HudNode {
     const south = this.marks[2];
     const west = this.marks[3];
     if (north) north.setPosition(cx - north.size.width / 2, 2);
-    if (east)
-      east.setPosition(this.size.width - east.size.width - 3, cy - east.size.height / 2);
+    if (east) east.setPosition(this.size.width - east.size.width - 3, cy - east.size.height / 2);
     if (south)
       south.setPosition(cx - south.size.width / 2, this.size.height - south.size.height - 2);
     if (west) west.setPosition(3, cy - west.size.height / 2);
@@ -166,9 +165,6 @@ export class Compass extends HudNode {
     this.headingLabel.setText(face);
     this.hub.setPosition(cx - this.hub.size.width / 2, cy - this.hub.size.height / 2);
     this.headingLabel.visible = false;
-    this.headingLabel.setPosition(
-      cx - this.headingLabel.size.width / 2,
-      cy + 6,
-    );
+    this.headingLabel.setPosition(cx - this.headingLabel.size.width / 2, cy + 6);
   }
 }

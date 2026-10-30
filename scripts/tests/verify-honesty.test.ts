@@ -5,7 +5,8 @@ function run(command: string) {
   return spawnSync(command, { encoding: "utf8", shell: true, cwd: process.cwd() });
 }
 
-describe("e10 verify honesty", () => {
+// Each case spawns a full pnpm script (bundle:verify packs the library), far past the 5s default.
+describe("e10 verify honesty", { timeout: 180_000 }, () => {
   it("fails visual-matrix --verify when webgl-baseline rows are CPU raster", () => {
     const result = run("pnpm exec tsx scripts/visual-matrix.ts --verify");
     expect(result.status).not.toBe(0);

@@ -12,7 +12,6 @@ import {
   Panel,
   RadialBar,
   connectHudPointerEvents,
-  createHudOverlayAdapter,
   probeRendererCapabilities,
   resolveViewport,
   themeColor,
@@ -20,6 +19,7 @@ import {
   type OverlayRendererLike,
 } from "@gvaste/three-hud";
 import { createWindfoilThreeSpike, preprocessWindfoilFace } from "@gvaste/three-hud/text/windfoil";
+import { createHudOverlayAdapter } from "@gvaste/three-hud/three";
 import * as THREE from "three";
 import { WebGPURenderer } from "three/webgpu";
 import {
@@ -621,9 +621,7 @@ function layoutHud(): void {
   const ammoX = Math.round(barX + barW + torchGap);
   ammo.setPosition(
     ammoX,
-    short
-      ? Math.round(stackBottom - gap - ammo.size.height)
-      : health.position.y,
+    short ? Math.round(stackBottom - gap - ammo.size.height) : health.position.y,
   );
   if (boxesOverlap(ammo.worldBounds(), hotbar.worldBounds(), 4)) {
     ammo.setPosition(
@@ -638,13 +636,15 @@ function layoutHud(): void {
       Math.round(ammo.position.y + Math.max(0, (ammo.size.height - ammoCaption.size.height) / 2)),
     );
   }
-  ammoCaption.visible =
-    !short && ammoCaption.position.x + ammoCaption.size.width <= width - pad;
+  ammoCaption.visible = !short && ammoCaption.position.x + ammoCaption.size.width <= width - pad;
 
   title.setPosition(pad, top);
   title.visible =
     !short && title.position.x + title.size.width < (mapOn ? panel.position.x : right) - 8;
-  lookHint.setPosition(pad, title.visible ? Math.round(title.position.y + title.size.height + 4) : top);
+  lookHint.setPosition(
+    pad,
+    title.visible ? Math.round(title.position.y + title.size.height + 4) : top,
+  );
   if (
     lookHint.visible &&
     lookHint.position.x + lookHint.size.width > (mapOn ? panel.position.x : right) - 8
@@ -668,12 +668,13 @@ function layoutHud(): void {
   logPanel.background.setSize(logPanel.size.width, logPanel.size.height);
   logPanel.setPosition(logX, logY);
 
-  const compassX = Math.round(Math.max(pad, Math.min(right - compassSize, width - pad - compassSize)));
+  const compassX = Math.round(
+    Math.max(pad, Math.min(right - compassSize, width - pad - compassSize)),
+  );
   if (compact) {
     const underMap = mapOn ? panel.position.y + panel.size.height + 12 : top;
     compass.setPosition(compassX, Math.round(underMap));
-    compass.visible =
-      compassOn && compass.position.y + compassSize <= health.position.y - 8;
+    compass.visible = compassOn && compass.position.y + compassSize <= health.position.y - 8;
   } else {
     const y = Math.min(hotbar.position.y + hotH - compassSize, height - pad - compassSize);
     compass.setPosition(
@@ -681,10 +682,7 @@ function layoutHud(): void {
       Math.round(Math.max(mapOn ? panel.position.y + panel.size.height + 12 : top, y)),
     );
     compass.visible = compassOn;
-    if (
-      compass.visible &&
-      boxesOverlap(compass.worldBounds(), health.worldBounds(), 8)
-    ) {
+    if (compass.visible && boxesOverlap(compass.worldBounds(), health.worldBounds(), 8)) {
       compass.visible = false;
     }
   }
@@ -695,10 +693,7 @@ function layoutHud(): void {
     compass.setPosition(Math.round(width - pad - compassSize), compass.position.y);
   }
   if (compass.visible && compass.position.x < pad) compass.visible = false;
-  if (
-    compass.visible &&
-    boxesOverlap(compass.worldBounds(), hotbar.worldBounds(), 6)
-  ) {
+  if (compass.visible && boxesOverlap(compass.worldBounds(), hotbar.worldBounds(), 6)) {
     compass.setPosition(compass.position.x, Math.round(hotbar.position.y - gap - compassSize));
     if (compass.position.y < (mapOn ? panel.position.y + panel.size.height + 8 : top)) {
       compass.visible = false;
@@ -706,7 +701,10 @@ function layoutHud(): void {
   }
 
   placeHotMarks();
-  crosshair.setPosition(width / 2 - crosshair.size.width / 2, height / 2 - crosshair.size.height / 2);
+  crosshair.setPosition(
+    width / 2 - crosshair.size.width / 2,
+    height / 2 - crosshair.size.height / 2,
+  );
 }
 
 function activeTheme(): HudTheme {
@@ -926,6 +924,12 @@ const diagnostics = {
       speed: take(speedBar),
       map: take(panel),
       tray: take(trayTitle),
+      trayPos: take(trayPos),
+      trayHead: take(trayHead),
+      ...Object.fromEntries(
+        [health, stamina, explore, speedBar].map((bar) => [`${bar.id}Label`, take(bar.labelNode)]),
+      ),
+      ...Object.fromEntries(logLabels.map((line, index) => [`log${index}`, take(line)])),
     };
   },
 };

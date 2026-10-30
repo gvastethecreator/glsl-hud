@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { gzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const report = spawnSync("pnpm run bundle:report", { shell: true, stdio: "inherit", cwd: root });
@@ -35,16 +35,31 @@ const tarball = fs.readdirSync(packDir).find((name) => name.endsWith(".tgz"));
 if (!tarball) throw new Error("this-run pack produced no .tgz");
 const tarballPath = path.join(packDir, tarball);
 
-const extracted = spawnSync("tar", ["-xOf", tarballPath, "package/dist/index.js"], {
-  encoding: "buffer",
-});
-if (extracted.status !== 0 || !extracted.stdout || extracted.stdout.length === 0) {
+const entry = readTarEntry(gunzipSync(fs.readFileSync(tarballPath)), "package/dist/index.js");
+if (!entry || entry.length === 0) {
   throw new Error("could not extract package/dist/index.js from this-run packed tarball");
 }
-const packedMainEntryGzipKiB = gzipSync(extracted.stdout).length / 1024;
+const packedMainEntryGzipKiB = gzipSync(entry).length / 1024;
 const line = `packedMainEntryGzipKiB: ${packedMainEntryGzipKiB.toFixed(2)} budgetKiB: ${budgetKiB}`;
 console.log(line);
 if (packedMainEntryGzipKiB > budgetKiB) {
   throw new Error(`${line} exceeds ceiling`);
 }
 console.log("bundle:verify passed");
+
+/** Reads one file from an uncompressed ustar archive; avoids platform `tar` differences. */
+function readTarEntry(tar, wanted) {
+  const field = (offset, length, header) =>
+    header.toString("utf8", offset, offset + length).replace(/\u0000.*$/s, "");
+  for (let offset = 0; offset + 512 <= tar.length;) {
+    const header = tar.subarray(offset, offset + 512);
+    const name = field(0, 100, header);
+    if (!name) return null;
+    const prefix = field(345, 155, header);
+    const size = Number.parseInt(field(124, 12, header).trim() || "0", 8);
+    const body = offset + 512;
+    if ((prefix ? `${prefix}/${name}` : name) === wanted) return tar.subarray(body, body + size);
+    offset = body + Math.ceil(size / 512) * 512;
+  }
+  return null;
+}

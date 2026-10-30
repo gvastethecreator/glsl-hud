@@ -10,12 +10,8 @@ The host owns the renderer, the canvas layout, and the animation loop. Three HUD
 
 ```ts
 import * as THREE from "three";
-import {
-  HUD,
-  LinearBar,
-  createHudOverlayAdapter,
-  probeRendererCapabilities,
-} from "@gvaste/three-hud";
+import { HUD, LinearBar, probeRendererCapabilities } from "@gvaste/three-hud";
+import { createHudOverlayAdapter } from "@gvaste/three-hud/three";
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 const scene = new THREE.Scene();
@@ -78,12 +74,7 @@ Playground keys:
 Start a black-and-white HUD with `createMonochromeTheme()`:
 
 ```ts
-import {
-  LinearBar,
-  MONOCHROME_THEME,
-  createMonochromeTheme,
-  themeColor,
-} from "@gvaste/three-hud";
+import { LinearBar, MONOCHROME_THEME, createMonochromeTheme, themeColor } from "@gvaste/three-hud";
 
 const theme = MONOCHROME_THEME;
 const ink = themeColor(theme, "text");

@@ -40,6 +40,10 @@ Three.js remains external in library builds.
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./three": {
+      "types": "./dist/three.d.ts",
+      "import": "./dist/three.js"
+    },
     "./text/windfoil": {
       "types": "./dist/text/windfoil.d.ts",
       "import": "./dist/text/windfoil.js"
@@ -82,6 +86,10 @@ It may not import:
 - font parser used only by an optional backend;
 - browser worker;
 - playground/test code.
+
+## Renderer adapter subpath
+
+The main entry is renderer-agnostic and imports no Three.js, type-only imports included. `./three` holds the Three.js overlay adapter (`createHudOverlayAdapter`, `HudResourcePool`). `three` is an optional peer for hosts that only use the core. `pnpm run architecture:verify` walks the imports of `.`, `./text/sdf`, `./text/bitmap`, and `./testing` and fails if any reaches `three`.
 
 ## Experimental subpaths
 

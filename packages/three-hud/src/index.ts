@@ -205,11 +205,6 @@ export {
 } from "./render/overlayProfile.js";
 export { encodeOverlayQueue } from "./render/encodeOverlayQueue.js";
 export { effectiveClip, intersectRects } from "./render/clip.js";
-export {
-  createHudOverlayAdapter,
-  type HudOverlayAdapter,
-  type HudOverlayAdapterOptions,
-} from "./render/createHudOverlayAdapter.js";
 export type {
   HudBlendMode,
   HudScaleMode,
@@ -249,11 +244,6 @@ export {
   type RenderBatch,
   type RenderQueueSnapshot,
 } from "./render/renderQueue.js";
-export {
-  HudResourcePool,
-  type PoolDiagnostics,
-  type HudResourcePoolOptions,
-} from "./render/resourcePool.js";
 export {
   createGlyphRun,
   fontCacheKey,

@@ -40,7 +40,13 @@ test("compact 390x844 keeps the compass inside the canvas", async ({ page }) => 
   await page.goto("/");
   await expect(page.locator("canvas")).toBeVisible();
   const box = await page.evaluate(() => {
-    const host = (globalThis as { __PLAYGROUND__?: { boxes: () => Record<string, { x: number; y: number; w: number; h: number; v: boolean }> } }).__PLAYGROUND__;
+    const host = (
+      globalThis as {
+        __PLAYGROUND__?: {
+          boxes: () => Record<string, { x: number; y: number; w: number; h: number; v: boolean }>;
+        };
+      }
+    ).__PLAYGROUND__;
     const compass = host?.boxes().compass;
     const width = Math.max(1, document.documentElement.clientWidth);
     const height = Math.max(1, document.documentElement.clientHeight);

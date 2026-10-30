@@ -18,6 +18,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./three": {
+      "types": "./dist/three.d.ts",
+      "import": "./dist/three.js"
+    },
     "./text/windfoil": {
       "types": "./dist/text/windfoil.d.ts",
       "import": "./dist/text/windfoil.js"
@@ -57,6 +61,11 @@
   },
   "peerDependencies": {
     "three": ">=0.185.0 <0.186.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=22.12.0"

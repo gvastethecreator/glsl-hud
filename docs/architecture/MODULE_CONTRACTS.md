@@ -91,6 +91,9 @@ packages/three-hud/src/text/backends/**
   !-> input/**
   !-> apps/**
 
+packages/three-hud/src/{index,text/sdf,text/bitmap,testing/index}.ts
+  !-> three (transitively; only src/three.ts and text/windfoil may reach it)
+
 packages/three-hud/**
   !-> apps/**
   !-> fixtures/**

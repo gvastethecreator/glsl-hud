@@ -71,6 +71,28 @@ for (const file of walkFiles(path.join(sourceRoot, "contracts"), (value) => /\.t
     );
 }
 
+// Only the `./three` adapter (and the experimental WebGPU Windfoil spike) may reach Three.js.
+// Walk every other public entry's relative imports, type-only ones included.
+for (const entry of ["index.ts", "text/sdf.ts", "text/bitmap.ts", "testing/index.ts"]) {
+  const seen = new Set();
+  const stack = [path.join(sourceRoot, entry)];
+  while (stack.length) {
+    const file = stack.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    for (const specifier of importSpecifiers(stripComments(fs.readFileSync(file, "utf8")))) {
+      if (/^three(?:\/|$)/.test(specifier)) {
+        errors.push(
+          `Renderer-agnostic entry ${entry} reaches Three.js: ${toPosix(path.relative(repoRoot, file))} imports ${specifier}.`,
+        );
+      }
+      if (specifier.startsWith(".")) {
+        stack.push(path.resolve(path.dirname(file), specifier).replace(/\.js$/, ".ts"));
+      }
+    }
+  }
+}
+
 const voidIdent = /\bvoid\s+[A-Za-z_]\w*\s*;/;
 for (const file of walkFiles(sourceRoot, (value) => /\.ts$/.test(value))) {
   if (/\.test\.ts$/.test(file)) continue;

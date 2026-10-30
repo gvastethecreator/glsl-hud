@@ -1,10 +1,6 @@
 import { HudNode, type HudNodeOptions } from "../core/HudNode.js";
 import { DirtyFlag } from "../core/DirtyFlags.js";
-import {
-  defaultHudFonts,
-  type FontRegistry,
-  type HudTextBackendId,
-} from "../text/fontRegistry.js";
+import { defaultHudFonts, type FontRegistry, type HudTextBackendId } from "../text/fontRegistry.js";
 import { layoutText, type LayoutTextResult } from "../text/layoutText.js";
 
 export type LabelOptions = HudNodeOptions &

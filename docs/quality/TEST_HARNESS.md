@@ -1,6 +1,6 @@
 # Unit-test harness
 
-Helpers live on `@scope/three-hud/testing`. They are not part of the main package export.
+Helpers live on `@gvaste/three-hud/testing`. They are not part of the main package export.
 
 | Helper                                             | Contract                                                                                                        |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |

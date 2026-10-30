@@ -240,8 +240,11 @@ export class HudResourcePool {
         grown.setColorAt(index, color);
       }
     }
+    // The adapter orders shape/text batches by renderOrder; a grown mesh must keep its slot.
+    grown.renderOrder = previous.renderOrder;
     if (previous.parent) previous.parent.add(grown);
     previous.removeFromParent();
+    previous.geometry.dispose();
     previous.dispose();
     this.mesh = grown;
   }

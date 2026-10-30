@@ -41,7 +41,9 @@ import {
   type OverlayRendererLike,
 } from "./overlayState.js";
 import {
+  SHAPE_GLOW,
   SHAPE_IMAGE,
+  SHAPE_SCANLINES,
   SHAPE_LINE,
   SHAPE_RECT,
   SHAPE_RING,
@@ -50,11 +52,18 @@ import {
   createOverlayShaderMaterial,
   createTextMaterial,
 } from "./overlayMaterial.js";
-import { ASCII_ATLAS_HEIGHT, ASCII_ATLAS_WIDTH, rasterAsciiAtlas } from "../text/asciiAtlas.js";
+import {
+  ASCII_ATLAS_HEIGHT,
+  ASCII_ATLAS_WIDTH,
+  rasterAsciiAtlas,
+  type GlyphAtlasImage,
+} from "../text/asciiAtlas.js";
 import type { HudDrawCommand, ShapeParams } from "./commands.js";
 
 export type HudOverlayAdapterOptions = Readonly<{
   renderer: OverlayRendererLike;
+  /** Replaces the built-in 5×7 SDF atlas used by non-pixel fonts; same 16×6 ASCII grid. */
+  textAtlas?: GlyphAtlasImage;
   clearDepth?: boolean;
   cssViewport?: ReadonlyRect;
 }>;
@@ -86,7 +95,7 @@ export function createHudOverlayAdapter(options: HudOverlayAdapterOptions): HudO
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 10);
   camera.position.z = 1;
   const owned: DisposableResource[] = [];
-  const sdfAtlas = own(createAtlasTexture(true, LinearFilter));
+  const sdfAtlas = own(createAtlasTexture(true, LinearFilter, options.textAtlas));
   const pixelAtlas = own(createAtlasTexture(false, NearestFilter));
   const webgpuSafe = profile === "webgpu";
   const shapeMaterial = own(
@@ -320,13 +329,37 @@ export function createHudOverlayAdapter(options: HudOverlayAdapterOptions): HudO
       return;
     }
     if (command.kind !== "shape") return;
-    if (
-      webgpuSafe &&
-      (command.shape === "line" || command.shape === "ring" || command.shape === "rounded-rect")
-    ) {
+    if (webgpuSafe && command.shape !== "rect") return;
+    const params = command.shapeParams;
+    if (command.shape === "glow" || command.shape === "scanlines") {
+      if (command.clip && !intersectRects(command.bounds, command.clip)) return;
+      placeRect(command.bounds, transform);
+      const slot = pool.acquireSlot();
+      if (command.shape === "glow") {
+        pool.writeInstance(slot, rectMatrix, command.fill, {
+          shape: SHAPE_GLOW,
+          params: [params?.inset === true ? 1 : 0, 0, 0, command.opacity],
+          uv: [
+            command.bounds.width,
+            command.bounds.height,
+            params?.spread ?? 12,
+            params?.radius ?? 0,
+          ],
+        });
+      } else {
+        const dpr = transform.dpr;
+        pool.writeInstance(slot, rectMatrix, command.fill, {
+          shape: SHAPE_SCANLINES,
+          params: [
+            Math.max(2, (params?.spacing ?? 3) * dpr),
+            params?.intensity ?? 0.18,
+            (params?.phase ?? 0) * dpr,
+            command.opacity,
+          ],
+        });
+      }
       return;
     }
-    const params = command.shapeParams;
     if (command.shape === "line" && params) {
       placeLine(params, transform);
       const slot = pool.acquireSlot();
@@ -404,11 +437,7 @@ export function createHudOverlayAdapter(options: HudOverlayAdapterOptions): HudO
   }
 }
 
-function indexLayerNodes(
-  layer: HudLayer,
-  node: HudNode,
-  into: Map<string, HudLayer>,
-): void {
+function indexLayerNodes(layer: HudLayer, node: HudNode, into: Map<string, HudLayer>): void {
   into.set(node.id, layer);
   for (const child of node.children) indexLayerNodes(layer, child, into);
 }
@@ -473,12 +502,12 @@ function snapDrawBounds(
 function createAtlasTexture(
   sdf: boolean,
   filter: typeof NearestFilter | typeof LinearFilter,
+  image?: GlyphAtlasImage,
 ): Texture {
-  const data = rasterAsciiAtlas(sdf);
   const texture = new DataTexture(
-    data,
-    ASCII_ATLAS_WIDTH,
-    ASCII_ATLAS_HEIGHT,
+    image?.data ?? rasterAsciiAtlas(sdf),
+    image?.width ?? ASCII_ATLAS_WIDTH,
+    image?.height ?? ASCII_ATLAS_HEIGHT,
     RGBAFormat,
     UnsignedByteType,
   );

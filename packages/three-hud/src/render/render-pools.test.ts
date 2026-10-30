@@ -7,6 +7,7 @@ const identity = new Matrix4();
 describe("render-pools", () => {
   it("draws 100 primitives with one shared geometry and one material", () => {
     const pool = new HudResourcePool({ initialCapacity: 16 });
+    pool.mesh.renderOrder = 2;
     pool.beginFrame();
     for (let index = 0; index < 100; index += 1) {
       const slot = pool.acquireSlot();
@@ -20,6 +21,8 @@ describe("render-pools", () => {
     expect(stats.instanceCapacity).toBeGreaterThanOrEqual(100);
     expect(stats.growCount).toBeGreaterThan(0);
     expect(stats.growCount).toBeLessThanOrEqual(8);
+    // Text batches draw above shapes only while the grown mesh keeps its render order.
+    expect(pool.mesh.renderOrder).toBe(2);
     pool.dispose();
   });
 

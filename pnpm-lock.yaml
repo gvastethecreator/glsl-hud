@@ -47,7 +47,7 @@ importers:
 
   apps/playground:
     dependencies:
-      '@scope/three-hud':
+      '@gvaste/three-hud':
         specifier: workspace:*
         version: link:../../packages/three-hud
       three:

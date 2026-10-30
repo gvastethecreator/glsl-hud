@@ -1,7 +1,7 @@
 {
   "schemaVersion": "three-hud/release-status/v0",
   "releaseReady": false,
-  "reason": "HUD-073 closed locally. Registry publish is blocked: npm whoami ENEEDAUTH and pnpm publish 404 for placeholder @scope/three-hud. validate:release fails at assert-release-ready by design.",
+  "reason": "HUD-073 closed locally. Registry publish is blocked: npm whoami ENEEDAUTH; @gvaste/three-hud is not yet published (the earlier 404 was for the old @scope placeholder). validate:release fails at assert-release-ready by design.",
   "requiredClosingTicket": "HUD-073",
   "version": "0.1.0",
   "localTag": "v0.1.0",

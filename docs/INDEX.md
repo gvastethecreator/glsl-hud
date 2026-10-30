@@ -4,6 +4,7 @@
 
 - `api/GETTING_STARTED.md` — host-owned renderer overlay path.
 - `api/WIDGETS.md` — widget recipes and playground labs.
+- `api/MOTION_AND_THEME.md` — animation clock, transitions, effects, sci-fi theme.
 - `api/TYPOGRAPHY.md` — font sources, backends, and license rules.
 - `api/KNOWN_LIMITATIONS.md` — v0.1 backend status, scope, and rollback.
 

@@ -107,6 +107,13 @@ export function rasterAsciiAtlas(sdf = false): Uint8Array {
   return data;
 }
 
+/** RGBA glyph atlas laid out on the 16×6 ASCII grid (alpha carries coverage or distance). */
+export type GlyphAtlasImage = Readonly<{
+  width: number;
+  height: number;
+  data: Uint8Array;
+}>;
+
 export type RasterText = Readonly<{
   width: number;
   height: number;
@@ -146,7 +153,7 @@ export function rasterText(text: string, color: number, pixelSize = 2): RasterTe
   return { width, height, data };
 }
 
-function writeSignedDistanceField(
+export function writeSignedDistanceField(
   data: Uint8Array,
   width: number,
   height: number,

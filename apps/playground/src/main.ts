@@ -18,8 +18,8 @@ import {
   themeColor,
   type HudTheme,
   type OverlayRendererLike,
-} from "@scope/three-hud";
-import { createWindfoilThreeSpike, preprocessWindfoilFace } from "@scope/three-hud/text/windfoil";
+} from "@gvaste/three-hud";
+import { createWindfoilThreeSpike, preprocessWindfoilFace } from "@gvaste/three-hud/text/windfoil";
 import * as THREE from "three";
 import { WebGPURenderer } from "three/webgpu";
 import {
@@ -1018,7 +1018,7 @@ function writeStatus(): void {
   const height = Math.max(1, host.clientHeight);
   status.textContent = [
     "v0.1.0",
-    "package:@scope/three-hud",
+    "package:@gvaste/three-hud",
     useWebgpu ? "webgpu overlay-limited" : "webgl",
     `${width}x${height}`,
     invertHud ? "invert" : "night",

@@ -24,7 +24,7 @@ labels:
 
 ## Outcome
 
-A clone-ready pnpm workspace exists with one publishable `@scope/three-hud` package, one vanilla playground consumer, one packed external-consumer fixture, and no application-only dependencies in the library package.
+A clone-ready pnpm workspace exists with one publishable `@gvaste/three-hud` package, one vanilla playground consumer, one packed external-consumer fixture, and no application-only dependencies in the library package.
 
 ## Scope
 
@@ -45,7 +45,7 @@ A clone-ready pnpm workspace exists with one publishable `@scope/three-hud` pack
 
 - `pnpm install` succeeds on the documented Node and pnpm baseline.
 - `pnpm run workspace:check` verifies required roots and package metadata.
-- `pnpm --filter @scope/three-hud pack --dry-run` lists only approved publication files.
+- `pnpm --filter @gvaste/three-hud pack --dry-run` lists only approved publication files.
 
 ## Evidence to attach
 

@@ -1,7 +1,12 @@
 import { collectPaintOrder } from "../core/order.js";
 import type { HudLayer } from "../core/HudLayer.js";
 import type { HudNode } from "../core/HudNode.js";
-import { composeBatchKey, type GlyphQuad, type ShapeParams } from "./commands.js";
+import {
+  composeBatchKey,
+  type GlyphQuad,
+  type HudShapeKind,
+  type ShapeParams,
+} from "./commands.js";
 import { effectiveClip, intersectRects } from "./clip.js";
 import { RenderQueue } from "./renderQueue.js";
 import type { OverlayRendererProfile } from "./overlayProfile.js";
@@ -101,8 +106,14 @@ export function encodeOverlayQueue(
   return queue;
 }
 
-function shapeOf(node: { primitive?: string }): "rect" | "rounded-rect" | "line" | "ring" {
-  if (node.primitive === "rounded-rect" || node.primitive === "line" || node.primitive === "ring")
+function shapeOf(node: { primitive?: string }): HudShapeKind {
+  if (
+    node.primitive === "rounded-rect" ||
+    node.primitive === "line" ||
+    node.primitive === "ring" ||
+    node.primitive === "glow" ||
+    node.primitive === "scanlines"
+  )
     return node.primitive;
   return "rect";
 }
@@ -122,9 +133,28 @@ function shapeParams(node: unknown): ShapeParams | undefined {
     startAngle?: number;
     sweep?: number;
     progressSweep?: () => number;
+    spread?: number;
+    inset?: boolean;
+    spacing?: number;
+    intensity?: number;
+    phase?: number;
     parent?: HudNode | null;
     position?: { x: number; y: number };
   };
+  if (record.primitive === "glow") {
+    return {
+      radius: numberOr(record.radius, 0),
+      spread: numberOr(record.spread, 12),
+      inset: record.inset === true,
+    };
+  }
+  if (record.primitive === "scanlines") {
+    return {
+      spacing: numberOr(record.spacing, 3),
+      intensity: numberOr(record.intensity, 0.18),
+      phase: numberOr(record.phase, 0),
+    };
+  }
   if (record.primitive === "rounded-rect" && typeof record.radius === "number") {
     return { radius: record.radius };
   }

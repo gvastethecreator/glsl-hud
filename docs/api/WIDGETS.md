@@ -89,7 +89,7 @@ The widgets never mutate the host arrays.
 `createMonochromeTheme()` is grayscale HUD data. Use it as the first skin.
 
 ```ts
-import { MONOCHROME_THEME, themeColor } from "@scope/three-hud";
+import { MONOCHROME_THEME, themeColor } from "@gvaste/three-hud";
 
 const theme = MONOCHROME_THEME;
 const ink = themeColor(theme, "text");

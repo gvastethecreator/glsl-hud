@@ -3,7 +3,7 @@ import path from "node:path";
 
 const playground = path.resolve("apps/playground/src/main.ts");
 const source = fs.readFileSync(playground, "utf8");
-if (!source.includes("@scope/three-hud"))
+if (!source.includes("@gvaste/three-hud"))
   throw new Error("playground does not consume the public package");
 if (source.includes("../packages/three-hud/src/"))
   throw new Error("playground deep-imports package source");
@@ -17,7 +17,7 @@ for (const symbol of ["HUD", "LinearBar", "createHudOverlayAdapter", "probeRende
   if (!gettingStarted.includes(symbol)) throw new Error(`getting-started missing ${symbol}`);
 }
 if (!gettingStarted.includes("hud.dispose()")) throw new Error("getting-started missing dispose");
-if (!gettingStarted.includes("@scope/three-hud"))
+if (!gettingStarted.includes("@gvaste/three-hud"))
   throw new Error("getting-started missing public import");
 if (!pkg.exports?.["."] || !pkg.exports?.["./text/windfoil"])
   throw new Error("packed export map missing getting-started imports");

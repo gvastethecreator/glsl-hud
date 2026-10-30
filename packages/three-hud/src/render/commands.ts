@@ -2,7 +2,7 @@ import type { HudBlendMode, ReadonlyRect } from "../contracts/geometry.js";
 
 export type { HudBlendMode };
 export type HudDrawKind = "shape" | "image" | "text" | "debug";
-export type HudShapeKind = "rect" | "rounded-rect" | "line" | "ring";
+export type HudShapeKind = "rect" | "rounded-rect" | "line" | "ring" | "glow" | "scanlines";
 
 export type ResourceHandle = Readonly<{
   kind: "texture" | "font" | "atlas";
@@ -33,6 +33,11 @@ export type ShapeParams = Readonly<{
   x2?: number;
   y2?: number;
   strokeWidth?: number;
+  spread?: number;
+  inset?: boolean;
+  spacing?: number;
+  intensity?: number;
+  phase?: number;
 }>;
 
 export type ShapeInstanceCommand = DrawCommandBase &

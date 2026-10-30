@@ -21,7 +21,7 @@ if (!fs.existsSync(distEntry)) {
 const packDir = fs.mkdtempSync(path.join(os.tmpdir(), "three-hud-pack-"));
 const pack = spawnSync(
   "pnpm",
-  ["--filter", "@scope/three-hud", "pack", "--pack-destination", packDir],
+  ["--filter", "@gvaste/three-hud", "pack", "--pack-destination", packDir],
   {
     cwd: root,
     encoding: "utf8",

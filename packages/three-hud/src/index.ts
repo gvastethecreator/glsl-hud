@@ -93,6 +93,37 @@ export { Compass, type CompassOptions } from "./widgets/Compass.js";
 export { Slot, type SlotData, type SlotOptions } from "./widgets/Slot.js";
 export { InventoryGrid, type InventoryGridOptions } from "./widgets/InventoryGrid.js";
 export { Hotbar, type HotbarOptions } from "./widgets/Hotbar.js";
+export { Icon, HUD_ICON_NAMES, type HudIconName, type IconOptions } from "./widgets/Icon.js";
+export { RadialMenu, type RadialMenuItem, type RadialMenuOptions } from "./widgets/RadialMenu.js";
+export { Glow, Scanlines, type GlowOptions, type ScanlinesOptions } from "./primitives/Effects.js";
+export {
+  HudAnimator,
+  HudEasings,
+  HudSpring,
+  type HudAnimation,
+  type HudEasing,
+  type HudNodeTweenOptions,
+  type HudNodeTweenProps,
+  type HudSpringOptions,
+  type HudTweenOptions,
+} from "./animation/animator.js";
+export {
+  animateBar,
+  animateValue,
+  bindInteraction,
+  enter,
+  exit,
+  type HudInteractionOptions,
+  type HudTransitionOptions,
+  type HudTransitionPreset,
+  type HudValueWidget,
+} from "./animation/effects.js";
+export {
+  DEFAULT_ATLAS_FAMILY,
+  rasterCanvasGlyphAtlas,
+  type CanvasGlyphAtlasOptions,
+} from "./text/canvasAtlas.js";
+export type { GlyphAtlasImage } from "./text/asciiAtlas.js";
 export { hitTest, isEligible } from "./input/hitTest.js";
 export {
   mapPointerToLayer,
@@ -114,6 +145,10 @@ export {
   DEFAULT_THEME,
   MONOCHROME_INVERT_THEME,
   MONOCHROME_THEME,
+  SCIFI_THEME,
+  createSciFiTheme,
+  type SciFiThemeOptions,
+  type HudThemeEffects,
   PIXEL_THEME,
   THEME_PRECEDENCE,
   applyStyle,

@@ -343,7 +343,7 @@ The initial system does not need Three.js raycasting because screen-space elemen
 ## 10. Public API sketch
 
 ```ts
-import { HUD, Label, LinearBar, RadialBar, Crosshair, InventoryGrid } from "@scope/three-hud";
+import { HUD, Label, LinearBar, RadialBar, Crosshair, InventoryGrid } from "@gvaste/three-hud";
 
 const hud = new HUD({
   renderer,

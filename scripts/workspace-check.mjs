@@ -31,10 +31,7 @@ if (rootPackage.packageManager !== "pnpm@11.22.0")
   errors.push(
     "Root packageManager must remain pinned to pnpm@11.22.0 until intentionally changed.",
   );
-if (library.name !== "@scope/three-hud")
-  errors.push(
-    "Library placeholder name must be @scope/three-hud until the scope decision is applied consistently.",
-  );
+if (library.name !== "@gvaste/three-hud") errors.push("Library name must be @gvaste/three-hud.");
 if (library.sideEffects !== false) errors.push("Library must declare sideEffects: false.");
 if (!library.peerDependencies?.three)
   errors.push("Library must declare Three.js as a peer dependency.");
@@ -48,8 +45,8 @@ for (const dependency of ["react", "react-dom"]) {
   if (playground.dependencies?.[dependency] || playground.devDependencies?.[dependency])
     errors.push(`Vanilla playground must not depend on ${dependency}.`);
 }
-if (playground.dependencies?.["@scope/three-hud"] !== "workspace:*")
-  errors.push("Playground must consume @scope/three-hud through workspace:* public exports.");
+if (playground.dependencies?.["@gvaste/three-hud"] !== "workspace:*")
+  errors.push("Playground must consume @gvaste/three-hud through workspace:* public exports.");
 
 for (const file of walkFiles(path.join(repoRoot, "apps", "playground", "src"), (value) =>
   /\.(?:ts|tsx|js|jsx)$/.test(value),

@@ -9,7 +9,7 @@ describe("sdf-adapter", () => {
   it("keeps the SDF adapter off the main entry and widgets", () => {
     expect("createSdfTextBackend" in main).toBe(false);
     expect("LinearBar" in main).toBe(true);
-    expect(SDF_PACKAGE_SUBPATH).toBe("@scope/three-hud/text/sdf");
+    expect(SDF_PACKAGE_SUBPATH).toBe("@gvaste/three-hud/text/sdf");
   });
 
   it("passes shared conformance and encodes multiline glyph runs", () => {

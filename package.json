@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "pnpm --filter @three-hud/playground dev",
     "build": "pnpm run build:lib && pnpm run build:playground",
-    "build:lib": "pnpm --filter @scope/three-hud build",
+    "build:lib": "pnpm --filter @gvaste/three-hud build",
     "build:playground": "pnpm --filter @three-hud/playground build",
     "clean": "node scripts/clean.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
@@ -31,7 +31,7 @@
     "tickets:index:check": "node scripts/generate-ticket-index.mjs --check",
     "tickets:github:dry": "node scripts/create-github-issues.mjs",
     "docs:check": "node scripts/check-doc-links.mjs",
-    "package:inspect": "pnpm --filter @scope/three-hud pack --dry-run",
+    "package:inspect": "pnpm --filter @gvaste/three-hud pack --dry-run",
     "package:verify": "node scripts/package-verify.mjs",
     "visual:windfoil": "vitest run packages/three-hud/src/text/windfoil-matrix.test.ts",
     "test:text-windfoil": "vitest run packages/three-hud/src/text/windfoil-adapter.test.ts",

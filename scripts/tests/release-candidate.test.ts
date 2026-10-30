@@ -27,12 +27,12 @@ describe("release-candidate", () => {
     expect(pkg.exports["./text/windfoil"]).toBeTruthy();
     expect(pkg.peerDependencies.three).toContain("0.185");
     expect(changelog).toContain("## 0.1.0");
-    expect(changelog).toContain("@scope/three-hud/text/windfoil");
+    expect(changelog).toContain("@gvaste/three-hud/text/windfoil");
     expect(limitations).toContain("Windfoil is experimental");
     expect(limitations).toContain("never overwrite a published version");
   });
 
-  it("keeps releaseReady false while the public package still uses the @scope placeholder", () => {
+  it("keeps releaseReady false until a registry publish is verified", () => {
     const pkg = JSON.parse(
       fs.readFileSync(path.join(root, "packages/three-hud/package.json"), "utf8"),
     ) as { name: string };
@@ -40,7 +40,7 @@ describe("release-candidate", () => {
       releaseReady: boolean;
       requiredClosingTicket: string;
     };
-    expect(pkg.name).toBe("@scope/three-hud");
+    expect(pkg.name).toBe("@gvaste/three-hud");
     expect(status.requiredClosingTicket).toBe("HUD-073");
     expect(status.releaseReady).toBe(false);
   });

@@ -8,7 +8,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@scope/three-hud": "file:./three-hud-package.tgz",
+    "@gvaste/three-hud": "file:./three-hud-package.tgz",
     "three": "0.185.1"
   },
   "devDependencies": {

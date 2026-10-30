@@ -11,7 +11,7 @@ import {
 import { encodeWindfoilInstances, type EncodedWindfoilDraw } from "./threeSpike.js";
 import type { WindfoilPreprocessResult } from "./types.js";
 
-export const WINDFOIL_PACKAGE_SUBPATH = "@scope/three-hud/text/windfoil";
+export const WINDFOIL_PACKAGE_SUBPATH = "@gvaste/three-hud/text/windfoil";
 export const WINDFOIL_EXPOSURE = "experimental" as const;
 
 export type PreparedWindfoilText = Readonly<{

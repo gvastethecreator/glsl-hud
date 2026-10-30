@@ -5,23 +5,23 @@ This is the API target for implementation tickets. It may change through accepte
 ## Installation
 
 ```bash
-pnpm add @scope/three-hud three
+pnpm add @gvaste/three-hud three
 ```
 
 Text backends are explicit subpath imports:
 
 ```ts
-import { createSdfTextBackend } from "@scope/three-hud/text/sdf";
-import { createBitmapTextBackend } from "@scope/three-hud/text/bitmap";
-import { createWindfoilTextBackend } from "@scope/three-hud/text/windfoil";
+import { createSdfTextBackend } from "@gvaste/three-hud/text/sdf";
+import { createBitmapTextBackend } from "@gvaste/three-hud/text/bitmap";
+import { createWindfoilTextBackend } from "@gvaste/three-hud/text/windfoil";
 ```
 
 ## Minimal lifecycle
 
 ```ts
 import * as THREE from "three";
-import { Hud, Label, LinearBar, type HudDiagnostic } from "@scope/three-hud";
-import { createSdfTextBackend } from "@scope/three-hud/text/sdf";
+import { Hud, Label, LinearBar, type HudDiagnostic } from "@gvaste/three-hud";
+import { createSdfTextBackend } from "@gvaste/three-hud/text/sdf";
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(innerWidth, innerHeight);

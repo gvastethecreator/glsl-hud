@@ -24,7 +24,7 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-const result = spawnSync("pnpm", ["--filter", "@scope/three-hud", "pack", "--dry-run"], {
+const result = spawnSync("pnpm", ["--filter", "@gvaste/three-hud", "pack", "--dry-run"], {
   cwd: root,
   stdio: "inherit",
   shell: process.platform === "win32",

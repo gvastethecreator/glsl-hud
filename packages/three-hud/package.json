@@ -1,5 +1,5 @@
 {
-  "name": "@scope/three-hud",
+  "name": "@gvaste/three-hud",
   "version": "0.1.0",
   "description": "Canvas-native retained HUD primitives, typography contracts, layout, and game widgets for Three.js.",
   "license": "MIT",

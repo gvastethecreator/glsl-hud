@@ -3,7 +3,7 @@
 Install the package with Three.js 0.185 as a peer:
 
 ```bash
-pnpm add @scope/three-hud three@0.185.1
+pnpm add @gvaste/three-hud three@0.185.1
 ```
 
 The host owns the renderer, the canvas layout, and the animation loop. Three HUD draws an overlay after the game scene. The imports below are public package exports.
@@ -15,7 +15,7 @@ import {
   LinearBar,
   createHudOverlayAdapter,
   probeRendererCapabilities,
-} from "@scope/three-hud";
+} from "@gvaste/three-hud";
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 const scene = new THREE.Scene();
@@ -33,7 +33,7 @@ await hud.initialize();
 
 const caps = await probeRendererCapabilities(renderer);
 if (!caps.windfoil.supported) {
-  // Keep SDF or bitmap. Do not import @scope/three-hud/text/windfoil on this device.
+  // Keep SDF or bitmap. Do not import @gvaste/three-hud/text/windfoil on this device.
 }
 
 let frameId = 0;
@@ -83,7 +83,7 @@ import {
   MONOCHROME_THEME,
   createMonochromeTheme,
   themeColor,
-} from "@scope/three-hud";
+} from "@gvaste/three-hud";
 
 const theme = MONOCHROME_THEME;
 const ink = themeColor(theme, "text");

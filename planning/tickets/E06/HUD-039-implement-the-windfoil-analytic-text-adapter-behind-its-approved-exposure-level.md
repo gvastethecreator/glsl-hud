@@ -28,7 +28,7 @@ labels:
 
 ## Outcome
 
-The approved Windfoil-derived implementation is available only through `@scope/three-hud/text/windfoil`, implements the canonical backend contract, and remains absent from the main bundle unless explicitly imported.
+The approved Windfoil-derived implementation is available only through `@gvaste/three-hud/text/windfoil`, implements the canonical backend contract, and remains absent from the main bundle unless explicitly imported.
 
 ## Scope
 

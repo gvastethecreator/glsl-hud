@@ -2,12 +2,7 @@ import { HudNode, type HudNodeOptions } from "../core/HudNode.js";
 import { DirtyFlag } from "../core/DirtyFlags.js";
 import { HudImage, type HudTextureHandle } from "../primitives/Image.js";
 import { Ring } from "../primitives/Ring.js";
-import {
-  applyStyle,
-  DEFAULT_THEME,
-  resolveWidgetStyle,
-  type HudTheme,
-} from "../theme/theme.js";
+import { applyStyle, DEFAULT_THEME, resolveWidgetStyle, type HudTheme } from "../theme/theme.js";
 import { Label } from "./Label.js";
 
 export type SlotData = Readonly<{
@@ -24,6 +19,9 @@ export type SlotOptions = HudNodeOptions & SlotData & { size?: number; theme?: H
 export class Slot extends HudNode {
   key: string;
   selected = false;
+  hovered = false;
+  pressed = false;
+  variant: string | undefined;
   theme: HudTheme;
   readonly icon: HudImage;
   readonly quantity: Label;
@@ -74,6 +72,7 @@ export class Slot extends HudNode {
     this.cooldown.opacity = options.cooldown ? 0.45 : 0;
     if (options.disabled === true) this.setDisabled(true);
     if (options.empty === true) this.icon.opacity = 0;
+    if (options.theme) this.applyFrameStyle();
   }
 
   setTheme(theme: HudTheme): void {
@@ -92,13 +91,32 @@ export class Slot extends HudNode {
     this.markDirty(DirtyFlag.Style);
   }
 
+  /** Applies hover/press/variant state (e.g. from `bindInteraction`) to the frame style. */
+  setInteraction(
+    state: Readonly<{ hovered?: boolean; pressed?: boolean; variant?: string }>,
+  ): void {
+    this.hovered = state.hovered ?? this.hovered;
+    this.pressed = state.pressed ?? this.pressed;
+    if ("variant" in state) this.variant = state.variant;
+    this.applyFrameStyle();
+    this.markDirty(DirtyFlag.Style);
+  }
+
+  override setDisabled(disabled: boolean): void {
+    const changed = disabled !== this.disabled;
+    super.setDisabled(disabled);
+    if (changed) this.applyFrameStyle();
+  }
+
   private applyFrameStyle(): void {
     applyStyle(
       this.frame,
       resolveWidgetStyle(this.theme, "Slot", {
         selected: this.selected,
-        hovered: false,
+        hovered: this.hovered,
+        pressed: this.pressed,
         disabled: this.disabled,
+        ...(this.variant !== undefined ? { variant: this.variant } : {}),
       }),
     );
   }

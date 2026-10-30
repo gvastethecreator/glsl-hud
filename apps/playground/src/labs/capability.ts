@@ -1,4 +1,4 @@
-import { probeRendererCapabilities, type RendererCapabilityReport } from "@scope/three-hud";
+import { probeRendererCapabilities, type RendererCapabilityReport } from "@gvaste/three-hud";
 
 export async function probeHostRenderer(renderer: unknown): Promise<RendererCapabilityReport> {
   return probeRendererCapabilities(renderer);

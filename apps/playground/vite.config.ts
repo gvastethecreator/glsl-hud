@@ -11,18 +11,26 @@ export default defineConfig({
     port: 4174,
     strictPort: true,
   },
+  build: {
+    rolldownOptions: {
+      input: {
+        main: path.join(playgroundRoot, "index.html"),
+        showcase: path.join(playgroundRoot, "showcase.html"),
+      },
+    },
+  },
   resolve: {
     alias: [
       {
-        find: "@scope/three-hud/text/windfoil",
+        find: "@gvaste/three-hud/text/windfoil",
         replacement: path.join(packageSrc, "text/windfoil.ts"),
       },
-      { find: "@scope/three-hud/text/sdf", replacement: path.join(packageSrc, "text/sdf.ts") },
+      { find: "@gvaste/three-hud/text/sdf", replacement: path.join(packageSrc, "text/sdf.ts") },
       {
-        find: "@scope/three-hud/text/bitmap",
+        find: "@gvaste/three-hud/text/bitmap",
         replacement: path.join(packageSrc, "text/bitmap.ts"),
       },
-      { find: "@scope/three-hud", replacement: path.join(packageSrc, "index.ts") },
+      { find: "@gvaste/three-hud", replacement: path.join(packageSrc, "index.ts") },
     ],
   },
 });

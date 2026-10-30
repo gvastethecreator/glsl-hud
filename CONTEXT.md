@@ -5,7 +5,7 @@
 ## Working identity
 
 - **Project:** Three HUD
-- **Package placeholder:** `@scope/three-hud`
+- **Package name:** `@gvaste/three-hud`
 - **Product kind:** retained-mode, canvas-native HUD/UI library for Three.js
 - **Primary integration:** vanilla TypeScript/JavaScript
 - **Primary render spaces:** screen-space logical layers rendered after a host Three.js scene

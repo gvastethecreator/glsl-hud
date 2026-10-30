@@ -17,8 +17,15 @@ export type WidgetStyleSet = Readonly<{
   disabled?: Record<string, ColorValue | number | string>;
 }>;
 
+export type HudThemeEffects = Readonly<{
+  glow?: Readonly<{ spread: number; opacity: number }>;
+  scanlines?: Readonly<{ spacing: number; intensity: number }>;
+}>;
+
 export type HudTheme = Readonly<{
   id: string;
+  /** Optional post-style hints; hosts and widgets read them, the renderer does not. */
+  effects?: HudThemeEffects;
   colors: Record<string, ColorValue | TokenRef>;
   typography: Record<string, TextStyleInput | TokenRef>;
   spacing: Record<string, number | TokenRef>;
@@ -161,6 +168,101 @@ export const PIXEL_THEME: HudTheme = Object.freeze({
     },
   },
 });
+
+export type SciFiThemeOptions = Readonly<{
+  /** Primary signal color for fills, frames and the crosshair. */
+  accent?: number;
+  /** Secondary info color (shields, radar). */
+  info?: number;
+  glow?: boolean;
+  scanlines?: boolean;
+  font?: string;
+}>;
+
+/**
+ * Cockpit-style dark theme: amber signal on near-black glass, cyan info, red warnings.
+ * Widget state sets cover hovered, pressed, selected, disabled and a `warning` variant.
+ */
+export function createSciFiTheme(options: SciFiThemeOptions = {}): HudTheme {
+  const accent = options.accent ?? 0xffb547;
+  const info = options.info ?? 0x5fe3f0;
+  const warning = 0xff4f4f;
+  const text = 0xeef2f5;
+  const muted = 0x7c8794;
+  const panel = 0x0a0e13;
+  const edge = 0x27313c;
+  const track = 0x141b23;
+  const slot = 0x0f151c;
+  const font = options.font ?? "ui";
+  return Object.freeze({
+    id: "scifi",
+    colors: {
+      panel,
+      edge,
+      track,
+      fill: accent,
+      accent,
+      info,
+      warning,
+      health: 0xb6f36a,
+      delayed: 0xff7a45,
+      text,
+      muted,
+      crosshair: accent,
+      slot,
+      selected: accent,
+      hover: 0x1d2833,
+      pressed: 0x33240f,
+      disabled: 0x0b0f14,
+      disabledText: 0x46505b,
+    },
+    typography: {
+      label: { font, size: 14, color: text },
+      caption: { font, size: 11, color: muted },
+      title: { font, size: 18, color: text },
+      readout: { font, size: 30, color: accent },
+    },
+    spacing: { sm: 4, md: 8, lg: 16 },
+    radii: { panel: 4, slot: 3 },
+    strokes: { panel: { width: 1, color: edge }, focus: { width: 2, color: accent } },
+    effects: {
+      ...(options.glow === false ? {} : { glow: { spread: 14, opacity: 0.55 } }),
+      ...(options.scanlines === false ? {} : { scanlines: { spacing: 3, intensity: 0.12 } }),
+    },
+    widgets: {
+      LinearBar: {
+        base: { fill: accent },
+        variant: { warning: { fill: warning }, info: { fill: info } },
+        hovered: { fill: 0xffcf86 },
+        disabled: { fill: muted },
+      },
+      Slot: {
+        base: { fill: slot },
+        variant: { warning: { fill: 0x3a1214 } },
+        selected: { fill: 0x2e2210 },
+        hovered: { fill: 0x1d2833 },
+        pressed: { fill: 0x4a3410 },
+        disabled: { fill: 0x0a0d11 },
+      },
+      Button: {
+        base: { fill: track, text },
+        variant: { warning: { fill: 0x3a1214, text: warning } },
+        selected: { fill: 0x2a1e0c, text: accent },
+        hovered: { fill: 0x1d2833, text },
+        pressed: { fill: 0x33240f, text: accent },
+        disabled: { fill: 0x0b0f14, text: 0x46505b },
+      },
+      RadialMenu: {
+        base: { fill: 0x121a22, icon: text },
+        hovered: { fill: 0x3d2c10, icon: accent },
+        selected: { fill: accent, icon: panel },
+        disabled: { fill: 0x0b0f14, icon: 0x46505b },
+      },
+    },
+  });
+}
+
+export const SCIFI_THEME: HudTheme = createSciFiTheme();
 
 export function resolveToken(
   theme: HudTheme,

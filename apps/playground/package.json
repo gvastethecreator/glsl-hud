@@ -9,7 +9,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@scope/three-hud": "workspace:*",
+    "@gvaste/three-hud": "workspace:*",
     "three": "0.185.1"
   },
   "devDependencies": {

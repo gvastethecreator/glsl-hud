@@ -84,7 +84,7 @@ Unsupported features are visible in the generated compatibility matrix.
 The adapter is imported from:
 
 ```ts
-@scope/three-hud/text/sdf
+@gvaste/three-hud/text/sdf
 ```
 
 Its optional implementation may be a peer or isolated dependency. Main bundle analysis must prove absence unless imported.

@@ -66,6 +66,7 @@ export type ModuleContract = {
 | `input`                  | tree, viewport, layout, input, diagnostics             | input                                  | Pointer mapping, hit testing, propagation        | Owns gameplay state or 3D raycasting                 |
 | `theme`                  | theme, diagnostics                                     | theme                                  | Resolves plain tokens/state styles               | Reads CSS selectors/variables implicitly             |
 | `widgets`                | tree, layout, render-command, glyph-run, input, theme  | none                                   | Composes public primitives and controlled events | Imports concrete backend or Three renderer internals |
+| `animation`              | tree, input, theme, widgets                            | animation                              | Steps tweens/springs from the host delta         | Reads a wall clock or owns the host frame loop       |
 | `diagnostics`            | diagnostics plus read-only snapshots                   | diagnostics                            | Reports bounded serializable state               | Stores secrets/full text by default                  |
 | `playground`             | public package exports                                 | none                                   | Demonstrates and tests the package               | Deep-imports `packages/three-hud/src`                |
 | `external-consumer`      | packed npm exports                                     | none                                   | Proves publication integrity                     | Uses workspace alias/path mapping                    |
@@ -98,7 +99,7 @@ packages/three-hud/**
   !-> docs/**
 
 apps/playground/**
-  -> @scope/three-hud public exports
+  -> @gvaste/three-hud public exports
   !-> ../../packages/three-hud/src/**
 ```
 

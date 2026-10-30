@@ -853,7 +853,7 @@
               "size": "M",
               "status": "planned",
               "blocked_by": [],
-              "outcome": "A clone-ready pnpm workspace exists with one publishable `@scope/three-hud` package, one vanilla playground consumer, one packed external-consumer fixture, and no application-only dependencies in the library package.",
+              "outcome": "A clone-ready pnpm workspace exists with one publishable `@gvaste/three-hud` package, one vanilla playground consumer, one packed external-consumer fixture, and no application-only dependencies in the library package.",
               "scope": [
                 "Create root workspace, shared TypeScript configuration, package folders, playground, fixtures, scripts, docs, planning, and GitHub metadata.",
                 "Configure `packages/three-hud` as ESM with `sideEffects: false`, generated declarations, and narrow subpath exports.",
@@ -870,7 +870,7 @@
               "verification": [
                 "`pnpm install` succeeds on the documented Node and pnpm baseline.",
                 "`pnpm run workspace:check` verifies required roots and package metadata.",
-                "`pnpm --filter @scope/three-hud pack --dry-run` lists only approved publication files."
+                "`pnpm --filter @gvaste/three-hud pack --dry-run` lists only approved publication files."
               ],
               "out_of_scope": [
                 "Choosing the final product name or npm organization.",
@@ -2622,7 +2622,7 @@
               "size": "XL",
               "status": "planned",
               "blocked_by": ["HUD-011", "HUD-034", "HUD-038"],
-              "outcome": "The approved Windfoil-derived implementation is available only through `@scope/three-hud/text/windfoil`, implements the canonical backend contract, and remains absent from the main bundle unless explicitly imported.",
+              "outcome": "The approved Windfoil-derived implementation is available only through `@gvaste/three-hud/text/windfoil`, implements the canonical backend contract, and remains absent from the main bundle unless explicitly imported.",
               "scope": [
                 "Promote the accepted preprocessing and rendering spike into typed modules.",
                 "Preserve Apache-2.0 notices and provenance.",

@@ -9,6 +9,7 @@ import {
   type HudPointerInput,
   type PointerDispatchOptions,
 } from "../input/dispatcher.js";
+import { HudAnimator } from "../animation/animator.js";
 import { HudLayer, type HudLayerOptions } from "./HudLayer.js";
 import { snapshotHud, type HudSnapshot } from "./snapshot.js";
 
@@ -34,6 +35,8 @@ export class HUD {
   epoch = 0;
   readonly pointer: HudPointerController;
   readonly clock: HudClock;
+  /** Stepped by `update(delta)` with the host's delta; the HUD reads no wall clock. */
+  readonly animator = new HudAnimator();
   private readonly rendererAdapter: HudRendererAdapter | undefined;
   private readonly onDiagnostic: HudDiagnosticHandler | undefined;
   private layerSeq = 0;
@@ -125,6 +128,7 @@ export class HUD {
       throw new RangeError("deltaSeconds must be finite and non-negative.");
     this.frame += 1;
     this.elapsedSeconds += deltaSeconds;
+    this.animator.step(deltaSeconds);
     for (const layer of this.layers) {
       if (layer.enabled) layer.processInvalidation();
     }
@@ -167,6 +171,7 @@ export class HUD {
   dispose(): void {
     if (this.state === "disposed") return;
     this.epoch += 1;
+    this.animator.cancelAll();
     for (const layer of [...this.layers]) layer.dispose();
     this.layers.length = 0;
     this.rendererAdapter?.dispose();

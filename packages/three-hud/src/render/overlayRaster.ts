@@ -40,6 +40,8 @@ function paint(data: Uint8Array, width: number, height: number, command: HudDraw
     return;
   }
   if (command.kind !== "shape") return;
+  // Glow and scanlines are GPU-only effects; hashes cover structure, not post-style.
+  if (command.shape === "glow" || command.shape === "scanlines") return;
   const bounds = command.bounds;
   if (command.shape === "ring") {
     const params = command.shapeParams;

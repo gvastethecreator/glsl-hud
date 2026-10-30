@@ -18,7 +18,7 @@ Target properties:
 
 ```json
 {
-  "name": "@scope/three-hud",
+  "name": "@gvaste/three-hud",
   "version": "0.0.0",
   "type": "module",
   "sideEffects": false,
@@ -100,7 +100,7 @@ The playground declares:
 ```json
 {
   "dependencies": {
-    "@scope/three-hud": "workspace:*",
+    "@gvaste/three-hud": "workspace:*",
     "three": "catalog:"
   }
 }

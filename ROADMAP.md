@@ -4,9 +4,9 @@ The roadmap is organized by evidence gates rather than dates. Ticket dependencie
 
 ## Current frontier
 
-Local v0.1 code exists. Public publish is blocked by the `@scope` placeholder and missing registry auth.
+Local v0.1 code exists. The package scope is `@gvaste/three-hud`. Public publish is blocked by missing registry auth.
 
-The next program is a quality review of every implementation ticket against its acceptance criteria and evidence. Then replace `@scope` and run `pnpm run validate:release` from a clean commit.
+The next program is a quality review of every implementation ticket against its acceptance criteria and evidence. Then run `pnpm run validate:release` from a clean commit with npm auth for the `@gvaste` scope.
 
 ## M0: Architecture proof
 

@@ -12,7 +12,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, "packages/three-hud/packa
 
 const pack = spawnSync(
   "pnpm",
-  ["--filter", "@scope/three-hud", "pack", "--pack-destination", releaseDir],
+  ["--filter", "@gvaste/three-hud", "pack", "--pack-destination", releaseDir],
   {
     cwd: root,
     encoding: "utf8",
@@ -32,7 +32,7 @@ const tarballName = fs
   .at(-1);
 if (!tarballName) throw new Error("No tarball in release/.");
 const tarball = path.join(releaseDir, tarballName);
-const dry = spawnSync("pnpm", ["--filter", "@scope/three-hud", "pack", "--dry-run"], {
+const dry = spawnSync("pnpm", ["--filter", "@gvaste/three-hud", "pack", "--dry-run"], {
   cwd: root,
   encoding: "utf8",
   shell: process.platform === "win32",

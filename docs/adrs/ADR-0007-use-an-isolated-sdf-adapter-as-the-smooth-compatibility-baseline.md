@@ -4,7 +4,7 @@ Status: accepted
 
 ## Decision
 
-v0.1 ships a first-party SDF _adapter contract_ on `@scope/three-hud/text/sdf`. It does **not** vendor Troika, msdf-atlas-gen, or another third-party renderer until a per-package license/provenance record exists.
+v0.1 ships a first-party SDF _adapter contract_ on `@gvaste/three-hud/text/sdf`. It does **not** vendor Troika, msdf-atlas-gen, or another third-party renderer until a per-package license/provenance record exists.
 
 The adapter:
 

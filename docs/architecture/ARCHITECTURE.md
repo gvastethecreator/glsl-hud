@@ -60,11 +60,11 @@ The workspace exists to test package boundaries; it is not an excuse to publish 
 ### v0.1 package exports
 
 ```text
-@scope/three-hud
-@scope/three-hud/text/windfoil
-@scope/three-hud/text/sdf
-@scope/three-hud/text/bitmap
-@scope/three-hud/testing
+@gvaste/three-hud
+@gvaste/three-hud/text/windfoil
+@gvaste/three-hud/text/sdf
+@gvaste/three-hud/text/bitmap
+@gvaste/three-hud/testing
 ```
 
 The main entry includes core, viewport, layout, primitives, widgets, themes, diagnostics, and backend-neutral text contracts. Optional text implementations remain lazy subpaths.

@@ -9,6 +9,7 @@ export default defineConfig({
       entry: {
         index: resolve(import.meta.dirname, "src/index.ts"),
         three: resolve(import.meta.dirname, "src/three.ts"),
+        webgl: resolve(import.meta.dirname, "src/webgl.ts"),
         "text/windfoil": resolve(import.meta.dirname, "src/text/windfoil.ts"),
         "text/sdf": resolve(import.meta.dirname, "src/text/sdf.ts"),
         "text/bitmap": resolve(import.meta.dirname, "src/text/bitmap.ts"),

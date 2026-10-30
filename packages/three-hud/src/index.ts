@@ -204,6 +204,31 @@ export {
   type OverlayRendererProfile,
 } from "./render/overlayProfile.js";
 export { encodeOverlayQueue } from "./render/encodeOverlayQueue.js";
+export {
+  HudInstanceStream,
+  INSTANCE_FLOATS,
+  I_A,
+  I_B,
+  I_C,
+  I_COLOR,
+  I_D,
+  I_PARAMS,
+  I_SHAPE,
+  I_TX,
+  I_TY,
+  I_UV,
+  SHAPE_GLOW,
+  SHAPE_IMAGE,
+  SHAPE_LINE,
+  SHAPE_RECT,
+  SHAPE_RING,
+  SHAPE_ROUNDED,
+  SHAPE_SCANLINES,
+  SHAPE_TEXT,
+  buildHudInstances,
+  createHudInstanceFrame,
+  type HudInstanceFrame,
+} from "./render/overlayInstances.js";
 export { effectiveClip, intersectRects } from "./render/clip.js";
 export type {
   HudBlendMode,

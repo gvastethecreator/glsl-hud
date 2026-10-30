@@ -6,7 +6,7 @@ import { HudNode } from "../core/HudNode.js";
 import { Ring } from "../primitives/Ring.js";
 import { createHudOverlayAdapter } from "./createHudOverlayAdapter.js";
 import { OVERLAY_COLOR_POLICY } from "./overlayProfile.js";
-import { SHAPE_RING } from "./overlayMaterial.js";
+import { SHAPE_RING } from "./overlayInstances.js";
 import {
   overlayStateDiff,
   snapshotRendererOverlayState,

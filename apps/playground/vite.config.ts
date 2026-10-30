@@ -31,6 +31,7 @@ export default defineConfig({
         replacement: path.join(packageSrc, "text/bitmap.ts"),
       },
       { find: "@gvaste/three-hud/three", replacement: path.join(packageSrc, "three.ts") },
+      { find: "@gvaste/three-hud/webgl", replacement: path.join(packageSrc, "webgl.ts") },
       { find: "@gvaste/three-hud", replacement: path.join(packageSrc, "index.ts") },
     ],
   },

@@ -73,7 +73,7 @@ for (const file of walkFiles(path.join(sourceRoot, "contracts"), (value) => /\.t
 
 // Only the `./three` adapter (and the experimental WebGPU Windfoil spike) may reach Three.js.
 // Walk every other public entry's relative imports, type-only ones included.
-for (const entry of ["index.ts", "text/sdf.ts", "text/bitmap.ts", "testing/index.ts"]) {
+for (const entry of ["index.ts", "webgl.ts", "text/sdf.ts", "text/bitmap.ts", "testing/index.ts"]) {
   const seen = new Set();
   const stack = [path.join(sourceRoot, entry)];
   while (stack.length) {

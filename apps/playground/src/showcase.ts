@@ -24,9 +24,11 @@ import {
   rasterCanvasGlyphAtlas,
   themeColor,
   type HudIconName,
+  type HudRendererAdapter,
   type OverlayRendererLike,
 } from "@gvaste/three-hud";
 import { createHudOverlayAdapter } from "@gvaste/three-hud/three";
+import { createWebGL2HudAdapter } from "@gvaste/three-hud/webgl";
 import * as THREE from "three";
 
 // ---------------------------------------------------------------- setup
@@ -61,10 +63,37 @@ const PANEL = color("panel");
 const EDGE = color("edge");
 const TRACK = color("track");
 
-const overlay = createHudOverlayAdapter({
+// Two backends over one context, switched with B or ?backend=webgl2: Three's overlay adapter and the raw WebGL2 one.
+type Backend = "three" | "webgl2";
+let backend: Backend =
+  new URLSearchParams(location.search).get("backend") === "webgl2" ? "webgl2" : "three";
+const textAtlas = rasterCanvasGlyphAtlas({ weight: 600 });
+const threeOverlay = createHudOverlayAdapter({
   renderer: renderer as unknown as OverlayRendererLike,
-  textAtlas: rasterCanvasGlyphAtlas({ weight: 600 }),
+  textAtlas,
 });
+const webglOverlay = createWebGL2HudAdapter({
+  gl: renderer.getContext() as WebGL2RenderingContext,
+  textAtlas,
+});
+const overlay: HudRendererAdapter = {
+  id: "showcase-backend-switch",
+  initialize() {},
+  resize() {},
+  render(layers, frame) {
+    if (backend === "three") {
+      threeOverlay.render(layers, frame);
+      return;
+    }
+    webglOverlay.render(layers, frame);
+    // Raw GL behind Three's back: its state cache must forget what it thinks is bound.
+    renderer.resetState();
+  },
+  dispose() {
+    threeOverlay.dispose();
+    webglOverlay.dispose();
+  },
+};
 const hud = new HUD({ referenceSize: { width: 1920, height: 1080 }, rendererAdapter: overlay });
 hud.animator.reducedMotion = reduceMotion;
 const layer = hud.createLayer({ id: "cockpit", scaleMode: "native" });
@@ -711,12 +740,23 @@ scan.zIndex = 6;
 const hint = layer.add(
   new Label({
     id: "hint",
-    text: "WASD STEER  SHIFT BOOST  SPACE/CLICK FIRE  R RELOAD  HOLD Q WEAPONS  TAB CARGO  1-5 ITEMS  H HIT  G GLOW  L SCAN",
+    text: hintText(),
     fontSize: 10,
     fontId: "ui",
     color: MUTED,
   }),
 );
+
+function hintText(): string {
+  return `WASD STEER  SHIFT BOOST  SPACE/CLICK FIRE  R RELOAD  HOLD Q WEAPONS  TAB CARGO  1-5 ITEMS  H HIT  G GLOW  L SCAN  B BACKEND ${backend === "three" ? "THREE " : "WEBGL2"}`;
+}
+
+function setBackend(next: Backend): void {
+  backend = next;
+  hint.setText(hintText());
+  const { width, height } = layer.referenceSize;
+  hint.setPosition(Math.round(width / 2 - hint.size.width / 2), height - 22);
+}
 
 // ---------------------------------------------------------------- layout
 
@@ -963,6 +1003,7 @@ function onKey(event: KeyboardEvent, down: boolean): void {
   if (event.code === "Tab") setCargo(!state.cargoOpen);
   if (event.code === "KeyH") damage(14 + Math.round(rand() * 10));
   if (event.code === "KeyG") setGlow(!glowOn);
+  if (event.code === "KeyB") setBackend(backend === "three" ? "webgl2" : "three");
   if (event.code === "KeyL") {
     scanOn = !scanOn;
     scan.visible = scanOn;
@@ -1204,6 +1245,42 @@ hot?.dispose(shutdown);
   state,
   get hud() {
     return { ready: hud.state === "ready", animations: anim.size, toasts: toasts.length };
+  },
+  get backend() {
+    return { name: backend, drawCalls: backend === "webgl2" ? webglOverlay.drawCalls : null };
+  },
+  setBackend,
+  /** Draw the current frame with each backend in one task (no update between) and compare the read-back pixels. */
+  parity(tolerance = 2) {
+    const gl = renderer.getContext();
+    const width = gl.drawingBufferWidth;
+    const height = gl.drawingBufferHeight;
+    const frameInfo = { deltaSeconds: 0, elapsedSeconds: hud.elapsedSeconds, frame: 0 };
+    const previous = backend;
+    const read = (next: Backend): Uint8Array => {
+      backend = next;
+      renderer.render(scene, camera);
+      hud.render(frameInfo);
+      const pixels = new Uint8Array(width * height * 4);
+      gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      return pixels;
+    };
+    const three = read("three");
+    const webgl2 = read("webgl2");
+    backend = previous;
+    let differing = 0;
+    let maxDelta = 0;
+    for (let index = 0; index < three.length; index += 4) {
+      let delta = 0;
+      for (let channel = 0; channel < 3; channel += 1)
+        delta = Math.max(
+          delta,
+          Math.abs((three[index + channel] ?? 0) - (webgl2[index + channel] ?? 0)),
+        );
+      maxDelta = Math.max(maxDelta, delta);
+      if (delta > tolerance) differing += 1;
+    }
+    return { width, height, differing, ratio: differing / (width * height), maxDelta };
   },
   bars: () => ({ hull: hullBar.value, shield: shieldBar.value, delayed: hullBar.delayedValue }),
   visible: () => ({ wheel: wheel.visible, cargo: cargo.root.visible, warning: warning.visible }),

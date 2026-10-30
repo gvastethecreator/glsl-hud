@@ -23,6 +23,7 @@
 - `architecture/PUBLIC_API.md` — proposed public TypeScript API.
 - `architecture/VIEWPORT_AND_SCALING.md` — coordinate spaces, scale modes, DPR, snapping.
 - `architecture/RENDER_PIPELINE.md` — overlay pass, commands, batching, clipping, color.
+- `BLACKFLAG-INTEGRATION.md` — backend seam, raw WebGL2 adapter, Black Flag RenderingServer plan.
 - `architecture/TEXT_SYSTEM.md` — font registry, glyph runs, layout, backends.
 - `architecture/WINDFOIL_BACKEND.md` — analytic backend gate and design.
 - `architecture/SDF_BACKEND.md` — compatibility backend contract.

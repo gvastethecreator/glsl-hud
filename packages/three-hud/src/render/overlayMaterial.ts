@@ -1,15 +1,6 @@
 import { ShaderMaterial, type Texture } from "three";
 import { OVERLAY_COLOR_POLICY } from "./overlayProfile.js";
 
-export const SHAPE_RECT = 0;
-export const SHAPE_ROUNDED = 1;
-export const SHAPE_LINE = 2;
-export const SHAPE_RING = 3;
-export const SHAPE_IMAGE = 4;
-export const SHAPE_TEXT = 5;
-export const SHAPE_GLOW = 6;
-export const SHAPE_SCANLINES = 7;
-
 export function createOverlayShaderMaterial(textured = false): ShaderMaterial {
   return new ShaderMaterial({
     uniforms: {

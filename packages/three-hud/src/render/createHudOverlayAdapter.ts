@@ -6,29 +6,17 @@ import {
   MeshBasicMaterial,
   NearestFilter,
   OrthographicCamera,
-  Quaternion,
   RGBAFormat,
   SRGBColorSpace,
   Scene,
   UnsignedByteType,
-  Vector3,
   type Texture,
 } from "three";
 import type { ReadonlyRect } from "../contracts/geometry.js";
 import type { HudLayer } from "../core/HudLayer.js";
-import type { HudNode } from "../core/HudNode.js";
 import { cssRectToDevice } from "../viewport/hostSurface.js";
 import { HudResourcePool } from "./resourcePool.js";
-import {
-  logicalSizeToClip,
-  logicalToClip,
-  resolveLayerViewport,
-  type LayerViewportTransform,
-} from "../viewport/layerTransform.js";
-import { snapCssToDevicePixel } from "../viewport/resolveViewport.js";
 import type { HudFrameInfo, HudRendererAdapter } from "./contracts.js";
-import { intersectRects } from "./clip.js";
-import { encodeOverlayQueue } from "./encodeOverlayQueue.js";
 import {
   OVERLAY_COLOR_POLICY,
   resolveOverlayRendererProfile,
@@ -40,25 +28,31 @@ import {
   snapshotRendererOverlayState,
   type OverlayRendererLike,
 } from "./overlayState.js";
+import { createOverlayShaderMaterial, createTextMaterial } from "./overlayMaterial.js";
 import {
-  SHAPE_GLOW,
+  HudInstanceStream,
+  INSTANCE_FLOATS,
+  I_A,
+  I_B,
+  I_C,
+  I_COLOR,
+  I_D,
+  I_PARAMS,
+  I_SHAPE,
+  I_TX,
+  I_TY,
+  I_UV,
   SHAPE_IMAGE,
-  SHAPE_SCANLINES,
-  SHAPE_LINE,
   SHAPE_RECT,
-  SHAPE_RING,
-  SHAPE_ROUNDED,
-  SHAPE_TEXT,
-  createOverlayShaderMaterial,
-  createTextMaterial,
-} from "./overlayMaterial.js";
+  buildHudInstances,
+  createHudInstanceFrame,
+} from "./overlayInstances.js";
 import {
   ASCII_ATLAS_HEIGHT,
   ASCII_ATLAS_WIDTH,
   rasterAsciiAtlas,
   type GlyphAtlasImage,
 } from "../text/asciiAtlas.js";
-import type { HudDrawCommand, ShapeParams } from "./commands.js";
 
 export type HudOverlayAdapterOptions = Readonly<{
   renderer: OverlayRendererLike;
@@ -154,10 +148,8 @@ export function createHudOverlayAdapter(options: HudOverlayAdapterOptions): HudO
   pixelTextPool.mesh.renderOrder = 3;
   scene.add(pixelTextPool.mesh);
   const rectMatrix = new Matrix4();
-  const position = new Vector3();
-  const scale = new Vector3();
-  const quaternion = new Quaternion();
-  const axisZ = new Vector3(0, 0, 1);
+  const instances = createHudInstanceFrame();
+  const emptyStream = new HudInstanceStream();
 
   let disposed = false;
   let lastQueue: RenderQueueSnapshot | null = null;
@@ -205,8 +197,17 @@ export function createHudOverlayAdapter(options: HudOverlayAdapterOptions): HudO
       if (disposed) return;
       const snapshot = snapshotRendererOverlayState(renderer);
       try {
-        lastQueue = encodeOverlayQueue(layers, profile).snapshot();
-        syncQueue(layers, lastQueue);
+        const viewport = cssViewport ?? readCssViewport(renderer);
+        lastQueue = buildHudInstances(
+          layers,
+          profile,
+          viewport,
+          renderer.getPixelRatio?.() ?? 1,
+          instances,
+        );
+        upload(pool, instances.shapes);
+        upload(textPool, webgpuSafe ? emptyStream : instances.sdfText);
+        upload(pixelTextPool, webgpuSafe ? emptyStream : instances.pixelText);
         renderer.autoClear = false;
         renderer.autoClearColor = false;
         renderer.autoClearDepth = clearDepth;
@@ -244,219 +245,41 @@ export function createHudOverlayAdapter(options: HudOverlayAdapterOptions): HudO
     return resource;
   }
 
-  function syncQueue(layers: readonly HudLayer[], queue: RenderQueueSnapshot): void {
-    pool.beginFrame();
-    textPool.beginFrame();
-    pixelTextPool.beginFrame();
-    if (layers.length === 0 || queue.commands.length === 0) {
-      pool.endFrame();
-      textPool.endFrame();
-      pixelTextPool.endFrame();
-      return;
-    }
-    const hostViewport = cssViewport ?? readCssViewport(renderer);
-    const dpr = renderer.getPixelRatio?.() ?? 1;
-    const transforms = new Map<HudLayer, LayerViewportTransform>();
-    const layerByNodeId = new Map<string, HudLayer>();
-    for (const layer of layers) {
-      if (!layer.enabled) continue;
-      indexLayerNodes(layer, layer, layerByNodeId);
-    }
-    const fallback = layers.find((layer) => layer.enabled) ?? layers[0];
-    if (!fallback) {
-      pool.endFrame();
-      textPool.endFrame();
-      pixelTextPool.endFrame();
-      return;
-    }
-    for (const command of queue.commands) {
-      const layer = layerByNodeId.get(command.sourceNodeId) ?? fallback;
-      let transform = transforms.get(layer);
-      if (!transform) {
-        const viewport = hostViewport ?? {
-          x: 0,
-          y: 0,
-          width: layer.referenceSize.width,
-          height: layer.referenceSize.height,
-        };
-        transform = resolveLayerViewport({
-          referenceSize: layer.referenceSize,
-          viewport,
-          mode: layer.scaleMode,
-          zoom: layer.zoom,
-          zoomAnchor: layer.zoomAnchor,
-          dpr,
-          safeInsets: layer.safeInsets,
-          pixelSnap: layer.pixelSnap,
-          integerDownscale: layer.integerDownscale,
-        });
-        transforms.set(layer, transform);
-      }
-      writeCommand(command, transform);
-    }
-    pool.endFrame();
-    textPool.endFrame();
-    pixelTextPool.endFrame();
-  }
-
-  function writeCommand(command: HudDrawCommand, transform: LayerViewportTransform): void {
-    if (command.kind === "text") {
-      if (webgpuSafe) return;
-      const pixel = command.fontId === "pixel";
-      const glyphs = pixel ? pixelTextPool : textPool;
-      const snapTransform = pixel ? { ...transform, pixelSnap: true } : transform;
-      for (const glyph of command.glyphs) {
-        if (command.clip && !intersectRects(glyph, command.clip)) continue;
-        placeRect(glyph, snapTransform);
-        const slot = glyphs.acquireSlot();
-        glyphs.writeInstance(slot, rectMatrix, command.fill, {
-          shape: SHAPE_TEXT,
-          params: [0, pixel ? 1 : 0, 0, command.opacity],
-          uv: [glyph.u0, glyph.v0, glyph.u1, glyph.v1],
-        });
-      }
-      return;
-    }
-    if (command.kind === "image") {
-      if (command.clip && !intersectRects(command.bounds, command.clip)) return;
-      placeRect(command.bounds, transform);
-      const slot = pool.acquireSlot();
-      pool.writeInstance(slot, rectMatrix, command.tint, {
-        shape: SHAPE_IMAGE,
-        params: [0, 0, 0, command.opacity],
-        uv: clipToUv(command.bounds, command.clip),
+  /** Copy a stream into a pool; on a WebGPU host only flat quads (rects and images) are drawn. */
+  function upload(target: HudResourcePool, stream: HudInstanceStream): void {
+    target.beginFrame();
+    const f = stream.data;
+    for (let index = 0; index < stream.count; index += 1) {
+      const o = index * INSTANCE_FLOATS;
+      const shape = f[o + I_SHAPE] ?? SHAPE_RECT;
+      if (webgpuSafe && shape !== SHAPE_RECT && shape !== SHAPE_IMAGE) continue;
+      const at = (offset: number): number => f[o + offset] ?? 0;
+      rectMatrix.set(
+        at(I_A),
+        at(I_C),
+        0,
+        at(I_TX),
+        at(I_B),
+        at(I_D),
+        0,
+        at(I_TY),
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+      );
+      target.writeInstance(target.acquireSlot(), rectMatrix, at(I_COLOR), {
+        shape,
+        params: [at(I_PARAMS), at(I_PARAMS + 1), at(I_PARAMS + 2), at(I_PARAMS + 3)],
+        uv: [at(I_UV), at(I_UV + 1), at(I_UV + 2), at(I_UV + 3)],
       });
-      return;
     }
-    if (command.kind !== "shape") return;
-    if (webgpuSafe && command.shape !== "rect") return;
-    const params = command.shapeParams;
-    if (command.shape === "glow" || command.shape === "scanlines") {
-      if (command.clip && !intersectRects(command.bounds, command.clip)) return;
-      placeRect(command.bounds, transform);
-      const slot = pool.acquireSlot();
-      if (command.shape === "glow") {
-        pool.writeInstance(slot, rectMatrix, command.fill, {
-          shape: SHAPE_GLOW,
-          params: [params?.inset === true ? 1 : 0, 0, 0, command.opacity],
-          uv: [
-            command.bounds.width,
-            command.bounds.height,
-            params?.spread ?? 12,
-            params?.radius ?? 0,
-          ],
-        });
-      } else {
-        const dpr = transform.dpr;
-        pool.writeInstance(slot, rectMatrix, command.fill, {
-          shape: SHAPE_SCANLINES,
-          params: [
-            Math.max(2, (params?.spacing ?? 3) * dpr),
-            params?.intensity ?? 0.18,
-            (params?.phase ?? 0) * dpr,
-            command.opacity,
-          ],
-        });
-      }
-      return;
-    }
-    if (command.shape === "line" && params) {
-      placeLine(params, transform);
-      const slot = pool.acquireSlot();
-      pool.writeInstance(slot, rectMatrix, command.fill, {
-        shape: SHAPE_LINE,
-        params: [params.strokeWidth ?? 1, 0, 0, command.opacity],
-      });
-      return;
-    }
-    if (command.clip && !intersectRects(command.bounds, command.clip)) return;
-    placeRect(command.bounds, transform);
-    const slot = pool.acquireSlot();
-    const clipUv = clipToUv(command.bounds, command.clip);
-    if (command.shape === "ring") {
-      const inner = params?.innerRadius ?? 0;
-      const outer = params?.outerRadius ?? 1;
-      pool.writeInstance(slot, rectMatrix, command.fill, {
-        shape: SHAPE_RING,
-        params: [
-          outer <= 0 ? 0 : inner / outer,
-          params?.startAngle ?? 0,
-          params?.sweep ?? Math.PI * 2,
-          command.opacity,
-        ],
-        uv: clipUv,
-      });
-      return;
-    }
-    if (command.shape === "rounded-rect") {
-      const radius = params?.radius ?? 0;
-      const minSide = Math.min(command.bounds.width, command.bounds.height);
-      pool.writeInstance(slot, rectMatrix, command.fill, {
-        shape: SHAPE_ROUNDED,
-        params: [minSide <= 0 ? 0 : Math.min(0.5, radius / minSide), 0, 0, command.opacity],
-        uv: clipUv,
-      });
-      return;
-    }
-    pool.writeInstance(slot, rectMatrix, command.fill, {
-      shape: SHAPE_RECT,
-      params: [0, 0, 0, command.opacity],
-      uv: clipUv,
-    });
+    target.endFrame();
   }
-
-  function placeRect(
-    bounds: { x: number; y: number; width: number; height: number },
-    transform: LayerViewportTransform,
-  ): void {
-    const snapped = snapDrawBounds(bounds, transform);
-    const clip = logicalToClip(
-      { x: snapped.x + snapped.width / 2, y: snapped.y + snapped.height / 2 },
-      transform,
-    );
-    const clipSize = logicalSizeToClip({ width: snapped.width, height: snapped.height }, transform);
-    rectMatrix.makeScale(clipSize.width, clipSize.height, 1);
-    rectMatrix.setPosition(clip.x, clip.y, 0);
-  }
-
-  function placeLine(params: ShapeParams, transform: LayerViewportTransform): void {
-    const x1 = params.x1 ?? 0;
-    const y1 = params.y1 ?? 0;
-    const x2 = params.x2 ?? 0;
-    const y2 = params.y2 ?? 0;
-    const stroke = Math.max(1, params.strokeWidth ?? 1);
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const length = Math.max(stroke, Math.hypot(dx, dy));
-    const clip = logicalToClip({ x: (x1 + x2) / 2, y: (y1 + y2) / 2 }, transform);
-    const clipSize = logicalSizeToClip({ width: length, height: stroke }, transform);
-    position.set(clip.x, clip.y, 0);
-    scale.set(clipSize.width, clipSize.height, 1);
-    quaternion.setFromAxisAngle(axisZ, -Math.atan2(dy, dx));
-    rectMatrix.compose(position, quaternion, scale);
-  }
-}
-
-function indexLayerNodes(layer: HudLayer, node: HudNode, into: Map<string, HudLayer>): void {
-  into.set(node.id, layer);
-  for (const child of node.children) indexLayerNodes(layer, child, into);
-}
-
-function clipToUv(
-  bounds: { x: number; y: number; width: number; height: number },
-  clip: { x: number; y: number; width: number; height: number } | null | undefined,
-): readonly [number, number, number, number] {
-  if (!clip || bounds.width === 0 || bounds.height === 0) return [0, 0, 1, 1];
-  const u0 = (clip.x - bounds.x) / bounds.width;
-  const u1 = (clip.x + clip.width - bounds.x) / bounds.width;
-  const vHud0 = (clip.y - bounds.y) / bounds.height;
-  const vHud1 = (clip.y + clip.height - bounds.y) / bounds.height;
-  return [
-    Math.min(1, Math.max(0, u0)),
-    Math.min(1, Math.max(0, 1 - vHud1)),
-    Math.min(1, Math.max(0, u1)),
-    Math.min(1, Math.max(0, 1 - vHud0)),
-  ];
 }
 
 function readCssViewport(renderer: OverlayRendererLike): ReadonlyRect | null {
@@ -473,30 +296,6 @@ function readCssViewport(renderer: OverlayRendererLike): ReadonlyRect | null {
   if (!Number.isFinite(size.x) || !Number.isFinite(size.y) || size.x <= 0 || size.y <= 0)
     return null;
   return { x: 0, y: 0, width: size.x, height: size.y };
-}
-
-function snapDrawBounds(
-  bounds: { x: number; y: number; width: number; height: number },
-  transform: LayerViewportTransform,
-): { x: number; y: number; width: number; height: number } {
-  if (!transform.pixelSnap || transform.scaleX === 0 || transform.scaleY === 0) return bounds;
-  const dpr = transform.dpr;
-  const x0 = snapCssToDevicePixel(transform.offsetX + bounds.x * transform.scaleX, dpr);
-  const y0 = snapCssToDevicePixel(transform.offsetY + bounds.y * transform.scaleY, dpr);
-  const x1 = snapCssToDevicePixel(
-    transform.offsetX + (bounds.x + bounds.width) * transform.scaleX,
-    dpr,
-  );
-  const y1 = snapCssToDevicePixel(
-    transform.offsetY + (bounds.y + bounds.height) * transform.scaleY,
-    dpr,
-  );
-  return {
-    x: (x0 - transform.offsetX) / transform.scaleX,
-    y: (y0 - transform.offsetY) / transform.scaleY,
-    width: Math.max(0, x1 - x0) / transform.scaleX,
-    height: Math.max(0, y1 - y0) / transform.scaleY,
-  };
 }
 
 function createAtlasTexture(

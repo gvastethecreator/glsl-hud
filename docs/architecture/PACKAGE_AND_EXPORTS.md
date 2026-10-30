@@ -44,6 +44,10 @@ Three.js remains external in library builds.
       "types": "./dist/three.d.ts",
       "import": "./dist/three.js"
     },
+    "./webgl": {
+      "types": "./dist/webgl.d.ts",
+      "import": "./dist/webgl.js"
+    },
     "./text/windfoil": {
       "types": "./dist/text/windfoil.d.ts",
       "import": "./dist/text/windfoil.js"
@@ -89,7 +93,7 @@ It may not import:
 
 ## Renderer adapter subpath
 
-The main entry is renderer-agnostic and imports no Three.js, type-only imports included. `./three` holds the Three.js overlay adapter (`createHudOverlayAdapter`, `HudResourcePool`). `three` is an optional peer for hosts that only use the core. `pnpm run architecture:verify` walks the imports of `.`, `./text/sdf`, `./text/bitmap`, and `./testing` and fails if any reaches `three`.
+The main entry is renderer-agnostic and imports no Three.js, type-only imports included. `./three` holds the Three.js overlay adapter (`createHudOverlayAdapter`, `HudResourcePool`). `./webgl` holds the raw WebGL2 adapter (`createWebGL2HudAdapter`, `HudInstancePass`) with no Three. Both adapters draw the instance streams of `buildHudInstances` (main entry); see [Black Flag integration](../BLACKFLAG-INTEGRATION.md). `three` is an optional peer for hosts that only use the core. `pnpm run architecture:verify` walks the imports of `.`, `./webgl`, `./text/sdf`, `./text/bitmap`, and `./testing` and fails if any reaches `three`.
 
 ## Experimental subpaths
 

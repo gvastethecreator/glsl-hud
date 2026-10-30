@@ -5,7 +5,7 @@ This app is a vanilla Vite host for `@gvaste/hud`. Import public package names o
 ## Run
 
 ```bash
-pnpm --filter @three-hud/playground dev --host 127.0.0.1 --port 4174
+pnpm --filter @gvaste/hud-playground dev --host 127.0.0.1 --port 4174
 ```
 
 Open `http://127.0.0.1:4174/`. You get a host 3D maze and a canvas HUD (bars, gauge, inventory, hotbar, labels).

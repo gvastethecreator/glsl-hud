@@ -1,10 +1,10 @@
-# Three HUD
+# HUD
 
-**Working identifier:** `three-hud`  
+**Working identifier:** `hud`  
 **Package name:** `@gvaste/hud` (not yet published).  
 **Status:** v0.1 code exists in this workspace. Public publish is blocked. `releaseReady` is false.
 
-Three HUD is a retained-mode HUD library for vanilla Three.js. It draws game UI inside the Three.js canvas: text, bars, gauges, inventories, hotbars, crosshairs, panels, and icons.
+HUD is a retained-mode HUD library for vanilla Three.js and raw WebGL2. It draws game UI inside the host canvas: text, bars, gauges, inventories, hotbars, crosshairs, panels, and icons.
 
 The package does not recreate HTML or CSS. It does not own the host frame loop. It does not require React.
 
@@ -27,7 +27,7 @@ v0.1 has three text paths:
 
 ```bash
 pnpm install
-pnpm --filter @three-hud/playground dev --host 127.0.0.1 --port 4174
+pnpm --filter @gvaste/hud-playground dev --host 127.0.0.1 --port 4174
 ```
 
 Open `http://127.0.0.1:4174/`. Add `/?webgpu=1` for the WebGPU renderer path.

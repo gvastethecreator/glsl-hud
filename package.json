@@ -6,10 +6,10 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter @three-hud/playground dev",
+    "dev": "pnpm --filter @gvaste/hud-playground dev",
     "build": "pnpm run build:lib && pnpm run build:playground",
     "build:lib": "pnpm --filter @gvaste/hud build",
-    "build:playground": "pnpm --filter @three-hud/playground build",
+    "build:playground": "pnpm --filter @gvaste/hud-playground build",
     "clean": "node scripts/clean.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "oxlint packages apps fixtures scripts e2e",

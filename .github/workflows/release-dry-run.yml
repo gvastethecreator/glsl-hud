@@ -25,5 +25,5 @@ jobs:
       - run: pnpm run package:verify
       - run: pnpm run test:consumer
       - run: pnpm run release:dry-run
-      - run: pnpm --filter @gvaste/three-hud publish --dry-run --no-git-checks
+      - run: pnpm --filter @gvaste/hud publish --dry-run --no-git-checks
       - run: echo "Live npm publish is blocked here. Run validate:release on a release-ready commit first."

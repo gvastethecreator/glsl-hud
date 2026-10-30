@@ -210,7 +210,7 @@ Reports separate CPU preprocessing, JS update, upload, draw calls, GPU timing if
 ## Export policy
 
 ```ts
-import { createWindfoilTextBackend } from "@gvaste/three-hud/text/windfoil";
+import { createWindfoilTextBackend } from "@gvaste/hud/text/windfoil";
 ```
 
 The main package never imports this subpath. If experimental:

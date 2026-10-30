@@ -46,7 +46,7 @@ The host renders the game scene and then calls the HUD overlay. The HUD must not
 
 ```text
 apps/playground            public-export consumer and visual labs
-packages/three-hud         the only v0.1 publishable package
+packages/hud         the only v0.1 publishable package
 fixtures/external-consumer installs the freshly packed tarball
 e2e                        browser integration and visual tests
 benchmarks                 deterministic performance scenarios
@@ -60,11 +60,11 @@ The workspace exists to test package boundaries; it is not an excuse to publish 
 ### v0.1 package exports
 
 ```text
-@gvaste/three-hud
-@gvaste/three-hud/text/windfoil
-@gvaste/three-hud/text/sdf
-@gvaste/three-hud/text/bitmap
-@gvaste/three-hud/testing
+@gvaste/hud
+@gvaste/hud/text/windfoil
+@gvaste/hud/text/sdf
+@gvaste/hud/text/bitmap
+@gvaste/hud/testing
 ```
 
 The main entry includes core, viewport, layout, primitives, widgets, themes, diagnostics, and backend-neutral text contracts. Optional text implementations remain lazy subpaths.

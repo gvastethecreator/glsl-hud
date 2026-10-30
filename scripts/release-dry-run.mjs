@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 
-const pack = spawnSync("pnpm --filter @gvaste/three-hud pack --dry-run", {
+const pack = spawnSync("pnpm --filter @gvaste/hud pack --dry-run", {
   shell: true,
   encoding: "utf8",
 });

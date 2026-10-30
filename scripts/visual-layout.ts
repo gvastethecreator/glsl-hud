@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { HudNode } from "../packages/three-hud/src/core/HudNode.ts";
-import { layoutNode, setLayoutProps } from "../packages/three-hud/src/layout/box.ts";
-import { anchorSheet, layoutAbsolute } from "../packages/three-hud/src/layout/absolute.ts";
-import { layoutStack } from "../packages/three-hud/src/layout/stack.ts";
-import { layoutGrid } from "../packages/three-hud/src/layout/grid.ts";
+import { HudNode } from "../packages/hud/src/core/HudNode.ts";
+import { layoutNode, setLayoutProps } from "../packages/hud/src/layout/box.ts";
+import { anchorSheet, layoutAbsolute } from "../packages/hud/src/layout/absolute.ts";
+import { layoutStack } from "../packages/hud/src/layout/stack.ts";
+import { layoutGrid } from "../packages/hud/src/layout/grid.ts";
 
 const verify = process.argv.includes("--verify");
 const a = new HudNode({ id: "a", width: 20, height: 10 });

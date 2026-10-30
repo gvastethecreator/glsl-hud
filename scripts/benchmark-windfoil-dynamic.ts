@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { WindfoilGlyphAtlas } from "../packages/three-hud/src/text/windfoil/atlas.ts";
-import type { ParsedFontFace, ParsedGlyph } from "../packages/three-hud/src/text/windfoil/types.ts";
+import { WindfoilGlyphAtlas } from "../packages/hud/src/text/windfoil/atlas.ts";
+import type { ParsedFontFace, ParsedGlyph } from "../packages/hud/src/text/windfoil/types.ts";
 
 function box(glyphId: number): ParsedGlyph {
   return {

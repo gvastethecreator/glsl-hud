@@ -1,11 +1,6 @@
-import {
-  HUD,
-  probeRendererCapabilities,
-  resolveViewport,
-  type HudScaleMode,
-} from "@gvaste/three-hud";
-import { createBitmapTextBackend } from "@gvaste/three-hud/text/bitmap";
-import { preprocessWindfoilFace } from "@gvaste/three-hud/text/windfoil";
+import { HUD, probeRendererCapabilities, resolveViewport, type HudScaleMode } from "@gvaste/hud";
+import { createBitmapTextBackend } from "@gvaste/hud/text/bitmap";
+import { preprocessWindfoilFace } from "@gvaste/hud/text/windfoil";
 
 const mode: HudScaleMode = "contain";
 const hud = new HUD({ referenceSize: { width: 1920, height: 1080 } });

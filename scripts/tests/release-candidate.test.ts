@@ -4,14 +4,14 @@ import { describe, expect, it } from "vitest";
 import {
   THREE_HUD_IMPLEMENTATION_STATUS,
   THREE_HUD_PACKAGE_VERSION,
-} from "../../packages/three-hud/src/contracts/version.ts";
+} from "../../packages/hud/src/contracts/version.ts";
 
 const root = path.resolve(import.meta.dirname, "../..");
 
 describe("release-candidate", () => {
   it("freezes v0.1.0 package metadata, changelog, and experimental subpaths", () => {
     const pkg = JSON.parse(
-      fs.readFileSync(path.join(root, "packages/three-hud/package.json"), "utf8"),
+      fs.readFileSync(path.join(root, "packages/hud/package.json"), "utf8"),
     ) as {
       version: string;
       files: string[];
@@ -27,20 +27,20 @@ describe("release-candidate", () => {
     expect(pkg.exports["./text/windfoil"]).toBeTruthy();
     expect(pkg.peerDependencies.three).toContain("0.185");
     expect(changelog).toContain("## 0.1.0");
-    expect(changelog).toContain("@gvaste/three-hud/text/windfoil");
+    expect(changelog).toContain("@gvaste/hud/text/windfoil");
     expect(limitations).toContain("Windfoil is experimental");
     expect(limitations).toContain("never overwrite a published version");
   });
 
   it("keeps releaseReady false until a registry publish is verified", () => {
     const pkg = JSON.parse(
-      fs.readFileSync(path.join(root, "packages/three-hud/package.json"), "utf8"),
+      fs.readFileSync(path.join(root, "packages/hud/package.json"), "utf8"),
     ) as { name: string };
     const status = JSON.parse(fs.readFileSync(path.join(root, "release-status.json"), "utf8")) as {
       releaseReady: boolean;
       requiredClosingTicket: string;
     };
-    expect(pkg.name).toBe("@gvaste/three-hud");
+    expect(pkg.name).toBe("@gvaste/hud");
     expect(status.requiredClosingTicket).toBe("HUD-073");
     expect(status.releaseReady).toBe(false);
   });

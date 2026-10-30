@@ -11,7 +11,7 @@ Windfoil is promising but its Three.js integration, minification behavior, perfo
 
 ## Decision
 
-v0.1 exposes Windfoil only as an **experimental adapter** on `@gvaste/three-hud/text/windfoil`.
+v0.1 exposes Windfoil only as an **experimental adapter** on `@gvaste/hud/text/windfoil`.
 
 Exact supported combination:
 

@@ -3,10 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 for (const relative of [
-  "packages/three-hud/dist",
+  "packages/hud/dist",
   "apps/playground/dist",
   "apps/playground/tsconfig.tsbuildinfo",
-  "packages/three-hud/tsconfig.tsbuildinfo",
+  "packages/hud/tsconfig.tsbuildinfo",
   "coverage",
   "test-results",
   "playwright-report",

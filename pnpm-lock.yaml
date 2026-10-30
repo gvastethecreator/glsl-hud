@@ -47,9 +47,9 @@ importers:
 
   apps/playground:
     dependencies:
-      '@gvaste/three-hud':
+      '@gvaste/hud':
         specifier: workspace:*
-        version: link:../../packages/three-hud
+        version: link:../../packages/hud
       three:
         specifier: 0.185.1
         version: 0.185.1
@@ -64,7 +64,7 @@ importers:
         specifier: 8.2.1
         version: 8.2.1(@types/node@26.2.0)(esbuild@0.28.2)(tsx@4.23.12)
 
-  packages/three-hud:
+  packages/hud:
     devDependencies:
       '@types/three':
         specifier: 0.185.4

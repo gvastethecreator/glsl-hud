@@ -5,7 +5,7 @@ const verify = process.argv.includes("--verify");
 const root = process.cwd();
 const visualHashes = path.join(root, "fixtures/visual/primitive-hashes.json");
 const consumer = path.join(root, "fixtures/external-consumer/package.json");
-const pkg = path.join(root, "packages/three-hud/package.json");
+const pkg = path.join(root, "packages/hud/package.json");
 const releaseStatusPath = path.join(root, "release-status.json");
 const hashes = fs.existsSync(visualHashes)
   ? ((JSON.parse(fs.readFileSync(visualHashes, "utf8")) as { hashes?: Record<string, string> })

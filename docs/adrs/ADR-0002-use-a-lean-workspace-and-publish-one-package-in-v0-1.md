@@ -10,7 +10,7 @@ Reference projects show the value of separate consumers and package gates, but p
 
 ## Decision
 
-Use pnpm workspace boundaries with one publishable `packages/three-hud`; expose optional backends through subpath exports.
+Use pnpm workspace boundaries with one publishable `packages/hud`; expose optional backends through subpath exports.
 
 ## Consequences
 

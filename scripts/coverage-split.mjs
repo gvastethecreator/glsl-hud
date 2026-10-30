@@ -8,16 +8,14 @@ if (!fs.existsSync(summaryPath)) {
 const summary = JSON.parse(fs.readFileSync(summaryPath, "utf8"));
 const files = Object.keys(summary).filter((key) => key !== "total");
 const playground = files.filter((file) => file.replaceAll("\\", "/").includes("/apps/playground/"));
-const packageFiles = files.filter((file) =>
-  file.replaceAll("\\", "/").includes("/packages/three-hud/"),
-);
+const packageFiles = files.filter((file) => file.replaceAll("\\", "/").includes("/packages/hud/"));
 if (playground.length > 0) {
   throw new Error(
     `coverage mixed playground files into the package report: ${playground.slice(0, 5).join(", ")}`,
   );
 }
 if (packageFiles.length === 0) {
-  throw new Error("coverage report contains no packages/three-hud files");
+  throw new Error("coverage report contains no packages/hud files");
 }
 const report = {
   schemaVersion: "three-hud/coverage-split/v0",

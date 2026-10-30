@@ -8,11 +8,11 @@ const releaseDir = path.join(root, "release");
 const reports = path.join(root, "evidence", "tickets", "HUD-073", "reports");
 fs.mkdirSync(releaseDir, { recursive: true });
 fs.mkdirSync(reports, { recursive: true });
-const pkg = JSON.parse(fs.readFileSync(path.join(root, "packages/three-hud/package.json"), "utf8"));
+const pkg = JSON.parse(fs.readFileSync(path.join(root, "packages/hud/package.json"), "utf8"));
 
 const pack = spawnSync(
   "pnpm",
-  ["--filter", "@gvaste/three-hud", "pack", "--pack-destination", releaseDir],
+  ["--filter", "@gvaste/hud", "pack", "--pack-destination", releaseDir],
   {
     cwd: root,
     encoding: "utf8",
@@ -32,7 +32,7 @@ const tarballName = fs
   .at(-1);
 if (!tarballName) throw new Error("No tarball in release/.");
 const tarball = path.join(releaseDir, tarballName);
-const dry = spawnSync("pnpm", ["--filter", "@gvaste/three-hud", "pack", "--dry-run"], {
+const dry = spawnSync("pnpm", ["--filter", "@gvaste/hud", "pack", "--dry-run"], {
   cwd: root,
   encoding: "utf8",
   shell: process.platform === "win32",

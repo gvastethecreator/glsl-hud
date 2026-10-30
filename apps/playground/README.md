@@ -1,6 +1,6 @@
 # Playground
 
-This app is a vanilla Vite host for `@gvaste/three-hud`. Import public package names only. Do not import package source paths.
+This app is a vanilla Vite host for `@gvaste/hud`. Import public package names only. Do not import package source paths.
 
 ## Run
 
@@ -27,10 +27,10 @@ Showcase controls: mouse aims, click or `Space` fires, `W` `S` throttle, `A` `D`
 - Press `F` to switch the `ui` (SDF) font and the `pixel` (nearest 5×7) font.
 - Click the canvas to lock look. Hint and status both name this before lock.
 
-Use `MONOCHROME_THEME` from `@gvaste/three-hud` as the starter HUD skin.
+Use `MONOCHROME_THEME` from `@gvaste/hud` as the starter HUD skin.
 
 `/?webgpu=1` uses WebGPURenderer. The HUD overlay reports `overlay-limited` and does not submit `ShaderMaterial` (Windfoil spike and custom overlay shaders stay off).
 
 ## Note
 
-Dev Vite maps the public package name `@gvaste/three-hud` to `packages/three-hud/src`. That alias is **lab-only**. Packed-consumer proof is `fixtures/external-consumer`, not this alias.
+Dev Vite maps the public package name `@gvaste/hud` to `packages/hud/src`. That alias is **lab-only**. Packed-consumer proof is `fixtures/external-consumer`, not this alias.

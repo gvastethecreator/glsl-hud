@@ -17,10 +17,10 @@ El producto resuelve cinco problemas:
 El workspace es liviano. v0.1 publica un solo paquete. Los backends se aíslan con subpath exports:
 
 ```text
-@gvaste/three-hud
-@gvaste/three-hud/text/windfoil
-@gvaste/three-hud/text/sdf
-@gvaste/three-hud/text/bitmap
+@gvaste/hud
+@gvaste/hud/text/windfoil
+@gvaste/hud/text/sdf
+@gvaste/hud/text/bitmap
 ```
 
 El playground y los fixtures viven fuera del paquete para probar que la API pública alcanza.
@@ -51,7 +51,7 @@ Windfoil es la apuesta técnica de mayor riesgo. Entra como adaptador experiment
 
 ## Estado actual
 
-El código de v0.1 existe en este workspace. HUD-073 se cerró en local. La publicación npm sigue bloqueada: el nombre es `@gvaste/three-hud` y no hay autenticación de registro.
+El código de v0.1 existe en este workspace. HUD-073 se cerró en local. La publicación npm sigue bloqueada: el nombre es `@gvaste/hud` y no hay autenticación de registro.
 
 El siguiente trabajo no es un ticket nuevo de producto. Es una revisión de calidad de cada ticket de implementación contra sus criterios de aceptación y su evidencia.
 

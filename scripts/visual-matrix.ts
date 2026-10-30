@@ -3,9 +3,10 @@ import path from "node:path";
 
 const verify = process.argv.includes("--verify");
 const root = process.cwd();
-const pkg = JSON.parse(
-  fs.readFileSync(path.join(root, "packages/three-hud/package.json"), "utf8"),
-) as { peerDependencies?: { three?: string }; version: string };
+const pkg = JSON.parse(fs.readFileSync(path.join(root, "packages/hud/package.json"), "utf8")) as {
+  peerDependencies?: { three?: string };
+  version: string;
+};
 const three = pkg.peerDependencies?.three ?? "unspecified";
 
 type Scenario = {

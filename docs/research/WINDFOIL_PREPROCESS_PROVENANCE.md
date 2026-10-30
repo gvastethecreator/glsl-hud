@@ -4,7 +4,7 @@ Accessed on **2026-08-19**.
 
 ## Decision
 
-HUD-008 implements font-outline extraction, quadratic normalization, and row-band tables as original TypeScript in `packages/three-hud/src/text/windfoil/`. It does **not** copy Windfoil demo, Deno, PNG, GPU, or WGSL files.
+HUD-008 implements font-outline extraction, quadratic normalization, and row-band tables as original TypeScript in `packages/hud/src/text/windfoil/`. It does **not** copy Windfoil demo, Deno, PNG, GPU, or WGSL files.
 
 ## Upstream
 
@@ -17,7 +17,7 @@ Apache-2.0 obligations if later files adapt upstream source: keep copyright, lic
 
 ## Patent caution
 
-Upstream documents uncertainty about overlap with prior techniques or patents. This repository is not a legal clearance opinion. The caution stays in `packages/three-hud/THIRD_PARTY_NOTICES.md`.
+Upstream documents uncertainty about overlap with prior techniques or patents. This repository is not a legal clearance opinion. The caution stays in `packages/hud/THIRD_PARTY_NOTICES.md`.
 
 ## Parser
 

@@ -11,8 +11,8 @@ const required = [
   "AGENTS.md",
   "CONTEXT.md",
   "ROADMAP.md",
-  "packages/three-hud/package.json",
-  "packages/three-hud/src/index.ts",
+  "packages/hud/package.json",
+  "packages/hud/src/index.ts",
   "apps/playground/package.json",
   "apps/playground/src/main.ts",
   "fixtures/external-consumer/package.json",
@@ -24,14 +24,14 @@ for (const relative of required)
     errors.push(`Missing required path ${relative}.`);
 
 const rootPackage = readJson("package.json");
-const library = readJson("packages/three-hud/package.json");
+const library = readJson("packages/hud/package.json");
 const playground = readJson("apps/playground/package.json");
 if (rootPackage.private !== true) errors.push("Root package must be private.");
 if (rootPackage.packageManager !== "pnpm@11.22.0")
   errors.push(
     "Root packageManager must remain pinned to pnpm@11.22.0 until intentionally changed.",
   );
-if (library.name !== "@gvaste/three-hud") errors.push("Library name must be @gvaste/three-hud.");
+if (library.name !== "@gvaste/hud") errors.push("Library name must be @gvaste/hud.");
 if (library.sideEffects !== false) errors.push("Library must declare sideEffects: false.");
 if (!library.peerDependencies?.three)
   errors.push("Library must declare Three.js as a peer dependency.");
@@ -45,8 +45,8 @@ for (const dependency of ["react", "react-dom"]) {
   if (playground.dependencies?.[dependency] || playground.devDependencies?.[dependency])
     errors.push(`Vanilla playground must not depend on ${dependency}.`);
 }
-if (playground.dependencies?.["@gvaste/three-hud"] !== "workspace:*")
-  errors.push("Playground must consume @gvaste/three-hud through workspace:* public exports.");
+if (playground.dependencies?.["@gvaste/hud"] !== "workspace:*")
+  errors.push("Playground must consume @gvaste/hud through workspace:* public exports.");
 
 for (const file of walkFiles(path.join(repoRoot, "apps", "playground", "src"), (value) =>
   /\.(?:ts|tsx|js|jsx)$/.test(value),

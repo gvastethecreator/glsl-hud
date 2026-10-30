@@ -3,15 +3,15 @@
 Install the package with Three.js 0.185 as a peer:
 
 ```bash
-pnpm add @gvaste/three-hud three@0.185.1
+pnpm add @gvaste/hud three@0.185.1
 ```
 
 The host owns the renderer, the canvas layout, and the animation loop. Three HUD draws an overlay after the game scene. The imports below are public package exports.
 
 ```ts
 import * as THREE from "three";
-import { HUD, LinearBar, probeRendererCapabilities } from "@gvaste/three-hud";
-import { createHudOverlayAdapter } from "@gvaste/three-hud/three";
+import { HUD, LinearBar, probeRendererCapabilities } from "@gvaste/hud";
+import { createHudOverlayAdapter } from "@gvaste/hud/three";
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 const scene = new THREE.Scene();
@@ -29,7 +29,7 @@ await hud.initialize();
 
 const caps = await probeRendererCapabilities(renderer);
 if (!caps.windfoil.supported) {
-  // Keep SDF or bitmap. Do not import @gvaste/three-hud/text/windfoil on this device.
+  // Keep SDF or bitmap. Do not import @gvaste/hud/text/windfoil on this device.
 }
 
 let frameId = 0;
@@ -74,7 +74,7 @@ Playground keys:
 Start a black-and-white HUD with `createMonochromeTheme()`:
 
 ```ts
-import { LinearBar, MONOCHROME_THEME, createMonochromeTheme, themeColor } from "@gvaste/three-hud";
+import { LinearBar, MONOCHROME_THEME, createMonochromeTheme, themeColor } from "@gvaste/hud";
 
 const theme = MONOCHROME_THEME;
 const ink = themeColor(theme, "text");

@@ -4,13 +4,13 @@ Research for HUD-006. Primary sources only: `three@0.185.1` package source in th
 
 Pinned versions in this workspace:
 
-| Location                                                       | Version                |
-| -------------------------------------------------------------- | ---------------------- |
-| `node_modules/three/package.json` `version`                    | `0.185.1`              |
-| `packages/three-hud/node_modules/three/package.json` `version` | `0.185.1`              |
-| `node_modules/three/src/constants.js` `REVISION`               | `'185'`                |
-| `packages/three-hud/package.json` peer                         | `>=0.185.0 <0.186.0`   |
-| `packages/three-hud/package.json` types                        | `@types/three@0.185.4` |
+| Location                                                 | Version                |
+| -------------------------------------------------------- | ---------------------- |
+| `node_modules/three/package.json` `version`              | `0.185.1`              |
+| `packages/hud/node_modules/three/package.json` `version` | `0.185.1`              |
+| `node_modules/three/src/constants.js` `REVISION`         | `'185'`                |
+| `packages/hud/package.json` peer                         | `>=0.185.0 <0.186.0`   |
+| `packages/hud/package.json` types                        | `@types/three@0.185.4` |
 
 Three.js ships two public entry points (`three/package.json` `exports`):
 

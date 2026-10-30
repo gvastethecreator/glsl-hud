@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import { HUD } from "../packages/three-hud/src/core/HUD.ts";
-import { Hotbar } from "../packages/three-hud/src/widgets/Hotbar.ts";
-import { InventoryGrid } from "../packages/three-hud/src/widgets/InventoryGrid.ts";
-import { LinearBar } from "../packages/three-hud/src/widgets/LinearBar.ts";
-import { Panel } from "../packages/three-hud/src/widgets/Panel.ts";
-import { encodeOverlayQueue } from "../packages/three-hud/src/render/encodeOverlayQueue.ts";
-import { hashRgba, rasterCommands } from "../packages/three-hud/src/render/overlayRaster.ts";
+import { HUD } from "../packages/hud/src/core/HUD.ts";
+import { Hotbar } from "../packages/hud/src/widgets/Hotbar.ts";
+import { InventoryGrid } from "../packages/hud/src/widgets/InventoryGrid.ts";
+import { LinearBar } from "../packages/hud/src/widgets/LinearBar.ts";
+import { Panel } from "../packages/hud/src/widgets/Panel.ts";
+import { encodeOverlayQueue } from "../packages/hud/src/render/encodeOverlayQueue.ts";
+import { hashRgba, rasterCommands } from "../packages/hud/src/render/overlayRaster.ts";
 
 const verify = process.argv.includes("--verify");
 const write = process.argv.includes("--write-baseline");

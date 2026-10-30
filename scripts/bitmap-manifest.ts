@@ -3,7 +3,7 @@ import path from "node:path";
 import {
   validateBitmapManifest,
   type BitmapFontManifest,
-} from "../packages/three-hud/src/text/bitmap/manifest.ts";
+} from "../packages/hud/src/text/bitmap/manifest.ts";
 
 const verify = process.argv.includes("--verify");
 const fixture: BitmapFontManifest = {

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { bitmapScalePolicy } from "../packages/three-hud/src/text/bitmap/scalePolicy.ts";
+import { bitmapScalePolicy } from "../packages/hud/src/text/bitmap/scalePolicy.ts";
 
 const verify = process.argv.includes("--verify");
 const rows = [1, 2, 3].map((multiplier) => {

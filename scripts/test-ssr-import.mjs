@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const entry = path.join(root, "packages", "three-hud", "dist", "index.js");
+const entry = path.join(root, "packages", "hud", "dist", "index.js");
 if (!fs.existsSync(entry)) {
   console.error("Built package entry is missing. Run `pnpm run build:lib` first.");
   process.exit(1);

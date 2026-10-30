@@ -47,7 +47,7 @@ One approved commit satisfies the product, architecture, compatibility, legal, v
 ## Acceptance criteria
 
 - [ ] `validate:release` passes from the tagged commit. Blocked: every gate before `assert-release-ready` passed; the assert fails because `releaseReady` is false.
-- [ ] A fresh external project installs the registry package and runs the getting-started example. Blocked: `npm whoami` ENEEDAUTH; `pnpm publish` 404 for placeholder `@gvaste/three-hud`.
+- [ ] A fresh external project installs the registry package and runs the getting-started example. Blocked: `npm whoami` ENEEDAUTH; `pnpm publish` 404 for placeholder `@gvaste/hud`.
 - [x] Local packed tarball integrity and files match the dry run (`package:verify` + packed external consumer).
 - [x] Release notes link known limitations and backend status.
 - [x] Rollback/deprecation path is prepared before publish.

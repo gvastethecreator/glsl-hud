@@ -13,21 +13,17 @@ const budgetKiB =
   budgets.budgets?.mainEntryGzipReleaseCeilingKiB ?? budgets.budgets?.mainEntryGzipKiB;
 if (typeof budgetKiB !== "number") throw new Error("Missing performance budgets.");
 
-const distEntry = path.join(root, "packages/three-hud/dist/index.js");
+const distEntry = path.join(root, "packages/hud/dist/index.js");
 if (!fs.existsSync(distEntry)) {
-  throw new Error("bundle:verify requires packages/three-hud/dist/index.js from a this-run pack");
+  throw new Error("bundle:verify requires packages/hud/dist/index.js from a this-run pack");
 }
 
 const packDir = fs.mkdtempSync(path.join(os.tmpdir(), "three-hud-pack-"));
-const pack = spawnSync(
-  "pnpm",
-  ["--filter", "@gvaste/three-hud", "pack", "--pack-destination", packDir],
-  {
-    cwd: root,
-    encoding: "utf8",
-    shell: process.platform === "win32",
-  },
-);
+const pack = spawnSync("pnpm", ["--filter", "@gvaste/hud", "pack", "--pack-destination", packDir], {
+  cwd: root,
+  encoding: "utf8",
+  shell: process.platform === "win32",
+});
 if (pack.status !== 0) {
   throw new Error(`this-run pnpm pack failed: ${pack.stderr || pack.stdout || pack.status}`);
 }

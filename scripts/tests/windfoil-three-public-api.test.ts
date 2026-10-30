@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 describe("windfoil-three-spike public API inventory", () => {
   it("does not import private Three.js renderer internals", () => {
     const source = readFileSync(
-      join(process.cwd(), "packages/three-hud/src/text/windfoil/threeSpike.ts"),
+      join(process.cwd(), "packages/hud/src/text/windfoil/threeSpike.ts"),
       "utf8",
     );
     expect(source).not.toMatch(/three\/src\//);

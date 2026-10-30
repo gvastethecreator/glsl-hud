@@ -4,11 +4,11 @@ import { fileURLToPath } from "node:url";
 import {
   BUNDLED_FONT_LICENSES,
   FONT_BINARY_EXTENSIONS,
-} from "../packages/three-hud/src/text/fontLicenses.ts";
+} from "../packages/hud/src/text/fontLicenses.ts";
 
 const verify = process.argv.includes("--verify");
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const packageRoot = path.join(repoRoot, "packages", "three-hud");
+const packageRoot = path.join(repoRoot, "packages", "hud");
 const binaries: string[] = [];
 
 walk(packageRoot, (file) => {

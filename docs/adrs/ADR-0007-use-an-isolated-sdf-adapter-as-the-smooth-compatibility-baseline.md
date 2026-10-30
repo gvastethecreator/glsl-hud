@@ -4,7 +4,7 @@ Status: accepted
 
 ## Decision
 
-v0.1 ships a first-party SDF _adapter contract_ on `@gvaste/three-hud/text/sdf`. It does **not** vendor Troika, msdf-atlas-gen, or another third-party renderer until a per-package license/provenance record exists.
+v0.1 ships a first-party SDF _adapter contract_ on `@gvaste/hud/text/sdf`. It does **not** vendor Troika, msdf-atlas-gen, or another third-party renderer until a per-package license/provenance record exists.
 
 The adapter:
 
@@ -14,6 +14,6 @@ The adapter:
 
 ## Consequences
 
-- Widgets and `packages/three-hud/src/index.ts` must not import the SDF module.
+- Widgets and `packages/hud/src/index.ts` must not import the SDF module.
 - Shaping stays in `layoutText`; the adapter only encodes positioned glyphs.
 - Visual quality of signed-distance edges is not a v0.1 release claim until a licensed rasterizer is recorded.

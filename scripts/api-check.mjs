@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const index = fs.readFileSync(path.resolve("packages/three-hud/src/index.ts"), "utf8");
-const declarations = fs.readFileSync(path.resolve("packages/three-hud/dist/index.d.ts"), "utf8");
-if (declarations.includes("../src/") || declarations.includes("packages/three-hud/src")) {
+const index = fs.readFileSync(path.resolve("packages/hud/src/index.ts"), "utf8");
+const declarations = fs.readFileSync(path.resolve("packages/hud/dist/index.d.ts"), "utf8");
+if (declarations.includes("../src/") || declarations.includes("packages/hud/src")) {
   throw new Error("Declaration snapshot leaks internal source paths.");
 }
 const exported = [

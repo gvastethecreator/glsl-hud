@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 describe("overlay-state host loop contract", () => {
   it("package sources never call requestAnimationFrame or setAnimationLoop", () => {
-    const root = join(process.cwd(), "packages", "three-hud", "src");
+    const root = join(process.cwd(), "packages", "hud", "src");
     const hits: string[] = [];
     walk(root, (file, source) => {
       if (file.endsWith(".test.ts")) return;

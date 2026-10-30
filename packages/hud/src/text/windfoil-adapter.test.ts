@@ -17,7 +17,7 @@ describe("windfoil-adapter", () => {
     expect("WINDFOIL_EXPOSURE" in main).toBe(false);
     expect("parseTrueTypeFont" in main).toBe(false);
     expect(WINDFOIL_EXPOSURE).toBe("experimental");
-    expect(WINDFOIL_PACKAGE_SUBPATH).toBe("@gvaste/three-hud/text/windfoil");
+    expect(WINDFOIL_PACKAGE_SUBPATH).toBe("@gvaste/hud/text/windfoil");
     expect(createWindfoilTextBackend().capabilities.status).toBe("experimental");
   });
 

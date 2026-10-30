@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { HUD } from "../packages/three-hud/src/core/HUD.ts";
-import { HudError } from "../packages/three-hud/src/contracts/errors.ts";
+import { HUD } from "../packages/hud/src/core/HUD.ts";
+import { HudError } from "../packages/hud/src/contracts/errors.ts";
 import {
   createMockRenderer,
   createMockRendererAdapter,
   createMockResource,
   createMockTextBackend,
-} from "../packages/three-hud/src/testing/mocks.ts";
+} from "../packages/hud/src/testing/mocks.ts";
 
 if (!process.argv.includes("--mock")) {
   throw new Error(

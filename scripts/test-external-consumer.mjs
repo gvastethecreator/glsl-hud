@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 run("pnpm", ["run", "build:lib"], root);
 const pack = spawnSync(
   "pnpm",
-  ["--filter", "@gvaste/three-hud", "pack", "--pack-destination", path.join(root, "release")],
+  ["--filter", "@gvaste/hud", "pack", "--pack-destination", path.join(root, "release")],
   { cwd: root, encoding: "utf8", shell: process.platform === "win32" },
 );
 if (pack.status !== 0) fail(pack);

@@ -68,7 +68,7 @@ export type ModuleContract = {
 | `widgets`                | tree, layout, render-command, glyph-run, input, theme  | none                                   | Composes public primitives and controlled events | Imports concrete backend or Three renderer internals |
 | `animation`              | tree, input, theme, widgets                            | animation                              | Steps tweens/springs from the host delta         | Reads a wall clock or owns the host frame loop       |
 | `diagnostics`            | diagnostics plus read-only snapshots                   | diagnostics                            | Reports bounded serializable state               | Stores secrets/full text by default                  |
-| `playground`             | public package exports                                 | none                                   | Demonstrates and tests the package               | Deep-imports `packages/three-hud/src`                |
+| `playground`             | public package exports                                 | none                                   | Demonstrates and tests the package               | Deep-imports `packages/hud/src`                      |
 | `external-consumer`      | packed npm exports                                     | none                                   | Proves publication integrity                     | Uses workspace alias/path mapping                    |
 
 ## Import rules
@@ -76,25 +76,25 @@ export type ModuleContract = {
 The boundary checker must enforce at least:
 
 ```text
-packages/three-hud/src/contracts/**
+packages/hud/src/contracts/**
   !-> three
   !-> core/layout/render/text/backends/primitives/widgets/input
   !-> window/document/navigator at module scope
 
-packages/three-hud/src/widgets/**
+packages/hud/src/widgets/**
   !-> text/backends/**
   !-> render/three/**
   !-> apps/**
 
-packages/three-hud/src/text/backends/**
+packages/hud/src/text/backends/**
   !-> widgets/**
   !-> input/**
   !-> apps/**
 
-packages/three-hud/src/{index,text/sdf,text/bitmap,testing/index}.ts
+packages/hud/src/{index,text/sdf,text/bitmap,testing/index}.ts
   !-> three (transitively; only src/three.ts and text/windfoil may reach it)
 
-packages/three-hud/**
+packages/hud/**
   !-> apps/**
   !-> fixtures/**
   !-> e2e/**
@@ -102,8 +102,8 @@ packages/three-hud/**
   !-> docs/**
 
 apps/playground/**
-  -> @gvaste/three-hud public exports
-  !-> ../../packages/three-hud/src/**
+  -> @gvaste/hud public exports
+  !-> ../../packages/hud/src/**
 ```
 
 ## Runtime ownership rules

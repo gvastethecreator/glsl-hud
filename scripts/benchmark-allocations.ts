@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Matrix4 } from "three";
-import { HudResourcePool } from "../packages/three-hud/src/render/resourcePool.ts";
+import { HudResourcePool } from "../packages/hud/src/render/resourcePool.ts";
 
 const matrix = new Matrix4();
 const pool = new HudResourcePool({ initialCapacity: 16, maxCapacity: 4096 });

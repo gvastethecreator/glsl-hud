@@ -32,7 +32,7 @@ Parity: the cockpit showcase draws the same frame with both backends in one task
 
 ## What Black Flag would change
 
-1. **Dependency.** `apps/blackflag-web/package.json` adds `@gvaste/three-hud`. It imports the core from `.` and the adapter from `./webgl`. It does not need `three`.
+1. **Dependency.** `apps/blackflag-web/package.json` adds `@gvaste/hud`. It imports the core from `.` and the adapter from `./webgl`. It does not need `three`.
 2. **A HUD render step.** This could be a new `engine/servers/rendering/host/hud.ts`, next to `overlay.ts`:
 
    ```ts

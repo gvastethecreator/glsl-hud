@@ -13,10 +13,10 @@
       "size": "M",
       "status": "planned",
       "blocked_by": [],
-      "outcome": "A clone-ready pnpm workspace exists with one publishable `@gvaste/three-hud` package, one vanilla playground consumer, one packed external-consumer fixture, and no application-only dependencies in the library package.",
+      "outcome": "A clone-ready pnpm workspace exists with one publishable `@gvaste/hud` package, one vanilla playground consumer, one packed external-consumer fixture, and no application-only dependencies in the library package.",
       "scope": [
         "Create root workspace, shared TypeScript configuration, package folders, playground, fixtures, scripts, docs, planning, and GitHub metadata.",
-        "Configure `packages/three-hud` as ESM with `sideEffects: false`, generated declarations, and narrow subpath exports.",
+        "Configure `packages/hud` as ESM with `sideEffects: false`, generated declarations, and narrow subpath exports.",
         "Keep Three.js as a peer dependency and development dependency rather than bundling it.",
         "Use a placeholder npm scope that is explicitly marked for replacement before release."
       ],
@@ -45,7 +45,7 @@
       "verification": [
         "`pnpm install` succeeds on the documented Node and pnpm baseline.",
         "`pnpm run workspace:check` verifies required roots and package metadata.",
-        "`pnpm --filter @gvaste/three-hud pack --dry-run` lists only approved publication files."
+        "`pnpm --filter @gvaste/hud pack --dry-run` lists only approved publication files."
       ],
       "out_of_scope": [
         "Choosing the final product name or npm organization.",
@@ -2561,7 +2561,7 @@
         "HUD-034",
         "HUD-038"
       ],
-      "outcome": "The approved Windfoil-derived implementation is available only through `@gvaste/three-hud/text/windfoil`, implements the canonical backend contract, and remains absent from the main bundle unless explicitly imported.",
+      "outcome": "The approved Windfoil-derived implementation is available only through `@gvaste/hud/text/windfoil`, implements the canonical backend contract, and remains absent from the main bundle unless explicitly imported.",
       "scope": [
         "Promote the accepted preprocessing and rendering spike into typed modules.",
         "Preserve Apache-2.0 notices and provenance.",
@@ -4951,7 +4951,7 @@
         },
         {
           "checked": false,
-          "text": "A fresh external project installs the registry package and runs the getting-started example. Blocked: `npm whoami` ENEEDAUTH; `pnpm publish` 404 for placeholder `@gvaste/three-hud`."
+          "text": "A fresh external project installs the registry package and runs the getting-started example. Blocked: `npm whoami` ENEEDAUTH; `pnpm publish` 404 for placeholder `@gvaste/hud`."
         },
         {
           "checked": true,

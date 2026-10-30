@@ -1,7 +1,7 @@
 {
-  "name": "@gvaste/three-hud",
+  "name": "@gvaste/hud",
   "version": "0.1.0",
-  "description": "Canvas-native retained HUD primitives, typography contracts, layout, and game widgets for Three.js.",
+  "description": "Canvas-native retained HUD primitives, typography contracts, layout, and game widgets, with Three.js and raw WebGL2 backends.",
   "license": "MIT",
   "files": [
     "dist",
@@ -49,7 +49,7 @@
     "provenance": true
   },
   "scripts": {
-    "clean": "node ../../scripts/clean-package.mjs packages/three-hud",
+    "clean": "node ../../scripts/clean-package.mjs packages/hud",
     "build:js": "vite build --config vite.lib.config.ts",
     "build:types": "tsc -p tsconfig.lib.json --emitDeclarationOnly",
     "build": "pnpm run clean && pnpm run build:js && pnpm run build:types",

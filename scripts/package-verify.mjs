@@ -3,7 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(fs.readFileSync(path.join(root, "packages/three-hud/package.json"), "utf8"));
+const pkg = JSON.parse(fs.readFileSync(path.join(root, "packages/hud/package.json"), "utf8"));
 const errors = [];
 if (pkg.sideEffects !== false) errors.push("sideEffects must be false.");
 if (
@@ -24,7 +24,7 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
-const result = spawnSync("pnpm", ["--filter", "@gvaste/three-hud", "pack", "--dry-run"], {
+const result = spawnSync("pnpm", ["--filter", "@gvaste/hud", "pack", "--dry-run"], {
   cwd: root,
   stdio: "inherit",
   shell: process.platform === "win32",

@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { HUD } from "../packages/three-hud/src/core/HUD.ts";
-import { Rect } from "../packages/three-hud/src/primitives/Rect.ts";
-import { Label } from "../packages/three-hud/src/widgets/Label.ts";
-import { encodeOverlayQueue } from "../packages/three-hud/src/render/encodeOverlayQueue.ts";
-import { LinearBar } from "../packages/three-hud/src/widgets/LinearBar.ts";
+import { HUD } from "../packages/hud/src/core/HUD.ts";
+import { Rect } from "../packages/hud/src/primitives/Rect.ts";
+import { Label } from "../packages/hud/src/widgets/Label.ts";
+import { encodeOverlayQueue } from "../packages/hud/src/render/encodeOverlayQueue.ts";
+import { LinearBar } from "../packages/hud/src/widgets/LinearBar.ts";
 
 const verify = process.argv.includes("--verify");
 const write = process.argv.includes("--write-baseline");

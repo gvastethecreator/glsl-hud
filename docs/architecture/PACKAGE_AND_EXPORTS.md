@@ -5,7 +5,7 @@
 Use a pnpm workspace for development, but publish one npm package in v0.1.
 
 ```text
-packages/three-hud     publishable
+packages/hud     publishable
 apps/playground        workspace consumer
 fixtures/external-consumer  packed tarball consumer
 ```
@@ -18,7 +18,7 @@ Target properties:
 
 ```json
 {
-  "name": "@gvaste/three-hud",
+  "name": "@gvaste/hud",
   "version": "0.0.0",
   "type": "module",
   "sideEffects": false,
@@ -112,13 +112,13 @@ The playground declares:
 ```json
 {
   "dependencies": {
-    "@gvaste/three-hud": "workspace:*",
+    "@gvaste/hud": "workspace:*",
     "three": "catalog:"
   }
 }
 ```
 
-Source imports package exports, not `../../packages/three-hud/src`.
+Source imports package exports, not `../../packages/hud/src`.
 
 The playground can use DOM controls to operate labs, but every showcased HUD visual remains in the canvas.
 
@@ -126,7 +126,7 @@ The playground can use DOM controls to operate labs, but every showcased HUD vis
 
 The fixture:
 
-1. packs `packages/three-hud`;
+1. packs `packages/hud`;
 2. creates/cleans an isolated install directory;
 3. installs the `.tgz`;
 4. typechecks a consumer;

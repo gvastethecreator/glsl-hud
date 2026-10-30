@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": [{ "path": "./packages/three-hud" }, { "path": "./apps/playground" }]
+  "references": [{ "path": "./packages/hud" }, { "path": "./apps/playground" }]
 }

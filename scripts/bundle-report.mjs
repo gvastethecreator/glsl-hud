@@ -3,10 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const indexSource = fs.readFileSync(path.join(repoRoot, "packages/three-hud/src/index.ts"), "utf8");
-const pkg = JSON.parse(
-  fs.readFileSync(path.join(repoRoot, "packages/three-hud/package.json"), "utf8"),
-);
+const indexSource = fs.readFileSync(path.join(repoRoot, "packages/hud/src/index.ts"), "utf8");
+const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, "packages/hud/package.json"), "utf8"));
 const windfoilHits = [...indexSource.matchAll(/windfoil|WGSL|parseTrueType/gi)].map(
   (match) => match[0],
 );

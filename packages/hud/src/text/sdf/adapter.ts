@@ -3,7 +3,7 @@ import type { HudRendererKind, TextBackendCapabilities } from "../../contracts/c
 import type { GlyphRun, TextBackend } from "../contracts.js";
 import { ASCII_ATLAS_HEIGHT, ASCII_ATLAS_WIDTH, atlasUv, rasterAsciiAtlas } from "../asciiAtlas.js";
 
-export const SDF_PACKAGE_SUBPATH = "@gvaste/three-hud/text/sdf";
+export const SDF_PACKAGE_SUBPATH = "@gvaste/hud/text/sdf";
 
 export type PreparedSdfGlyph = Readonly<{
   glyphId: number;

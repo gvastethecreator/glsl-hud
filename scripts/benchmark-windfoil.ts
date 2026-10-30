@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { runWindfoilEvidenceMatrix } from "../packages/three-hud/src/text/windfoil/matrix.ts";
+import { runWindfoilEvidenceMatrix } from "../packages/hud/src/text/windfoil/matrix.ts";
 
 const verify = process.argv.includes("--verify");
 const records = runWindfoilEvidenceMatrix();

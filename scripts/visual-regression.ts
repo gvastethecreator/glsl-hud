@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
-import { HUD } from "../packages/three-hud/src/core/HUD.ts";
-import { Line } from "../packages/three-hud/src/primitives/Line.ts";
-import { Ring } from "../packages/three-hud/src/primitives/Ring.ts";
-import { RoundedRect } from "../packages/three-hud/src/primitives/RoundedRect.ts";
-import { Rect } from "../packages/three-hud/src/primitives/Rect.ts";
-import { Label } from "../packages/three-hud/src/widgets/Label.ts";
-import { encodeOverlayQueue } from "../packages/three-hud/src/render/encodeOverlayQueue.ts";
-import { hashRgba, rasterCommands } from "../packages/three-hud/src/render/overlayRaster.ts";
-import type { HudDrawCommand } from "../packages/three-hud/src/render/commands.ts";
+import { HUD } from "../packages/hud/src/core/HUD.ts";
+import { Line } from "../packages/hud/src/primitives/Line.ts";
+import { Ring } from "../packages/hud/src/primitives/Ring.ts";
+import { RoundedRect } from "../packages/hud/src/primitives/RoundedRect.ts";
+import { Rect } from "../packages/hud/src/primitives/Rect.ts";
+import { Label } from "../packages/hud/src/widgets/Label.ts";
+import { encodeOverlayQueue } from "../packages/hud/src/render/encodeOverlayQueue.ts";
+import { hashRgba, rasterCommands } from "../packages/hud/src/render/overlayRaster.ts";
+import type { HudDrawCommand } from "../packages/hud/src/render/commands.ts";
 
 const verify = process.argv.includes("--verify");
 const write = process.argv.includes("--write-baseline");

@@ -1,6 +1,6 @@
 # Unit-test harness
 
-Helpers live on `@gvaste/three-hud/testing`. They are not part of the main package export.
+Helpers live on `@gvaste/hud/testing`. They are not part of the main package export.
 
 | Helper                                             | Contract                                                                                                        |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -12,4 +12,4 @@ Helpers live on `@gvaste/three-hud/testing`. They are not part of the main packa
 | `createMockViewport`                               | Pure size handle. Double-dispose throws.                                                                        |
 | `createIdFactory`                                  | Deterministic ids (`prefix-1`, `prefix-2`, …).                                                                  |
 
-Coverage is collected only from `packages/three-hud/src`. Playground files must not appear in `coverage/package`. Thresholds cover critical contracts; they are not a line-count chase.
+Coverage is collected only from `packages/hud/src`. Playground files must not appear in `coverage/package`. Thresholds cover critical contracts; they are not a line-count chase.

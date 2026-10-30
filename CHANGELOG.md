@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- Breaking: `createHudOverlayAdapter` and `HudResourcePool` moved to `@gvaste/three-hud/three`. The main entry no longer imports Three.js, and `three` is an optional peer. A boundary check keeps it that way.
-- Package scope is now `@gvaste/three-hud` (was the `@scope` placeholder). Not published.
+- Breaking: the package is now `@gvaste/hud` (was `@gvaste/three-hud`) and lives in `packages/hud`; it is renderer-agnostic, with `./three` and `./webgl` backends.
+- Breaking: `createHudOverlayAdapter` and `HudResourcePool` moved to `@gvaste/hud/three`. The main entry no longer imports Three.js, and `three` is an optional peer. A boundary check keeps it that way.
+- Package scope is now `@gvaste/hud` (was the `@scope` placeholder). Not published.
 - Animation: `hud.animator` (tweens, springs, tickers) stepped by `hud.update(delta)`; `enter`/`exit` transitions, `animateValue`, `animateBar`, `bindInteraction`. See [MOTION_AND_THEME.md](docs/api/MOTION_AND_THEME.md).
 - Effects: `Glow` and `Scanlines` primitives on the WebGL overlay.
 - Theme: `SCIFI_THEME` / `createSciFiTheme` with hover, pressed, selected, disabled, and warning states; `Slot.setInteraction`.
@@ -23,6 +24,6 @@
 - Layout: two-pass box, absolute anchors, stack, grid.
 - Input: pointer mapping, hit testing, capture, click.
 - Widgets: panel, label, bars, gauge, crosshair, inventory, hotbar.
-- Text backends on isolated experimental/compat subpaths: Windfoil (`@gvaste/three-hud/text/windfoil`, experimental native-WebGPU), SDF (`./text/sdf`), bitmap (`./text/bitmap`). The testing harness is `@gvaste/three-hud/testing` and is not a runtime HUD API.
+- Text backends on isolated experimental/compat subpaths: Windfoil (`@gvaste/hud/text/windfoil`, experimental native-WebGPU), SDF (`./text/sdf`), bitmap (`./text/bitmap`). The testing harness is `@gvaste/hud/testing` and is not a runtime HUD API.
 - Quality gates: `validate:fast`, `validate:full`, `validate:release`.
 - Known limitations and rollback: [KNOWN_LIMITATIONS.md](docs/api/KNOWN_LIMITATIONS.md).

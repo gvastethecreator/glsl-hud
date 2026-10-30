@@ -1,7 +1,4 @@
-import {
-  budgetDelta,
-  measureShowcase,
-} from "../packages/three-hud/src/render/primitiveScenarios.ts";
+import { budgetDelta, measureShowcase } from "../packages/hud/src/render/primitiveScenarios.ts";
 
 const verify = process.argv.includes("--verify");
 const showcase = measureShowcase("webgl");

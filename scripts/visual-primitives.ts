@@ -4,7 +4,7 @@ import {
   budgetDelta,
   measureShowcase,
   runPrimitiveScenarios,
-} from "../packages/three-hud/src/render/primitiveScenarios.ts";
+} from "../packages/hud/src/render/primitiveScenarios.ts";
 
 const verify = process.argv.includes("--verify");
 const scenarios = [...runPrimitiveScenarios("webgl"), ...runPrimitiveScenarios("webgpu")];

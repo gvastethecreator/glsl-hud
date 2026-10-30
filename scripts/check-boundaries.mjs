@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { walkFiles, toPosix } from "./lib/tickets.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const sourceRoot = path.join(repoRoot, "packages", "three-hud", "src");
+const sourceRoot = path.join(repoRoot, "packages", "hud", "src");
 const errors = [];
 
 const rules = [
@@ -50,7 +50,7 @@ for (const rule of rules) {
   }
 }
 
-for (const file of walkFiles(path.join(repoRoot, "packages", "three-hud"), (value) =>
+for (const file of walkFiles(path.join(repoRoot, "packages", "hud"), (value) =>
   /\.(?:ts|tsx|js|jsx|mts|cts)$/.test(value),
 )) {
   const source = stripComments(fs.readFileSync(file, "utf8"));

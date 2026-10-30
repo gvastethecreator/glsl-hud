@@ -1,7 +1,7 @@
 # Three HUD
 
 **Working identifier:** `three-hud`  
-**Package name:** `@gvaste/three-hud` (not yet published).  
+**Package name:** `@gvaste/hud` (not yet published).  
 **Status:** v0.1 code exists in this workspace. Public publish is blocked. `releaseReady` is false.
 
 Three HUD is a retained-mode HUD library for vanilla Three.js. It draws game UI inside the Three.js canvas: text, bars, gauges, inventories, hotbars, crosshairs, panels, and icons.
@@ -64,7 +64,7 @@ The host owns the renderer, canvas, clock, game state, and loop. The HUD owns on
 
 ## Workspace
 
-- one publishable ESM package in `packages/three-hud`
+- one publishable ESM package in `packages/hud`
 - optional text backends on subpath exports
 - one vanilla playground that uses public package names
 - one packed external-consumer fixture
@@ -74,11 +74,11 @@ The host owns the renderer, canvas, clock, game state, and loop. The HUD owns on
 ## Package exports
 
 ```text
-@gvaste/three-hud
-@gvaste/three-hud/text/windfoil
-@gvaste/three-hud/text/sdf
-@gvaste/three-hud/text/bitmap
-@gvaste/three-hud/testing
+@gvaste/hud
+@gvaste/hud/text/windfoil
+@gvaste/hud/text/sdf
+@gvaste/hud/text/bitmap
+@gvaste/hud/testing
 ```
 
 The main entry must not import optional backend code, font parsers, workers, or browser globals at module evaluation.

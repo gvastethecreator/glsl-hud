@@ -26,9 +26,9 @@ import {
   type HudIconName,
   type HudRendererAdapter,
   type OverlayRendererLike,
-} from "@gvaste/three-hud";
-import { createHudOverlayAdapter } from "@gvaste/three-hud/three";
-import { createWebGL2HudAdapter } from "@gvaste/three-hud/webgl";
+} from "@gvaste/hud";
+import { createHudOverlayAdapter } from "@gvaste/hud/three";
+import { createWebGL2HudAdapter } from "@gvaste/hud/webgl";
 import * as THREE from "three";
 
 // ---------------------------------------------------------------- setup

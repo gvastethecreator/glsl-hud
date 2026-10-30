@@ -38,7 +38,7 @@ Both default to `pointerEvents: "none"`. They render only on the WebGL overlay; 
 
 ## Text atlas
 
-`rasterCanvasGlyphAtlas()` rasterizes a monospace system font into an SDF atlas on the built-in 16×6 grid. Pass it as `createHudOverlayAdapter({ textAtlas })` from `@gvaste/three-hud/three`. Non-`pixel` labels then draw crisp glyphs with lowercase. Layout metrics stay those of the built-in face. No font file is bundled.
+`rasterCanvasGlyphAtlas()` rasterizes a monospace system font into an SDF atlas on the built-in 16×6 grid. Pass it as `createHudOverlayAdapter({ textAtlas })` from `@gvaste/hud/three`. Non-`pixel` labels then draw crisp glyphs with lowercase. Layout metrics stay those of the built-in face. No font file is bundled.
 
 ## Sci-fi theme
 

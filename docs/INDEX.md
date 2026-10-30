@@ -34,7 +34,7 @@
 - `architecture/RESOURCE_LIFECYCLE.md` — ownership, cancellation, failure, disposal.
 - `architecture/ERRORS_AND_DIAGNOSTICS.md` — public errors and observable evidence.
 - `architecture/PACKAGE_AND_EXPORTS.md` — workspace, package, subpaths, consumer fixture.
-- `architecture/CODEMAP.md` — original target tree. Live source is `packages/three-hud/src`.
+- `architecture/CODEMAP.md` — original target tree. Live source is `packages/hud/src`.
 
 ## Decisions
 

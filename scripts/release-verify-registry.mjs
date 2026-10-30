@@ -34,7 +34,7 @@ function redact(text) {
 const whoami = run("npm", ["whoami", "--registry", "https://registry.npmjs.org"]);
 const publish = run("pnpm", [
   "--filter",
-  "@gvaste/three-hud",
+  "@gvaste/hud",
   "publish",
   "--no-git-checks",
   "--access",
@@ -49,8 +49,8 @@ const published = publish.status === 0 && /npm notice|\+ @gvaste\/three-hud@/i.t
 const report = {
   schemaVersion: "three-hud/registry-verify/v0",
   registry: "https://registry.npmjs.org",
-  package: "@gvaste/three-hud",
-  version: JSON.parse(fs.readFileSync(path.join(root, "packages/three-hud/package.json"), "utf8"))
+  package: "@gvaste/hud",
+  version: JSON.parse(fs.readFileSync(path.join(root, "packages/hud/package.json"), "utf8"))
     .version,
   published,
   authBlocked,

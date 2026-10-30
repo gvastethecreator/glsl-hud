@@ -1,5 +1,5 @@
 * @gvastethecreator
 /docs/architecture/ @gvastethecreator
 /docs/adrs/ @gvastethecreator
-/packages/three-hud/src/contracts/ @gvastethecreator
-/packages/three-hud/src/text/ @gvastethecreator
+/packages/hud/src/contracts/ @gvastethecreator
+/packages/hud/src/text/ @gvastethecreator

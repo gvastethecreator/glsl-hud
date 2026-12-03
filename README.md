@@ -27,10 +27,10 @@ v0.1 has three text paths:
 
 ```bash
 pnpm install
-pnpm --filter @gvaste/hud-playground dev --host 127.0.0.1 --port 4174
+pnpm --filter @gvaste/hud-playground dev --host 127.0.0.1 --port 14111
 ```
 
-Open `http://127.0.0.1:4174/`. Add `/?webgpu=1` for the WebGPU renderer path.
+Open `http://127.0.0.1:14111/`. Add `/?webgpu=1` for the WebGPU renderer path.
 
 Playground keys:
 

@@ -57,10 +57,10 @@ WebGPU is opt-in through the host `WebGPURenderer`. The main entry never selects
 Run this command:
 
 ```bash
-pnpm --filter @gvaste/hud-playground dev --host 127.0.0.1 --port 4174
+pnpm --filter @gvaste/hud-playground dev --host 127.0.0.1 --port 14111
 ```
 
-Then open `http://127.0.0.1:4174/`. Add `/?webgpu=1` for the WebGPU renderer path.
+Then open `http://127.0.0.1:14111/`. Add `/?webgpu=1` for the WebGPU renderer path.
 
 Playground keys:
 

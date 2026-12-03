@@ -5,14 +5,14 @@ This app is a vanilla Vite host for `@gvaste/hud`. Import public package names o
 ## Run
 
 ```bash
-pnpm --filter @gvaste/hud-playground dev --host 127.0.0.1 --port 4174
+pnpm --filter @gvaste/hud-playground dev --host 127.0.0.1 --port 14111
 ```
 
-Open `http://127.0.0.1:4174/`. You get a host 3D maze and a canvas HUD (bars, gauge, inventory, hotbar, labels).
+Open `http://127.0.0.1:14111/`. You get a host 3D maze and a canvas HUD (bars, gauge, inventory, hotbar, labels).
 
-Open `http://127.0.0.1:4174/?webgpu=1` for the WebGPU renderer path.
+Open `http://127.0.0.1:14111/?webgpu=1` for the WebGPU renderer path.
 
-Open `http://127.0.0.1:4174/showcase.html` for the cockpit showcase: animated sci-fi theme, glow and scanlines, vitals with damage trails, weapon panel, radar, notifications, cargo grid, radial weapon wheel, and damage flash.
+Open `http://127.0.0.1:14111/showcase.html` for the cockpit showcase: animated sci-fi theme, glow and scanlines, vitals with damage trails, weapon panel, radar, notifications, cargo grid, radial weapon wheel, and damage flash.
 
 Showcase controls: mouse aims, click or `Space` fires, `W` `S` throttle, `A` `D` steer, `Shift` boost, `R` reload, hold `Q` (or right mouse) for the weapon wheel, `Tab` cargo, `1`-`5` items, `H` simulated hit, `G` glow, `L` scanlines.
 

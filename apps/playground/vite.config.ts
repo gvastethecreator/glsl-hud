@@ -8,7 +8,7 @@ const packageSrc = path.resolve(playgroundRoot, "../../packages/hud/src");
 export default defineConfig({
   server: {
     host: "127.0.0.1",
-    port: 4174,
+    port: 14111,
     strictPort: true,
   },
   build: {

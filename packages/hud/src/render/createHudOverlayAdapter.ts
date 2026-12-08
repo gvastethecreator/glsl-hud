@@ -60,6 +60,8 @@ export type HudOverlayAdapterOptions = Readonly<{
   textAtlas?: GlyphAtlasImage;
   clearDepth?: boolean;
   cssViewport?: ReadonlyRect;
+  /** Host-owned textures keyed by HudTextureHandle.id. The adapter never disposes them. */
+  textures?: ReadonlyMap<string, Texture>;
 }>;
 
 export type HudOverlayAdapter = HudRendererAdapter & {
@@ -150,6 +152,7 @@ export function createHudOverlayAdapter(options: HudOverlayAdapterOptions): HudO
   const rectMatrix = new Matrix4();
   const instances = createHudInstanceFrame();
   const emptyStream = new HudInstanceStream();
+  const imagePools = new Map<string, HudResourcePool>();
 
   let disposed = false;
   let lastQueue: RenderQueueSnapshot | null = null;
@@ -205,9 +208,11 @@ export function createHudOverlayAdapter(options: HudOverlayAdapterOptions): HudO
           renderer.getPixelRatio?.() ?? 1,
           instances,
         );
+        for (const images of imagePools.values()) images.beginFrame();
         upload(pool, instances.shapes);
         upload(textPool, webgpuSafe ? emptyStream : instances.sdfText);
         upload(pixelTextPool, webgpuSafe ? emptyStream : instances.pixelText);
+        for (const images of imagePools.values()) images.endFrame();
         renderer.autoClear = false;
         renderer.autoClearColor = false;
         renderer.autoClearDepth = clearDepth;
@@ -245,40 +250,72 @@ export function createHudOverlayAdapter(options: HudOverlayAdapterOptions): HudO
     return resource;
   }
 
-  /** Copy a stream into a pool; on a WebGPU host only flat quads (rects and images) are drawn. */
+  function imagePool(key: string, texture: Texture): HudResourcePool {
+    const existing = imagePools.get(key);
+    if (existing) return existing;
+    const material = webgpuSafe
+      ? new MeshBasicMaterial({
+          map: texture,
+          transparent: true,
+          depthTest: OVERLAY_COLOR_POLICY.depthTest,
+          depthWrite: OVERLAY_COLOR_POLICY.depthWrite,
+          toneMapped: OVERLAY_COLOR_POLICY.toneMapped,
+        })
+      : createTextMaterial(texture);
+    const images = own(new HudResourcePool({ initialCapacity: 16, maxCapacity: 4096, material }));
+    images.mesh.renderOrder = 1;
+    imagePools.set(key, images);
+    scene.add(images.mesh);
+    return images;
+  }
+
   function upload(target: HudResourcePool, stream: HudInstanceStream): void {
     target.beginFrame();
     const f = stream.data;
+    let imageCursor = 0;
     for (let index = 0; index < stream.count; index += 1) {
       const o = index * INSTANCE_FLOATS;
       const shape = f[o + I_SHAPE] ?? SHAPE_RECT;
+      if (shape === SHAPE_IMAGE && stream === instances.shapes) {
+        const key = instances.imageKeys[imageCursor] ?? "";
+        imageCursor += 1;
+        const texture = options.textures?.get(key);
+        if (!texture) continue;
+        const images = imagePool(key, texture);
+        writeOne(images, f, o, shape);
+        continue;
+      }
       if (webgpuSafe && shape !== SHAPE_RECT && shape !== SHAPE_IMAGE) continue;
-      const at = (offset: number): number => f[o + offset] ?? 0;
-      rectMatrix.set(
-        at(I_A),
-        at(I_C),
-        0,
-        at(I_TX),
-        at(I_B),
-        at(I_D),
-        0,
-        at(I_TY),
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        1,
-      );
-      target.writeInstance(target.acquireSlot(), rectMatrix, at(I_COLOR), {
-        shape,
-        params: [at(I_PARAMS), at(I_PARAMS + 1), at(I_PARAMS + 2), at(I_PARAMS + 3)],
-        uv: [at(I_UV), at(I_UV + 1), at(I_UV + 2), at(I_UV + 3)],
-      });
+      writeOne(target, f, o, shape);
     }
     target.endFrame();
+  }
+
+  function writeOne(target: HudResourcePool, f: Float32Array, o: number, shape: number): void {
+    const at = (offset: number): number => f[o + offset] ?? 0;
+    rectMatrix.set(
+      at(I_A),
+      at(I_C),
+      0,
+      at(I_TX),
+      at(I_B),
+      at(I_D),
+      0,
+      at(I_TY),
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+    );
+    target.writeInstance(target.acquireSlot(), rectMatrix, at(I_COLOR), {
+      shape,
+      params: [at(I_PARAMS), at(I_PARAMS + 1), at(I_PARAMS + 2), at(I_PARAMS + 3)],
+      uv: [at(I_UV), at(I_UV + 1), at(I_UV + 2), at(I_UV + 3)],
+    });
   }
 }
 

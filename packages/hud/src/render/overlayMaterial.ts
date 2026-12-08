@@ -110,7 +110,8 @@ export function createOverlayShaderMaterial(textured = false): ShaderMaterial {
           gl_FragColor = vec4(linearToOutputTexel(vec4(vColor, 1.0)).rgb * a, a);
           return;
         }
-        if (vShape < 4.5) {
+        // Image (4) and text (5) use vUvRect as a texture window, not a clip.
+        if (vShape < 3.5) {
           if (vUv.x < vUvRect.x || vUv.y < vUvRect.y || vUv.x > vUvRect.z || vUv.y > vUvRect.w) {
             discard;
           }
@@ -125,7 +126,9 @@ export function createOverlayShaderMaterial(textured = false): ShaderMaterial {
         if (useMap > 0.5 && vShape > 3.5) {
           vec2 uv = mix(vUvRect.xy, vUvRect.zw, vUv);
           sampleColor = texture2D(map, uv);
-          if (vParams.y > 0.5) {
+          if (vShape < 4.5) {
+            alpha *= sampleColor.a;
+          } else if (vParams.y > 0.5) {
             alpha *= step(0.5, sampleColor.a);
           } else {
             float sd = sampleColor.a;

@@ -31,7 +31,14 @@ ehthumbs.db
 /maze-quality*.png
 /playground-*.png
 /scratch-playground-*.png
-evidence/tickets/
-evidence/performance/raw/
-evidence/visual/current/
+evidence/
 release/
+
+# Vitest 5 artifacts
+.vitest/
+
+# Code map generation scratch
+docs/codemap/.staging/
+docs/codemap/.review/
+docs/codemap/.publication/
+docs/codemap/.publisher.lock

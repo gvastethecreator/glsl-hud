@@ -2,7 +2,7 @@
   "name": "three-hud-workspace",
   "version": "0.0.0",
   "private": true,
-  "description": "Architecture, execution blueprint, and implementation workspace for a canvas-native Three.js HUD library.",
+  "description": "Canvas-native retained HUD library for vanilla Three.js.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -26,10 +26,6 @@
     "workspace:check": "node scripts/workspace-check.mjs",
     "architecture:verify": "node scripts/check-boundaries.mjs",
     "api:check": "node scripts/api-check.mjs",
-    "tickets:validate": "node scripts/validate-tickets.mjs",
-    "tickets:index": "node scripts/generate-ticket-index.mjs",
-    "tickets:index:check": "node scripts/generate-ticket-index.mjs --check",
-    "tickets:github:dry": "node scripts/create-github-issues.mjs",
     "docs:check": "node scripts/check-doc-links.mjs",
     "package:inspect": "pnpm --filter @gvaste/hud pack --dry-run",
     "package:verify": "node scripts/package-verify.mjs",
@@ -71,29 +67,28 @@
     "release:verify-registry": "node scripts/release-verify-registry.mjs",
     "licenses:fonts": "tsx scripts/licenses-fonts.ts",
     "licenses:verify": "node scripts/licenses-verify.mjs",
-    "validate:structure": "pnpm run workspace:check && pnpm run tickets:validate && pnpm run tickets:index:check && pnpm run architecture:verify && pnpm run docs:check",
+    "validate:structure": "pnpm run workspace:check && pnpm run architecture:verify && pnpm run docs:check",
     "validate:fast": "pnpm run validate:structure && pnpm run typecheck && pnpm run test:unit",
     "validate:full": "pnpm run validate:fast && pnpm run lint && pnpm run fmt:check && pnpm run build && pnpm run test:ssr-import",
-    "validate:release": "pnpm run validate:full && pnpm run test:e2e && pnpm run visual:verify && pnpm run perf:verify && pnpm run memory:verify && pnpm run package:verify && pnpm run test:consumer && pnpm run licenses:verify && node scripts/assert-release-ready.mjs",
-    "github:metadata:dry": "node scripts/bootstrap-github-metadata.mjs"
+    "validate:release": "pnpm run validate:full && pnpm run test:e2e && pnpm run visual:verify && pnpm run perf:verify && pnpm run memory:verify && pnpm run package:verify && pnpm run test:consumer && pnpm run licenses:verify && node scripts/assert-release-ready.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.62.1",
-    "@types/node": "26.2.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
     "@types/three": "0.185.4",
-    "@vitest/coverage-v8": "4.1.11",
-    "oxfmt": "0.64.0",
-    "oxlint": "1.79.0",
-    "playwright": "1.62.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "playwright": "1.65.1",
     "three": "0.185.1",
-    "tsx": "4.23.12",
+    "tsx": "4.23.15",
     "typescript": "7.0.2",
-    "vite": "8.2.1",
-    "vitest": "4.1.11"
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=22.12.0",
-    "pnpm": ">=11.22.0"
+    "pnpm": ">=12"
   },
-  "packageManager": "pnpm@11.22.0"
+  "packageManager": "pnpm@12.0.0"
 }

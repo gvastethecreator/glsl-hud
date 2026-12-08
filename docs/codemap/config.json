@@ -1,0 +1,21 @@
+{
+  "scope": ["."],
+  "inventory": "working-tree",
+  "boundaries": {
+    "packages/hud/src/contracts": "Contracts",
+    "packages/hud/src/core": "Core",
+    "packages/hud/src/render": "Render",
+    "packages/hud/src/text": "Text",
+    "packages/hud/src/layout": "Layout",
+    "packages/hud/src/input": "Input",
+    "packages/hud/src/widgets": "Widgets",
+    "packages/hud/src/viewport": "Viewport",
+    "packages/hud/src/primitives": "Primitives",
+    "packages/hud/src/theme": "Theme",
+    "packages/hud/src/testing": "Testing",
+    "apps/playground": "Playground",
+    "scripts": "Scripts",
+    "e2e": "E2E",
+    "fixtures": "Fixtures"
+  }
+}

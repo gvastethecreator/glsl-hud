@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("overlay-state webgl keeps the game scene and draws HUD quads", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("#status")).toContainText("package:@gvaste/hud");
   await expect(page.locator("#status")).toContainText(/ {2}webgl {2}/);
   await expect(page.locator("#status")).toContainText("health + ammo + inventory + hotbar");
   await expect(page.locator("canvas")).toBeVisible();
@@ -13,6 +14,7 @@ test("overlay-state webgl keeps the game scene and draws HUD quads", async ({ pa
 
 test("overlay-state webgpu lab boots the overlay path", async ({ page }) => {
   await page.goto("/?webgpu=1");
+  await expect(page.locator("#status")).toContainText("package:@gvaste/hud");
   await expect(page.locator("#status")).toContainText("webgpu overlay-limited");
   await expect(page.locator("#status")).toContainText("health + ammo + inventory + hotbar");
   await expect(page.locator("canvas")).toBeVisible();

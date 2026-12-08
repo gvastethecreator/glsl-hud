@@ -10,6 +10,7 @@
 - Text batches draw after all shapes in a layer. A shape drawn over a label (modal panel, dim overlay) does not cover that label; hide it instead.
 - `zIndex` orders single nodes and is not inherited by children. Stack containers by insertion order.
 - `Glow` and `Scanlines` render on the WebGL overlay only. The CPU raster harness skips them.
+- Native WebGPU overlay uses `MeshBasicMaterial` and skips line, ring, rounded-rect, and atlas text. Use WebGL for the full primitive set.
 - `@gvaste/hud` is not published yet. A registry release needs npm auth for the `@gvaste` scope.
 
 ## Rollback

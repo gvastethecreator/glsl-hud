@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { walkFiles } from "./lib/tickets.mjs";
+import { walkFiles } from "./lib/walk-files.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const required = [
@@ -16,7 +16,6 @@ const required = [
   "apps/playground/package.json",
   "apps/playground/src/main.ts",
   "fixtures/external-consumer/package.json",
-  "planning/ticket-index.json",
 ];
 const errors = [];
 for (const relative of required)
@@ -27,10 +26,8 @@ const rootPackage = readJson("package.json");
 const library = readJson("packages/hud/package.json");
 const playground = readJson("apps/playground/package.json");
 if (rootPackage.private !== true) errors.push("Root package must be private.");
-if (rootPackage.packageManager !== "pnpm@11.22.0")
-  errors.push(
-    "Root packageManager must remain pinned to pnpm@11.22.0 until intentionally changed.",
-  );
+if (rootPackage.packageManager !== "pnpm@12.0.0")
+  errors.push("Root packageManager must remain pinned to pnpm@12.0.0 until intentionally changed.");
 if (library.name !== "@gvaste/hud") errors.push("Library name must be @gvaste/hud.");
 if (library.sideEffects !== false) errors.push("Library must declare sideEffects: false.");
 if (!library.peerDependencies?.three)

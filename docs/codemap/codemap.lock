@@ -1,0 +1,1811 @@
+{
+  "schema_version": 2,
+  "source_commit": "949354b81fb471e8f15e5177fe1c96dcca4e9e44",
+  "working_tree_dirty": true,
+  "generated_at": "2026-12-08T02:53:33Z",
+  "generation_id": "769f03316834c53e5a2d404e064e1f059e7711c4c36e92d371c22fc3b8e700db",
+  "analysis": {
+    "version": "syntax-1",
+    "digest": "ae6d608d107619ec3efae990b53b43e523c90e8f5d2c3e86ab86c9e8ec95d260"
+  },
+  "inventory": {
+    "policy": {
+      "inventory": "working-tree",
+      "scope": [
+        "."
+      ],
+      "exclude": [
+        ".agents",
+        ".cache",
+        ".git",
+        ".hg",
+        ".next",
+        ".nuxt",
+        ".obsidian",
+        ".scratch",
+        ".svn",
+        ".turbo",
+        ".venv",
+        ".vscode",
+        "__pycache__",
+        "build",
+        "coverage",
+        "dist",
+        "docs/codemap",
+        "generated",
+        "node_modules",
+        "out",
+        "target",
+        "vendor",
+        "venv"
+      ],
+      "config_digest": "6caf02adedc10cbe25b47e1a0f724dc392ed24deac1a046424f79b5bdb03ae70"
+    },
+    "files": [
+      {
+        "path": "apps/playground/package.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "540eb826214bd4dabff895b93fb0351f3fd87941f55cd5110453bae3d0c997e7",
+        "size": 403
+      },
+      {
+        "path": "apps/playground/src/labs/capability.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "8f347bc97d34721aca0f16284317ea2161745c54f112b23a4916149cc6dc7f52",
+        "size": 995
+      },
+      {
+        "path": "apps/playground/src/labs/review.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3e4edd2b1dfd498e894356d55e00c4e4beea52161d2fbbbfea568b0a49e9ab9d",
+        "size": 16026
+      },
+      {
+        "path": "apps/playground/src/main.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "9ec6e7cf282d62551effa03bf2c3811748eba6d49ac056b30a857cbda39ce13b",
+        "size": 57706
+      },
+      {
+        "path": "apps/playground/src/maze.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d4a501162502e505e666dfa9816cdf1f1322e34bca41d1a4c806730f04cec8f4",
+        "size": 15983
+      },
+      {
+        "path": "apps/playground/src/showcase.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2a891761425456bae39ed81823aeb80afbf1fa9803d1c51df31c7c43da976c72",
+        "size": 42781
+      },
+      {
+        "path": "apps/playground/src/studio.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f97fb524585f0bf4810f0ce1d4f6ebdb02001c328de48aeae381480e9e2322fe",
+        "size": 16787
+      },
+      {
+        "path": "apps/playground/tsconfig.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ce22def32bb11ac723868cce4c49e151d8c682a4d961c5227dab19bc9f477602",
+        "size": 166
+      },
+      {
+        "path": "apps/playground/vite.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d57535222f936817f9509f292bb37553842604c6fb1acacab454466a5014bdd2",
+        "size": 1425
+      },
+      {
+        "path": "e2e/context-loss.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "0dfa675844de39ed7437c8e1aa7b546d78ef71e228ebd4a4e55e0ba88ffc997b",
+        "size": 349
+      },
+      {
+        "path": "e2e/hud-improve.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "de3be4199729754eaef15059759c333554ae5f44e6041a5066f97b1556b27fd0",
+        "size": 2484
+      },
+      {
+        "path": "e2e/input.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "14960f1f726e58011fbc766ef3bccd950d4edbc8d22063a1cd2da1d8db8f0568",
+        "size": 1320
+      },
+      {
+        "path": "e2e/inventory.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f8d29a25661c37b85f8806b87b47e5b770d8fb52d61b2cc94be061f0b39a7396",
+        "size": 239
+      },
+      {
+        "path": "e2e/labs.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "8e14c9a8bb1433e48ad39e0a9ef7159efd837d63d8e9fd1bd0d47bc6e17fae75",
+        "size": 3133
+      },
+      {
+        "path": "e2e/overlay-state.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "447c0eb3cb78fe35b10b214fbb5298ef6bcf44bcef5e5aad04cec58ed0dbc784",
+        "size": 2993
+      },
+      {
+        "path": "e2e/showcase-cockpit.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a36133462fb2247eb18ebaf7255501e60b351b1f4e30b2ed115bdfc0b42201c2",
+        "size": 3178
+      },
+      {
+        "path": "e2e/showcase.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ae3095638166e54d9ca2f4a8803bbb9911977efae953da347a7ab56d7080fbd1",
+        "size": 572
+      },
+      {
+        "path": "e2e/smoke.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "aac27fe82f7df3f66ed66c016c8b3eb2c4f51468eca65596a8ad62cd3bd4e11a",
+        "size": 266
+      },
+      {
+        "path": "fixtures/external-consumer/package.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f66c3f3edc2975693a94ebaef333ed9123f57bc40e464bd91a0fa252b961973d",
+        "size": 395
+      },
+      {
+        "path": "fixtures/external-consumer/src/index.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "da15388d852cff6bda1152c8060dfe5ffd121bcb01a25889ac3f72dd0c2722de",
+        "size": 1128
+      },
+      {
+        "path": "fixtures/external-consumer/tsconfig.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5fe56f272116d64cd807c6626d66b4a0f11dff147efa80e6613e56c206d64f90",
+        "size": 420
+      },
+      {
+        "path": "package.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "167585fbcba0d6f0b811b4caa9b7901bb3552e84177656c7f7fcfd1c17f4d860",
+        "size": 4955
+      },
+      {
+        "path": "packages/hud/package.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5eb57d18c0b019ce5f3d5b7490ab9b14f0ee484d6d515d64d58afa46fad175d8",
+        "size": 1972
+      },
+      {
+        "path": "packages/hud/src/animation/animator.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4fa9da43f7337541fc641d78594783e5e25845e0429b8564db4ee9b63c94f6e9",
+        "size": 3325
+      },
+      {
+        "path": "packages/hud/src/animation/animator.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "976527ddd3ab1ffd4ba8a4f3fb8b73d102dbdef4c82dc2f4ca4e673bfbaa4250",
+        "size": 9132
+      },
+      {
+        "path": "packages/hud/src/animation/effects.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "7af1557e2aa8be98265a40238778e5d6d4fd1af140de19af2d5806a654f73edd",
+        "size": 7797
+      },
+      {
+        "path": "packages/hud/src/contracts/capabilities.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d665343eda9a9c529d0707d27c10d7bf79250bf38d74548e63e3d6d83ac60383",
+        "size": 2136
+      },
+      {
+        "path": "packages/hud/src/contracts/diagnostics.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "8a5f80c65b0edfec18f2ddbbc97b3a1d868a7d089b3af5302286437f5535bdcc",
+        "size": 540
+      },
+      {
+        "path": "packages/hud/src/contracts/errors.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1cd211382994f13150f6668f1268be9c34b555445a5ac9d02ab0987ac8cf4d5c",
+        "size": 960
+      },
+      {
+        "path": "packages/hud/src/contracts/geometry.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "975b6d2c9ed3d40f7999eb9042ec7227fd9252c362eb7354e8f3a52b1dbb7ae0",
+        "size": 978
+      },
+      {
+        "path": "packages/hud/src/contracts/moduleContracts.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "0c3e56c24b5bb5fd167f63132797cad0afdcf6e3b5916bb32681cc90ef70be72",
+        "size": 1790
+      },
+      {
+        "path": "packages/hud/src/contracts/public-contracts.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b2e8db64e6e4d60934c3d19c2fc34ef8ff87be7d4454993705a33f17678e3cc3",
+        "size": 1933
+      },
+      {
+        "path": "packages/hud/src/contracts/version.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "33cdd165309f2a02c2c71fc4de47a96920af9d548e123038a31b551406d34bd0",
+        "size": 200
+      },
+      {
+        "path": "packages/hud/src/core/DirtyFlags.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b444c16056fe36b20b851871ace307cc140063acb2f48d19a5d7fb22279249eb",
+        "size": 1293
+      },
+      {
+        "path": "packages/hud/src/core/HUD.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "676200b5102f49bc604ce7859e788b3a4fd7c1cda9ffcba627f2eb9d158f8806",
+        "size": 6182
+      },
+      {
+        "path": "packages/hud/src/core/HudLayer.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d338a22c4f67725463eb200a2f78c6103599c7f4f4cf6fb34129bdf19fc2fb42",
+        "size": 2695
+      },
+      {
+        "path": "packages/hud/src/core/HudNode.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "795f0a501b28eaec3e94be036c4f960e4576d2ab731625348e9f8e4dbd67a5ef",
+        "size": 3027
+      },
+      {
+        "path": "packages/hud/src/core/HudNode.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4d6109cc4490f552906338845b10bf79b24e0d68a57edc803a33b52b5514ccc4",
+        "size": 11480
+      },
+      {
+        "path": "packages/hud/src/core/deterministic-order.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fd5c121e6a18c0cc5e25108f417dafa7ea1aaef8a198ccb51b8f5a53d6ade99e",
+        "size": 5517
+      },
+      {
+        "path": "packages/hud/src/core/hud-layer.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "42e06b65a1d37fb28c2a5b690a6c039633de3819b7a54f97790f6b830292ac47",
+        "size": 3922
+      },
+      {
+        "path": "packages/hud/src/core/hud-lifecycle.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5b3ff40fe28ba33cc73c2576c085a7d5d70f2d79782da932a40d7a618f0a5d1c",
+        "size": 3213
+      },
+      {
+        "path": "packages/hud/src/core/invalidation.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "776e525080e6df43e9bf02d3928316cc34124147864ac42af1b155778c54bf11",
+        "size": 5249
+      },
+      {
+        "path": "packages/hud/src/core/order.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "987836ad2c377a3d9480d5d4cf4090f65a15123a050ae34698cc5a481ec78574",
+        "size": 2786
+      },
+      {
+        "path": "packages/hud/src/core/snapshot.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "086597c7535b071600fd39db7cce46776baa494a8f01418d1c674aa4ca9877e1",
+        "size": 4722
+      },
+      {
+        "path": "packages/hud/src/index.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ca606c3d45e61eb050d4650184acfb093882cb05e9e80292c68ab7219d989c2e",
+        "size": 9912
+      },
+      {
+        "path": "packages/hud/src/input/connectPointer.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1a8d1665823673c946b0068e729c442ddf8bbe52850d4fd808b8c4f677c5f6ed",
+        "size": 1857
+      },
+      {
+        "path": "packages/hud/src/input/dispatcher.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5593cc21cf1161748d5903bbd4cd7d0ea931dc706049dca20467c6fc6b1b3fe8",
+        "size": 8729
+      },
+      {
+        "path": "packages/hud/src/input/hitTest.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "aa72a3f649d42b142de301fb516d1afb80d00fcd39ef5c490249b818d284d762",
+        "size": 2067
+      },
+      {
+        "path": "packages/hud/src/input/hitTest.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "818888786fc54b253b580c52136bf8dda8669c7fa4e4128321dbe8741cf00fa5",
+        "size": 1432
+      },
+      {
+        "path": "packages/hud/src/input/interaction-state.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b4a5bfd1a3423c97aca98bb5fdde0be4953dadfe40c2f812acd1bee5c07d3356",
+        "size": 1410
+      },
+      {
+        "path": "packages/hud/src/input/pointer-events.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b65033781f3e1c21264a065a8c44430217be7ac17f8db1f09f4db6281eab2bc9",
+        "size": 6875
+      },
+      {
+        "path": "packages/hud/src/input/pointer-mapping.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "323b4800cda3f4604b36b3d6881c981b8fe3246d9283cc056b18027355db05ef",
+        "size": 1354
+      },
+      {
+        "path": "packages/hud/src/input/pointer-policy.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fca150998e32780631edfdc8b1105ee03f2d604b957c1eade26fa8071aa1382e",
+        "size": 1410
+      },
+      {
+        "path": "packages/hud/src/input/pointerMap.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2c68bb27cb0957486f83b20c25403867165279e80f2979175a38fa5d3346e979",
+        "size": 2326
+      },
+      {
+        "path": "packages/hud/src/layout/absolute-layout.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "13bd3130dec9995d81f51be82c31e4767013c3c8ace8b47f1019dd3513a49231",
+        "size": 3819
+      },
+      {
+        "path": "packages/hud/src/layout/absolute.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "51bcb919c67db3b89af1096e22ca6e3fa5547c4155a076d49ee662c1c1d73a83",
+        "size": 3506
+      },
+      {
+        "path": "packages/hud/src/layout/anchors.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f892e3980ab092f3ae4bcb95d82c94bfdb61cae570253a4bffda935c4a853fde",
+        "size": 413
+      },
+      {
+        "path": "packages/hud/src/layout/box.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "8c9319b8c28ee92cd3880750e68750d4361074d0fd01318657c13d0ae8f3652d",
+        "size": 8084
+      },
+      {
+        "path": "packages/hud/src/layout/constraints.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "24cd01743c1df2977808d1855fb330af32687ea11fdd6301f4a4c75dae76b7ce",
+        "size": 873
+      },
+      {
+        "path": "packages/hud/src/layout/debug.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d45626f1d30a653cce00d4e9cc143535ae625466d34d7201d510682de176b802",
+        "size": 1370
+      },
+      {
+        "path": "packages/hud/src/layout/grid-layout.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a8c1f8984405dc103a298cb72c228e5de9186f817eab8b0a1f05ce46ec3c12fa",
+        "size": 2609
+      },
+      {
+        "path": "packages/hud/src/layout/grid.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "eeb2c8e1df27ab812e5bbe7f937cfd36b4972c1b1d1db0561f4175693f823710",
+        "size": 4464
+      },
+      {
+        "path": "packages/hud/src/layout/layout-measure.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "32b12479bd7b23440c1661e6b178360883e44f5c39bd885d525877b71eedabed",
+        "size": 2660
+      },
+      {
+        "path": "packages/hud/src/layout/layout-regression.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2899c13066f5c984b9f64dcd2d70c2291eb8b3a9c5fd487c73c42d7f1f80205f",
+        "size": 2296
+      },
+      {
+        "path": "packages/hud/src/layout/path.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "61b1c3becae4c15fade7df54d272db1173b3b896f87cfa9db363ce222b44f16a",
+        "size": 269
+      },
+      {
+        "path": "packages/hud/src/layout/stack.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4953cf99db4b6e5c52951a9750a78026522c721018ae24a5db2cd9a9745e045f",
+        "size": 2962
+      },
+      {
+        "path": "packages/hud/src/layout/stack.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "7157c9e5a5a1a4fdb6afca28b83d17d3a30cc6c6da62e6a87e71586325815d5a",
+        "size": 6468
+      },
+      {
+        "path": "packages/hud/src/primitives/Effects.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fa0237bdd8d9271253eeeffec0e558c6bf1ad12cee61fea1e8df321231bc8df9",
+        "size": 2376
+      },
+      {
+        "path": "packages/hud/src/primitives/Image.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "02d91156535dff0d7fdebd10e563227f76216068e85f509529b82079373b00fc",
+        "size": 1936
+      },
+      {
+        "path": "packages/hud/src/primitives/Line.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5d643b719d80b4ef1d49fb3d62925a0d14014e37b9401b85dd5da0f161542321",
+        "size": 2109
+      },
+      {
+        "path": "packages/hud/src/primitives/NineSlice.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d350701938030d953819168538add9526d6ea108705aa11077906504f9b33052",
+        "size": 1523
+      },
+      {
+        "path": "packages/hud/src/primitives/Rect.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "76c11c50d9bd915b290ca7183f9a179b91ae76d61eaaf922b15db069e3e7d1d2",
+        "size": 1461
+      },
+      {
+        "path": "packages/hud/src/primitives/Ring.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4da6cb64f3116ad6ed2404f3cb6109bf90bdf9823fae8e7431b4bcc705272414",
+        "size": 3987
+      },
+      {
+        "path": "packages/hud/src/primitives/RoundedRect.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "9ead2b363f85bd8b4321092415e216b3012ff337e043f2245184651e3339c7d6",
+        "size": 1391
+      },
+      {
+        "path": "packages/hud/src/primitives/arc.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5778009be6be3533d68a57975556ffb2c1731b21f323bee432e4546b4ece439d",
+        "size": 357
+      },
+      {
+        "path": "packages/hud/src/primitives/image.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fea2a911552a9e1b08b1cce5016ced5cbf08de1b8ac15ff7718ed517a9100fe1",
+        "size": 2425
+      },
+      {
+        "path": "packages/hud/src/primitives/line.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d50f51eca1675f7d431f44d0fa952429c51a5a3f1dd94b4863662f2f9850717a",
+        "size": 2060
+      },
+      {
+        "path": "packages/hud/src/primitives/nine-slice.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a92508e858dd158d3d002e29f2a3af3530e8acbf2216eb7698db1f38b02d8614",
+        "size": 1146
+      },
+      {
+        "path": "packages/hud/src/primitives/rect.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4f13d463010f22d7946177fc985ac2dc5dea308d9c827f05ad99fdcc2ff3bf59",
+        "size": 1834
+      },
+      {
+        "path": "packages/hud/src/primitives/ring.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "919f1803a495a9419730d6af09123dc56ed456d6965b47ddfd340d9fe8927006",
+        "size": 2440
+      },
+      {
+        "path": "packages/hud/src/primitives/rounded-rect.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c2260141f11aec6fdcceba0f635546d18a7255b1e339842c402149a577e83d34",
+        "size": 1270
+      },
+      {
+        "path": "packages/hud/src/render/blending.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "47c58695d4d5daa21ed4724feca4672091b383aaec97e92427c24e55dc7233ec",
+        "size": 2039
+      },
+      {
+        "path": "packages/hud/src/render/clip.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "445a89e647c4260329eb1ec75556602feac719b99ffc6ccad0687874c78e7663",
+        "size": 859
+      },
+      {
+        "path": "packages/hud/src/render/clipping.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e872c996658bdbe69ac6f4dc6d7a08850617c3f0b5ae322685a989995141c1b3",
+        "size": 2373
+      },
+      {
+        "path": "packages/hud/src/render/color.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "7cb78ed928ba08e5063b365320573f0bab0a370d36bfcab28dad356049f31273",
+        "size": 1257
+      },
+      {
+        "path": "packages/hud/src/render/commands.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2098cf228ad7b18fec250ac5a60f5ea469f9b2a44c9752d5f62c08fd83f41199",
+        "size": 2714
+      },
+      {
+        "path": "packages/hud/src/render/contracts.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5b3a51aca9ee1247c0a9a4db93a0b0238a02d0b86cbe95b525eeac1e4d9a2e35",
+        "size": 407
+      },
+      {
+        "path": "packages/hud/src/render/createHudOverlayAdapter.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "09e762f9690362f54ca95891aca7889cadc75fccbabe82cb0e5830e2e3cdbdba",
+        "size": 11142
+      },
+      {
+        "path": "packages/hud/src/render/encodeOverlayQueue.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "72cc06a5e2a8a977b846842cc0555985b8f59b96e0a8d820396cc25292903651",
+        "size": 8396
+      },
+      {
+        "path": "packages/hud/src/render/overlay-queue.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "152297e08db27f38135966e3a4b841550593c5315d43af426b05c137a2ebd9cd",
+        "size": 6396
+      },
+      {
+        "path": "packages/hud/src/render/overlay-state.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fd477cb225ea57da077cd0dd8b4b14d40841dd168235ae6ed74bcf029cf2200e",
+        "size": 5135
+      },
+      {
+        "path": "packages/hud/src/render/overlayInstances.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "47cbaa1840310a99fc7af5e009a2c0043bee6ac3fb66bf2e253dd07ca354291a",
+        "size": 12198
+      },
+      {
+        "path": "packages/hud/src/render/overlayMaterial.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "137c0e3551acd9eae70c7b3228bed7688d654a54c9bf6fb122382001f342a59b",
+        "size": 6002
+      },
+      {
+        "path": "packages/hud/src/render/overlayProfile.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "7114730769a1ca3323944394b927eb5eaac8d0177d1c2c868cdcf8f6397815ea",
+        "size": 1241
+      },
+      {
+        "path": "packages/hud/src/render/overlayRaster.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1976b999810269422d5b8810cdac5c90ebde9ceb51510f3f974b5c4cfa510b82",
+        "size": 4912
+      },
+      {
+        "path": "packages/hud/src/render/overlayState.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "516220033c1f5cb6c45a400ab32ba40b43953f4c0106e9bdb4cadb3857c55f4b",
+        "size": 4376
+      },
+      {
+        "path": "packages/hud/src/render/primitive-regression.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "00101f18953313794e3283df21b10677429641422ddc0fcdb8cc7582dc5d3eb1",
+        "size": 1187
+      },
+      {
+        "path": "packages/hud/src/render/primitiveScenarios.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "490d5e4bb1679fb538dbd7a15e0d173690b185ac28150772d166ab1e22f6ce8f",
+        "size": 8694
+      },
+      {
+        "path": "packages/hud/src/render/render-pools.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "83675227bb8b885d82886d926e06de9b793bb0b8222f636e865b591ef27b4a47",
+        "size": 3000
+      },
+      {
+        "path": "packages/hud/src/render/render-queue.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2572de4a6aa163494d18270529c196d3f44f34bf89cb1e2e02c7836b5902f949",
+        "size": 5423
+      },
+      {
+        "path": "packages/hud/src/render/renderQueue.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e8d7ee669220ba82837d861aad2ea658d6918130ae4cdc198aa1d210022f5dbb",
+        "size": 2564
+      },
+      {
+        "path": "packages/hud/src/render/renderer-capabilities.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "66eb8db692b56b12c099d30404c352840e4e9848dede3acb048c1509e5671e5f",
+        "size": 8039
+      },
+      {
+        "path": "packages/hud/src/render/renderer-capabilities.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "0cfefed3760f16a1ec427146f6602ec2b16fcbdc520ba84257245aeeb54f0455",
+        "size": 11741
+      },
+      {
+        "path": "packages/hud/src/render/resourcePool.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "793c5943512547b9885b0d2b86544ed0b405869a3be3ee46b9a0fef4a221f8a9",
+        "size": 9305
+      },
+      {
+        "path": "packages/hud/src/render/three-overlay-adapter.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "7b513e5e972f7ecb05a219396519ec35bab22cc8beb542fbd1d599e00effd2ce",
+        "size": 10580
+      },
+      {
+        "path": "packages/hud/src/render/webgl/HudInstancePass.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "0113361f527d96989d190287ee0fbeed578ee7fd7d891ea25cc22852081efbaa",
+        "size": 8944
+      },
+      {
+        "path": "packages/hud/src/render/webgl/createWebGL2HudAdapter.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fd7537ae7eb50b131d57330190a397fc814baf814c5790d1bd6130e48df29511",
+        "size": 4418
+      },
+      {
+        "path": "packages/hud/src/testing/clock.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f1dffc7806c9d6e25947f5497c9549ffdcf591f50b2e48574dcec577373e1f0d",
+        "size": 757
+      },
+      {
+        "path": "packages/hud/src/testing/fixtures.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a9f878e5df82d3b8cef2e6cf597b28fd64029222f3346b5aabb37922ea8a2688",
+        "size": 1381
+      },
+      {
+        "path": "packages/hud/src/testing/harness.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "858f854a2172152d87a88f1fe761733cb8809d30ef2c93245851bd16d7a896c9",
+        "size": 5091
+      },
+      {
+        "path": "packages/hud/src/testing/index.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "70aa006044e2d5f1360ff937e12bddd576d369d70767038827a08263bd8b206d",
+        "size": 767
+      },
+      {
+        "path": "packages/hud/src/testing/mocks.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "26bf44d3c720fc5bc8f014efb19ad551e1f008b1327f09b2853e7870a1ac40b5",
+        "size": 4394
+      },
+      {
+        "path": "packages/hud/src/text/ascii-atlas.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "cad67b7a23466cae1dd05c2b60b55c143dbf340a90fe4ed5137a76d10249f094",
+        "size": 5814
+      },
+      {
+        "path": "packages/hud/src/text/asciiAtlas.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f27f6ede1de2ca1c1590d37b30c2c2faca1b182a166285a3369e7b5ce0052246",
+        "size": 6562
+      },
+      {
+        "path": "packages/hud/src/text/basic-text-layout.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "bb30b1b2bdf4e793622a4a4888a2ff9bc9bd1c66f77fa64b8f02802e9684fa5c",
+        "size": 1584
+      },
+      {
+        "path": "packages/hud/src/text/bitmap-adapter.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e3cb27072b6eed75bd3ad2f318b39a0d30d001bb5144ef686ec45275f356cea2",
+        "size": 3287
+      },
+      {
+        "path": "packages/hud/src/text/bitmap-scale-policy.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "09792f9a511f58ab75d3e8cee3a9a9aa17bf8976f4474da8edb70ea15c320587",
+        "size": 1224
+      },
+      {
+        "path": "packages/hud/src/text/bitmap.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a26d532500400eb1c39d379d62c3bb3b8cb045db3150d7a6a0808a8d855e4b9e",
+        "size": 420
+      },
+      {
+        "path": "packages/hud/src/text/bitmap/adapter.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "9110af66cc10268794d6d93223d579a53cfca99ad5a4a7889b44600db590bf78",
+        "size": 5175
+      },
+      {
+        "path": "packages/hud/src/text/bitmap/manifest.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ceec8243457de2cc6a4ad6a1566e20cfe0a93b91659035299d03c35bae00b5d1",
+        "size": 1625
+      },
+      {
+        "path": "packages/hud/src/text/bitmap/scalePolicy.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "eac4a4a7f8192a5b1b2729dec45c4525cf8ba4a7daf6ae5986b1ad21cd7518f1",
+        "size": 504
+      },
+      {
+        "path": "packages/hud/src/text/canvasAtlas.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2b719e7bcdbbd4454f85ef2bf9f90611c3b4948df274f072ca6d29a0a4992ed4",
+        "size": 2863
+      },
+      {
+        "path": "packages/hud/src/text/contracts.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a18217c7ca4ec0fb7fbcb1539c4c617c16049593eb0ec15a9242b9cfdf5ad75a",
+        "size": 7089
+      },
+      {
+        "path": "packages/hud/src/text/font-contracts.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3be984dae764340ed13bfddda3a6c154f56afee42122925cf07252fe8c0f6e89",
+        "size": 2947
+      },
+      {
+        "path": "packages/hud/src/text/font-registry.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e71832605024973d4f835d7eb48546eb58acd7186bdc02869b23333971785379",
+        "size": 3679
+      },
+      {
+        "path": "packages/hud/src/text/fontLicenses.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "13f49eef89db0a8eb11584676a3391308056b7c37d8a6e26f021e1214e4663ed",
+        "size": 1635
+      },
+      {
+        "path": "packages/hud/src/text/fontRegistry.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "14c6df483539a08013755a6a3e791acd72e0a89440c9d510e4f5edd60efd166e",
+        "size": 8814
+      },
+      {
+        "path": "packages/hud/src/text/layoutText.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6f25d10946de303175e10dafbbcf29910019ca4e7b5c66d2abfcb14411375550",
+        "size": 7092
+      },
+      {
+        "path": "packages/hud/src/text/measurement-cache.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1175fd8be79d5530ca880ecc6f5b95d32b3c6483d7852ad32cfd4c6d77881b55",
+        "size": 2204
+      },
+      {
+        "path": "packages/hud/src/text/measurementCache.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "121ee460c525ee421a6d4bb24789bdc88f884a49ad319cf55ec41660e50bf106",
+        "size": 1816
+      },
+      {
+        "path": "packages/hud/src/text/sdf-adapter.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "715de8d6cf23c6b36c955b2dec4407a5dd01a33ca441cb0a9f460ff189a556c5",
+        "size": 3108
+      },
+      {
+        "path": "packages/hud/src/text/sdf-capabilities.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "51e66e4c321cb5d099ab3b06021a35f1532bff9be9b6069967b34f8d9316c8fe",
+        "size": 1075
+      },
+      {
+        "path": "packages/hud/src/text/sdf-lifecycle.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f464625712405008ff037090079ccfeed229849e68c6fa9416fd77a2e5d0a4ae",
+        "size": 803
+      },
+      {
+        "path": "packages/hud/src/text/sdf.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "389a482ecb9db1443c6f5fb8149fef1b5e1643f9cfb43addbcba9be27404594e",
+        "size": 155
+      },
+      {
+        "path": "packages/hud/src/text/sdf/adapter.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a1710b43470902d82bd353d1d830735e750eab49e3223fe357c1bf6cf5f45e63",
+        "size": 4400
+      },
+      {
+        "path": "packages/hud/src/text/stub.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fb88d70b693726160fbd7c8d24719c77098d23ed50cce9ea553dd03f84b2b81a",
+        "size": 878
+      },
+      {
+        "path": "packages/hud/src/text/text-backend-contract.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fbe22f603874ce40a4c1daaa25888b5295a5766c7400a233aff12b94406f68e2",
+        "size": 3663
+      },
+      {
+        "path": "packages/hud/src/text/text-backends.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "22cbbbcda3f346fb9f97c359732e6182167e715bbe2a292d6cfa47812a0cc6f2",
+        "size": 2707
+      },
+      {
+        "path": "packages/hud/src/text/text-diagnostics.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "913279e3a42552f5abefd150d4cd980dbb044be1ab721933c8d71ed861cfdba9",
+        "size": 1227
+      },
+      {
+        "path": "packages/hud/src/text/text-fallback.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6d552fae4547ebe035b9bb132dff3249a6fb717dae5ff20e1e8941d5fa530713",
+        "size": 1366
+      },
+      {
+        "path": "packages/hud/src/text/text-style.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5e72fc78af766c75a831ba93d8f421d5816bd1a927388a6a9a7bae8209c9615d",
+        "size": 999
+      },
+      {
+        "path": "packages/hud/src/text/textBackendConformance.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a741187abfba2303f180a0fa42fe8cdd0acfd6036f50d21370ff232d44febfef",
+        "size": 4145
+      },
+      {
+        "path": "packages/hud/src/text/textFallback.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d32e28922321e87aad3676c912817c6516cf618818e50da18acb333d97af40b9",
+        "size": 3619
+      },
+      {
+        "path": "packages/hud/src/text/textStyle.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a3968dff13a97c15d33c9e7176dfc251d3c3b34583cec25e7ad3bc621d121696",
+        "size": 3303
+      },
+      {
+        "path": "packages/hud/src/text/windfoil-adapter.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6bc05f7415163bde780f344f6e52767aab80137587eb91727586e826f75602d7",
+        "size": 3959
+      },
+      {
+        "path": "packages/hud/src/text/windfoil-atlas.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5f11fc81ce993d7442eaa1ac6a28a6cae92ad3e227f6b61617125acf14b12d3e",
+        "size": 2932
+      },
+      {
+        "path": "packages/hud/src/text/windfoil-failure.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "898e250c38570d1ac6fe2a8307fa66180038c40625a9569529c1995623460ae6",
+        "size": 1843
+      },
+      {
+        "path": "packages/hud/src/text/windfoil-matrix.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3f02c7a6fdcdec6436f761bfe38eccedca8fb4ec586ba64aa437e02d85cd96a2",
+        "size": 1371
+      },
+      {
+        "path": "packages/hud/src/text/windfoil-preprocess.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1a428e18478244f8a5e89f075277b953a6a68d976f862fb13fd0c54a42453018",
+        "size": 10094
+      },
+      {
+        "path": "packages/hud/src/text/windfoil-three-spike.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a36993ecad3ef4e26a569c6ce1c6a0c7b8f2278043b6657c5fc76ffc7f8bc5f0",
+        "size": 3871
+      },
+      {
+        "path": "packages/hud/src/text/windfoil.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "500ab508a7bd2f346585bde3816f706d33e3170602a8d91065c75eafd53a2fae",
+        "size": 1478
+      },
+      {
+        "path": "packages/hud/src/text/windfoil/adapter.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "530b1cfd28ff435dad73331d19a020b872f5fdeac892f3146423a3a7aa8c57cb",
+        "size": 7345
+      },
+      {
+        "path": "packages/hud/src/text/windfoil/atlas.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1c1bfa815adeaac11fabc33cf67079a427f0caddcd093804fea643b95eb47152",
+        "size": 5873
+      },
+      {
+        "path": "packages/hud/src/text/windfoil/limits.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "45e58da3ad1466d1da243f146282f2b4387015276c20cf8f43efc82bc2237c82",
+        "size": 1252
+      },
+      {
+        "path": "packages/hud/src/text/windfoil/matrix.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3b2b34cee341b30c867010e5bfe8fa3e52d9719d91fb699f9b938fd23ecf6180",
+        "size": 5741
+      },
+      {
+        "path": "packages/hud/src/text/windfoil/parseTrueType.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fdc509a2fac1813273aec8f862518c98b2052702e2bde03013a40d37843ff1bc",
+        "size": 11344
+      },
+      {
+        "path": "packages/hud/src/text/windfoil/preprocess.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b73dc411c73ef5bc71ab72e9fce1964fdad12572fdab83331b7a639da4585dc2",
+        "size": 10138
+      },
+      {
+        "path": "packages/hud/src/text/windfoil/threeSpike.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "df85f68f64d473bae66d73bbd0bae93caf51c52f964dd586c09479d2e9e27796",
+        "size": 6360
+      },
+      {
+        "path": "packages/hud/src/text/windfoil/types.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4204ac4c6a21ef74287e371d91b255b23269ee36814ea25cd5da2382004399a6",
+        "size": 2651
+      },
+      {
+        "path": "packages/hud/src/theme/theme.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ea2d8ea8ae9a9f9167fa8824aadbdca23c1006446f72e696e299fb119ec63ab0",
+        "size": 10861
+      },
+      {
+        "path": "packages/hud/src/theme/themes.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c0a7b91131fc3c3d344aaa5dd893567608d3e656f1e2dbac22bb3c6f18f334e9",
+        "size": 3250
+      },
+      {
+        "path": "packages/hud/src/three.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "65a2da8dbca73277d88e4c5fee60e913b4868e5dcf710f8bb0e51ac7e987ded6",
+        "size": 397
+      },
+      {
+        "path": "packages/hud/src/viewport/coordinate-spaces.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3b88fddbf7df19c2ff828a950f7df8b674032656a604552c77e8d4277264b204",
+        "size": 1924
+      },
+      {
+        "path": "packages/hud/src/viewport/coordinateSpaces.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c68a2b83ed09ab68c5de3b56435fb2a45d676e88c102240ab7122213bef855b3",
+        "size": 3389
+      },
+      {
+        "path": "packages/hud/src/viewport/drawing-buffer.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "66e9926df5c106455c970da4a29c5079f1f807da9f3f78d695d989f7f7163cef",
+        "size": 2623
+      },
+      {
+        "path": "packages/hud/src/viewport/hostSurface.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3a0e0f53b01cb550be4d505df6ffccde065d531293d3c5737086a72aa4044728",
+        "size": 2538
+      },
+      {
+        "path": "packages/hud/src/viewport/hud-zoom.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "288b76e628a41dc1899e5b0cb1d0b889bbc5e023acea8173dc71f184b5e9e36e",
+        "size": 1634
+      },
+      {
+        "path": "packages/hud/src/viewport/integer-scale.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "bf04fc2d5ef0cf78eaf250c7f05089a426dcd7586726e00fb63b0c1a61b95f4a",
+        "size": 1884
+      },
+      {
+        "path": "packages/hud/src/viewport/layerTransform.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c64043321c4d263c7d8bd3cb816bc23b1b6ea72dd9475129b4576401774002c4",
+        "size": 6507
+      },
+      {
+        "path": "packages/hud/src/viewport/multi-viewport.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "87250399d2716b41270c76748f2be2916c95bb05b781975294083e752458608f",
+        "size": 2565
+      },
+      {
+        "path": "packages/hud/src/viewport/pixel-snap.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "656d1c69bc48d6c746d543486ea165f71d7829596405155268fc99f1512d4bac",
+        "size": 2281
+      },
+      {
+        "path": "packages/hud/src/viewport/resolveViewport.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "18ac530a98c0de0bc561a156d5d817783ba7e2a43a4026c34e27c555ef24cb0c",
+        "size": 1077
+      },
+      {
+        "path": "packages/hud/src/viewport/resolveViewport.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4c77670927d13f3b1380e31c20f995a143e59fcff20ee71a9dacf16dbc1dd4ca",
+        "size": 6020
+      },
+      {
+        "path": "packages/hud/src/viewport/safe-frame.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d2ee5eedb350d4d6f3af9d51f1a8626258dddce4a081676c049511001f2eee4d",
+        "size": 1231
+      },
+      {
+        "path": "packages/hud/src/viewport/scale-modes.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "099dfe726b859f400d459175e64404658aa9ff8acc474459f3562c7fa2cab1f3",
+        "size": 3487
+      },
+      {
+        "path": "packages/hud/src/viewport/viewport-transform.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1eafda96db8fc08a1ab2c4adace2d71bc383c7f5672a9ad7e34d8d67ca4790ce",
+        "size": 3412
+      },
+      {
+        "path": "packages/hud/src/webgl.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "62cdf5132a99e204c3752c792273950eeed1fa3d6f355ee6bb0b2bb75fc9d577",
+        "size": 423
+      },
+      {
+        "path": "packages/hud/src/widgets/Compass.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "11b16ce94e2a4174bb813e8451ba1806dba9d750a44734cf59ce476922fb5273",
+        "size": 4844
+      },
+      {
+        "path": "packages/hud/src/widgets/Crosshair.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "43c4187f445e9d2fc439001c7e68d5ff534daaacb6aa5c3550cb328d42e93a88",
+        "size": 5434
+      },
+      {
+        "path": "packages/hud/src/widgets/Gauge.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d28f0fce143f7bbec1ccd9fb085cd5f5815c1cb6ce49a1c2cf4bf194c89dcddc",
+        "size": 3826
+      },
+      {
+        "path": "packages/hud/src/widgets/Hotbar.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "943db48d06370b88b28aad08f57dd4f881b6e2012a56f728aa4aee12cae0902f",
+        "size": 4565
+      },
+      {
+        "path": "packages/hud/src/widgets/Icon.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "46403fc77f26e77bffab79e5e66ae717586c5976138c44810e4890dfe54713af",
+        "size": 4566
+      },
+      {
+        "path": "packages/hud/src/widgets/IconLabel.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "bbd58e55044368726dd162733ac65532daf5fb174e82bfc8c667a19ea3f7462a",
+        "size": 2224
+      },
+      {
+        "path": "packages/hud/src/widgets/InventoryGrid.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ec4f69fcbf5c335e57c9b7f1fe34a61f5d23c38eec8409b18d848984bba16c7c",
+        "size": 3147
+      },
+      {
+        "path": "packages/hud/src/widgets/Label.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "903098325ecfef3e055db526808c066b11f666e6e983bf9746802e01b47ce2dc",
+        "size": 2430
+      },
+      {
+        "path": "packages/hud/src/widgets/LinearBar.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a91b8c2454d5cd3e967fc75c83d6e5733a12184a810fdfddce9be11b72a2c885",
+        "size": 1002
+      },
+      {
+        "path": "packages/hud/src/widgets/LinearBar.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "920e29825ab430d24353738373f2693fd97fef7d61adcc1e3e773e0f84b2771c",
+        "size": 6075
+      },
+      {
+        "path": "packages/hud/src/widgets/Panel.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "bbf28fbcc6e0a0b232d905b1ae4968dc9a37bf3f269df652adcca70a8670fa73",
+        "size": 3014
+      },
+      {
+        "path": "packages/hud/src/widgets/RadialBar.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5f1c7729b2fcf9b52e327b6d72c0c3df47f23bbd75c5c645f668a3cc807cfddc",
+        "size": 2452
+      },
+      {
+        "path": "packages/hud/src/widgets/RadialMenu.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "569c145bcee68bce312bf36f4f6f96627846e424e51cfac337469686d5e551d2",
+        "size": 5104
+      },
+      {
+        "path": "packages/hud/src/widgets/Slot.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ec06cff27b6da8f8e5c30956d30174d10a6b4e6295254da744fb52d8045a7c9f",
+        "size": 4121
+      },
+      {
+        "path": "packages/hud/src/widgets/compass.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d9c1347f6b46b047d18468d6acd780a0225bffc452c883934722a1946ce0b8b6",
+        "size": 1153
+      },
+      {
+        "path": "packages/hud/src/widgets/crosshair.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6737ba4a46624ddd9133a5b0e5be1f6df1c64cb99336b79e8d29822bba834770",
+        "size": 2063
+      },
+      {
+        "path": "packages/hud/src/widgets/gauge.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "55b7deccc2b77bb2aa3a514c3ea02b3eb1e4259513b12d7ec86e8791b3d59ca7",
+        "size": 2641
+      },
+      {
+        "path": "packages/hud/src/widgets/hotbar.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b0b9379e0488a69587b062191e8637c0d5f67c0f1f5ac92acd96f8af4649bf08",
+        "size": 2128
+      },
+      {
+        "path": "packages/hud/src/widgets/icon-label.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "66847bfc0c0b54d56e4e718c898cd571d32603820dc00461e8fd74f24adc34cd",
+        "size": 1675
+      },
+      {
+        "path": "packages/hud/src/widgets/inventory-grid.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f2f29fbfcf71c04c9903a3831ebeeccef39a58eae18d8ef506b8fd030a558a56",
+        "size": 2597
+      },
+      {
+        "path": "packages/hud/src/widgets/label.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d5465925f4d3537833bd80acffe43003289d57fde7a42cc7518873295701b64f",
+        "size": 1603
+      },
+      {
+        "path": "packages/hud/src/widgets/linear-bar.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6445b3a6d6d913db651742ea59c90a0ee709d296cfc7ac1994ca7a605f5c2e16",
+        "size": 3907
+      },
+      {
+        "path": "packages/hud/src/widgets/panel.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d29d7c59267c502a01207dfe9d14cb10550cf3ea907d4b4b8244143ae3a25cce",
+        "size": 2500
+      },
+      {
+        "path": "packages/hud/src/widgets/radial-bar.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "9d603127963908c3d00d52bad9c1edee273914cee044d7279d6bd070730e9a36",
+        "size": 1535
+      },
+      {
+        "path": "packages/hud/src/widgets/slot.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f19591350583e1c05e00d6991bbfbc8bd3eebb29e6619604798ae51e97e7748c",
+        "size": 1510
+      },
+      {
+        "path": "packages/hud/src/widgets/widgets.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "8d5de4cc7369ddee80c730be4ddea37661d1c9e2ac041dadcdb131becce77324",
+        "size": 2232
+      },
+      {
+        "path": "packages/hud/tsconfig.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ce22def32bb11ac723868cce4c49e151d8c682a4d961c5227dab19bc9f477602",
+        "size": 166
+      },
+      {
+        "path": "packages/hud/tsconfig.lib.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2c4e9388e18b85a13b679bb7711edd766d9ee32cc8c649bc23c65ea262e3bb02",
+        "size": 297
+      },
+      {
+        "path": "packages/hud/vite.lib.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5fc82384c9216da4bf6f06c858096102f3812d987cb032965589430adf284493",
+        "size": 832
+      },
+      {
+        "path": "playwright.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "51bc29cec104862bb862cf95cf4022df36a7b4d77a90e899cf08a4a5d10157de",
+        "size": 576
+      },
+      {
+        "path": "scripts/api-check.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "bc5ea54e6979facba52981bce4c9d753a4d161552e2718a4c1f4594b23a4647b",
+        "size": 1171
+      },
+      {
+        "path": "scripts/archive-release.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "23b4bd1620376a2b492c1a48dc32c3c0c33b0552d9c5fb99f89e681bbac7f0a7",
+        "size": 3292
+      },
+      {
+        "path": "scripts/assert-release-ready.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2478fb730ba6ea37cc99120ad64b45f0fe65a370727f63f78177ac130fbb3de1",
+        "size": 301
+      },
+      {
+        "path": "scripts/benchmark-allocations.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6e579878064213f3f2b230e56f42eeae3859db1ab6e6db2c8bd3cb2caaace80b",
+        "size": 1527
+      },
+      {
+        "path": "scripts/benchmark-full.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5cc711265c04fdf1603945de220c844435c5f2c265a9b7ceb29e82e07db1edd7",
+        "size": 3966
+      },
+      {
+        "path": "scripts/benchmark-windfoil-dynamic.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "00feabf90775d13591afbb8fdef9505bcba0fc2bd70a3788b697e215b4860d4a",
+        "size": 1625
+      },
+      {
+        "path": "scripts/benchmark-windfoil.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "0e59451a186269c3ecf5fd1e44a88fd3c1f55d3cbc0ed40ab2d4aee107db8294",
+        "size": 1098
+      },
+      {
+        "path": "scripts/bitmap-manifest.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "375049d1421774d2768dc9329907a28775672b7ebb545b24dc5975dfa05ba4d3",
+        "size": 1151
+      },
+      {
+        "path": "scripts/bundle-report.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f6300a333619b93e921223fd664124a0b186ad065eb7c0114fec7fcdb07dbbcd",
+        "size": 1232
+      },
+      {
+        "path": "scripts/bundle-verify.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "79778e69cc1c421459f16572f0c256757074148968dffc745ecde65785580d1a",
+        "size": 2791
+      },
+      {
+        "path": "scripts/check-boundaries.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "651a251a29b29066abef0852649a8d66b689cc3a65b7032cdaef8e192f29969c",
+        "size": 4473
+      },
+      {
+        "path": "scripts/check-doc-links.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "189311c8899ca834c5e36ef688669ff09329a9608ae2ad96c105acf70babb804",
+        "size": 1845
+      },
+      {
+        "path": "scripts/clean-package.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "db9722341ccc31b9f205e4d39277c713f8f5d9d6f76c48c3b5e06e32d900a4c5",
+        "size": 447
+      },
+      {
+        "path": "scripts/clean.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2e17ae4da64985daee95fccca3da4fe8a871bba4508032b1ae8b9530c7c8203d",
+        "size": 543
+      },
+      {
+        "path": "scripts/compatibility-report.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "540d9c2148cf9ac3b9deb9ce67a5be66666679c8bd8ac779d9184eae7f2fa243",
+        "size": 3115
+      },
+      {
+        "path": "scripts/coverage-split.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6cf02b4fd8fca78766b9912f4240812a433cc85756844a1d13bbac427a19fc5a",
+        "size": 1293
+      },
+      {
+        "path": "scripts/examples-verify.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fb139cc571220a5cd23ab8d8ba5ed4ceb709def90ce78f6776d46679f2aaf709",
+        "size": 2371
+      },
+      {
+        "path": "scripts/lib/walk-files.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "35108889fb7a443506422895185e90e7a194a0ab870fa67a68bb3871990756eb",
+        "size": 538
+      },
+      {
+        "path": "scripts/licenses-fonts.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6a0b42e4ae99fbd4545f0ded34d71bb4dfbeb0d0c4903fcf267a337a23d4b8ba",
+        "size": 2042
+      },
+      {
+        "path": "scripts/licenses-verify.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e078db5b8250ead4fbae96cf70771e5782e5735c87c860a1d5ac296465da4d93",
+        "size": 247
+      },
+      {
+        "path": "scripts/package-verify.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1c00a6fd0d9a17aeda21e7e087ba782726129b55b0da61e4130a4def5e80680b",
+        "size": 1359
+      },
+      {
+        "path": "scripts/release-dry-run.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "83dffb7313d938ead7d2b6f0009fd9e8d16d95a7b18d02dda607ffa4683145ea",
+        "size": 582
+      },
+      {
+        "path": "scripts/release-qa.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1817e68749b138c9a5c39335e904e29adb04aaeb546a9eda74b65898adfae415",
+        "size": 1748
+      },
+      {
+        "path": "scripts/release-verify-registry.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "27fa63a7248f9d80856a16b1d194fdd20c84a40366770929d32a5ae222c05ac1",
+        "size": 2517
+      },
+      {
+        "path": "scripts/render-budget.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "04015a99bf5e45263fd9abcb7ae3a4bd4dc0e7db283ce9abb3ec3e82600c547d",
+        "size": 398
+      },
+      {
+        "path": "scripts/test-external-consumer.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "aeace59882df2b9c71c021852abc605247f4fe5bc5c14e5276281593d262436f",
+        "size": 1692
+      },
+      {
+        "path": "scripts/test-resources.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "aa70878e955a58601a8a49a6e3108010854f585a0ca29fa0bcdc563029e3823d",
+        "size": 2169
+      },
+      {
+        "path": "scripts/test-ssr-import.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "278b4e788a775024c27d39dcc444ed9ceb4108234924f935ccd022802a6f7c82",
+        "size": 958
+      },
+      {
+        "path": "scripts/tests/overlay-no-host-loop.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "19c948200577f3bf44fe4c196f9c3e1127fa453af2618ef6aae7b111c6bc67df",
+        "size": 1007
+      },
+      {
+        "path": "scripts/tests/release-candidate.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3208972996d54ca67b2528ef5d398f127fcb7ac7fd01f383f1d19b322f7db733",
+        "size": 2001
+      },
+      {
+        "path": "scripts/tests/verify-honesty.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "0b84bad9e50c530f6e44977a833a2e16d3a757aace8bc9ea97070ec080e161ee",
+        "size": 1839
+      },
+      {
+        "path": "scripts/tests/windfoil-three-public-api.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fe893321eec4561a4dbfc320ec7876e5af1f848e8110da3d59abc76675f9f109",
+        "size": 537
+      },
+      {
+        "path": "scripts/visual-all.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "65021ec711eca04e93082edb8d42f57cb3cfb2a0e4e28e09dd8a83e94edbabb0",
+        "size": 956
+      },
+      {
+        "path": "scripts/visual-layout.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "764a69348acbc038a4af223ee9dfdfc951dbfe88d6a0da825d1e4859cc9e5df7",
+        "size": 2561
+      },
+      {
+        "path": "scripts/visual-matrix.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d4c3706accfb08c5c55093357d8cf2ac09683a750dbb933a94ba6a57c38359b5",
+        "size": 5195
+      },
+      {
+        "path": "scripts/visual-primitives.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "be1626b186dbd16180c75756bcc8ab8e3b792310f7ddbb2e0c0c1829c3b7a2a9",
+        "size": 1705
+      },
+      {
+        "path": "scripts/visual-regression.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a460580ff8be1d86893452ee92ce786b9b92a15c0443b2d21e8fcd51845ccf21",
+        "size": 3172
+      },
+      {
+        "path": "scripts/visual-showcase.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "174c3774e6f0bb48a0f9dc63a9e218cd060db8794a5da2eb126d71094f36a3f1",
+        "size": 2459
+      },
+      {
+        "path": "scripts/visual-text-bitmap.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "22117b871a686d1e945f34c095907d45828b3cf5d57ad9e7e926e30847a34c85",
+        "size": 1144
+      },
+      {
+        "path": "scripts/visual-widgets.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1435b5e9b2f5f4966e66beb0ca0e09183ae2d5f6f63a0f7ed218d648521dbe1d",
+        "size": 4715
+      },
+      {
+        "path": "scripts/workspace-check.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "6fb87c2c68449cfaf64d7faf4fc6945a30b0e37d596e16939480567c52e9b607",
+        "size": 2865
+      },
+      {
+        "path": "tsconfig.base.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "18beecb03e95d667193e1136242707be658ef847f091b29646a9cd43a2e2fa45",
+        "size": 632
+      },
+      {
+        "path": "tsconfig.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "70877be49f4f93bb1210b16b1f82fdcea729101583bc864ee33d30bd3c7cfe2d",
+        "size": 99
+      },
+      {
+        "path": "vitest.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "568a3c4b535bf90c038b165c945770c696e839a017e046c8c5a34b3dc551406d",
+        "size": 600
+      }
+    ],
+    "digest": "66cb5a1475b2934e79009443130fbfed7a50cfa7c52d6cf5ab4594db38247126"
+  },
+  "source_digest": "d914b5e43e6f880d8891104e6f9d8f1d9748bd27ee84e4218f14352af4216ea8",
+  "artifact_hashes": {
+    "codemap.json": "293ac32a6d9e49cb06dfc7f55cf0f9f9c9b0ada4d612761ad18a7774134a4c9d",
+    "codemap.md": "baf21dbd5c7a32605eb735ae52e08d12632a8c1514b8595b4ddb1c15f609eb52",
+    "codemap.html": "a97f31dd65d228fd42e951d372ac8e1367500456a6c46ded75838aa9f1a9b3d3"
+  }
+}

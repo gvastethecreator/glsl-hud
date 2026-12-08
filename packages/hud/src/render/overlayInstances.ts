@@ -71,6 +71,8 @@ export type HudInstanceFrame = Readonly<{
   shapes: HudInstanceStream;
   sdfText: HudInstanceStream;
   pixelText: HudInstanceStream;
+  /** Texture ids for SHAPE_IMAGE records, in the order those records were written into `shapes`. */
+  imageKeys: string[];
 }>;
 
 export function createHudInstanceFrame(): HudInstanceFrame {
@@ -78,6 +80,7 @@ export function createHudInstanceFrame(): HudInstanceFrame {
     shapes: new HudInstanceStream(),
     sdfText: new HudInstanceStream(),
     pixelText: new HudInstanceStream(),
+    imageKeys: [],
   };
 }
 
@@ -95,6 +98,7 @@ export function buildHudInstances(
   into.shapes.count = 0;
   into.sdfText.count = 0;
   into.pixelText.count = 0;
+  into.imageKeys.length = 0;
   const queue = encodeOverlayQueue(layers, profile).snapshot();
   if (queue.commands.length === 0) return queue;
   const layerByNodeId = new Map<string, HudLayer>();
@@ -152,6 +156,7 @@ function writeCommand(
     const o = placeRect(shapes, command.bounds, transform);
     head(shapes.data, o, command.tint, SHAPE_IMAGE, 0, 0, 0, command.opacity);
     clipToUv(shapes.data, o, command.bounds, command.clip);
+    into.imageKeys.push(command.resource.id.replace(/:(nearest|linear)$/, ""));
     return;
   }
   if (command.kind !== "shape") return;

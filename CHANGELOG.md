@@ -11,12 +11,12 @@
 - Widgets: `Icon` (first-party vector icons) and `RadialMenu`.
 - Text: `rasterCanvasGlyphAtlas` and `createHudOverlayAdapter({ textAtlas })` for crisp system-font SDF glyphs.
 - Fix: overlay shapes and text now output premultiplied, color-space-encoded color, so opacity fades blend correctly.
-- Fix: a grown instance pool keeps its render order, so text no longer drops under panels once a scene passes 64 glyphs.
-- Playground: `showcase.html` cockpit demo.
-
-- Toolchain pins: pnpm 11.22.0, Vitest 4.1.11, oxlint 1.79.0, oxfmt 0.64.0.
-- Keep Three.js 0.185.1, TypeScript 7.0.2, Vite 8.2.1, and Playwright 1.62.1 (already latest stable).
-- Skip Vitest 5 RC, pnpm 12 RC, TypeScript 7.1-dev, Playwright 1.63 alpha, and unpublished Three.js r186.
+- Fix: a grown instance pool keeps its render order and does not dispose the shared unit quad.
+- Playground: `showcase.html` cockpit demo and the review studio shell.
+- Toolchain pins: pnpm 12.0.0, Vitest 5.1.2, Vite 8.4.0, oxlint 1.96.0, oxfmt 0.81.0, Playwright 1.65.1.
+- Keep Three.js 0.185.1, TypeScript 7.0.2, and Playwright 1.62.1.
+- Skip TypeScript 7.1-dev, Playwright 1.63 alpha, and unpublished Three.js r186.
+- GitHub Pages deploys the playground demo (`PLAYGROUND_BASE=/threejs-hud-blueprint/`).
 
 ## 0.1.0
 

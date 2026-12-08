@@ -76,6 +76,15 @@ export class LinearBar extends HudNode {
     this.labelNode.setPosition(8, Math.max(0, (this.size.height - this.labelNode.size.height) / 2));
   }
 
+  override setSize(
+    width: number,
+    height: number,
+    dirty = DirtyFlag.Layout | DirtyFlag.Geometry,
+  ): void {
+    super.setSize(width, height, dirty);
+    this.syncFill();
+  }
+
   setValue(value: number): void {
     if (!Number.isFinite(value)) throw new RangeError("value must be finite.");
     const next = Math.min(this.max, Math.max(this.min, value));

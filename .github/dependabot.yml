@@ -1,22 +1,29 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 5
-    groups:
-      toolchain:
-        patterns:
-          - "vite"
-          - "vitest"
-          - "typescript"
-          - "oxlint"
-          - "oxfmt"
-      browser-tests:
-        patterns:
-          - "playwright"
-          - "@playwright/test"
-    labels:
-      - dependencies
-      - status:needs-triage
+- package-ecosystem: npm
+  directory: "/"
+  schedule:
+    interval: monthly
+  open-pull-requests-limit: 5
+  groups:
+    npm-minor-patch:
+      patterns:
+      - "*"
+      update-types:
+      - minor
+      - patch
+  labels:
+  - dependencies
+  - status:needs-triage
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: monthly
+  open-pull-requests-limit: 5
+  groups:
+    github-actions-minor-patch:
+      patterns:
+      - "*"
+      update-types:
+      - minor
+      - patch
